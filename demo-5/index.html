@@ -454,7 +454,7 @@
       <div class="grand"><span>Total</span><span id="billTotal">&#8377;0</span></div>
     </div>
     <button class="order-btn" id="placeOrder" type="button">Order Place Karo</button>
-    <p class="demo-note">Demo order hai — kitchen mein asal order nahi jayega.</p>
+    <p class="demo-note">Order seedha kitchen screen par jayega.</p>
   </div>
   <div id="successView" hidden>
     <div class="success">
@@ -462,7 +462,7 @@
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
       </div>
       <h2>Order mil gaya!</h2>
-      <p id="successText">Aapka demo order confirm ho gaya hai. Asli cafe mein ye order seedha kitchen tak jayega.</p>
+      <p id="successText">Aapka order kitchen screen par pahunch gaya hai.</p>
       <div class="order-meta" id="orderMeta"></div>
       <button class="order-btn" id="successClose" type="button">Menu par wapas jao</button>
     </div>
@@ -807,8 +807,8 @@ document.getElementById("placeOrder").addEventListener("click", function(){
     + '<div><span>Total</span><b>' + money(t.total) + '</b></div>';
   document.getElementById("orderMeta").innerHTML = rows;
   document.getElementById("successText").textContent = tableNo
-    ? "Table " + tableNo + " ka demo order confirm ho gaya hai. Asli cafe mein ye order table number ke saath seedha kitchen tak jayega."
-    : "Aapka demo order confirm ho gaya hai. Asli cafe mein ye order seedha kitchen tak jayega.";
+    ? "Table " + tableNo + " ka order kitchen screen par pahunch gaya hai."
+    : "Aapka order kitchen screen par pahunch gaya hai.";
   document.getElementById("cartView").hidden = true;
   document.getElementById("successView").hidden = false;
   cart = {};
@@ -820,5 +820,6 @@ document.getElementById("successClose").addEventListener("click", closeSheet);
 renderCats();
 refresh();
 </script>
+<script src="../kitchen/orders.js"></script>
 </body>
 </html>

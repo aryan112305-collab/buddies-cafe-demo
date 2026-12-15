@@ -721,7 +721,7 @@ function renderCart(){
   if (hasNoPrice())
     html+='<p class="note">* Kuch items ka rate menu me nahi hai — woh counter par confirm hoga, total me abhi nahi juda.</p>';
   html+='<button type="button" class="btn place-btn" id="placeOrder">Order Place Karo ✓</button>'
-    +'<p class="note" style="text-align:center">Ye demo order hai — asal cafe me order seedha kitchen tak jayega.</p>';
+    +'<p class="note" style="text-align:center">Order seedha kitchen screen par jayega.</p>';
   sheet.innerHTML=html;
   refreshControls();
   document.getElementById("closeSheet").onclick=function(){ overlay.classList.remove("open"); };
@@ -750,5 +750,6 @@ function placeOrder(name){
 
 refreshControls();
 </script>
+<script src="../kitchen/orders.js"></script>
 </body>
 </html>
