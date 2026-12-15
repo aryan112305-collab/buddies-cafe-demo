@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buddies Cafe — Kitchen</title>
+<meta name="description" content="Buddies Cafe kitchen screen — table orders live yahin dikhte hain.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#17110b;color:#fff7e8;min-height:100vh}
+  header{position:sticky;top:0;background:#241708;border-bottom:3px solid #ffb020;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;z-index:5}
+  header h1{font-size:1.35rem;letter-spacing:.02em}
+  header h1 span{color:#ffb020}
+  .status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:.85rem;color:#ffd98a}
+  .dot{width:12px;height:12px;border-radius:50%;background:#e5484d;flex:0 0 auto}
+  .dot.on{background:#30c463;box-shadow:0 0 10px #30c463}
+  #soundBtn{background:#ffb020;color:#241708;border:0;border-radius:999px;padding:10px 18px;font-weight:800;font-size:.95rem;cursor:pointer}
+  #soundBtn.on{background:#30c463;color:#fff}
+  main{padding:16px;max-width:900px;margin:0 auto}
+  .empty{text-align:center;padding:70px 20px;color:#cbb98f}
+  .empty .big{font-size:3.2rem;margin-bottom:12px}
+  .empty p{font-size:1.05rem;line-height:1.5}
+  .order{background:#fff7e8;color:#241708;border-radius:18px;padding:16px;margin-bottom:14px;border-left:10px solid #ffb020;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .order.new{animation:flash 0.55s ease-in-out 6 alternate}
+  @keyframes flash{from{background:#fff7e8}to{background:#ffd23f}}
+  .order .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .table-badge{background:#e5484d;color:#fff;font-weight:900;font-size:1.3rem;border-radius:12px;padding:6px 16px}
+  .order .when{color:#7a5b21;font-size:.9rem;font-weight:700}
+  .order .oid{color:#9a7b3f;font-size:.8rem;margin-left:auto}
+  .items{margin:12px 0 4px;list-style:none}
+  .items li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed #e3cf9f;font-size:1.12rem}
+  .items .q{font-weight:900;background:#241708;color:#ffb020;border-radius:8px;padding:1px 10px;flex:0 0 auto}
+  .items .amt{color:#7a5b21;font-weight:700;flex:0 0 auto}
+  .note{background:#ffe9b8;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:1rem}
+  .total-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:1.2rem;font-weight:900}
+  .done{background:#30c463;color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:1.05rem;font-weight:900;cursor:pointer}
+  .done:active{transform:scale(.97)}
+  footer{text-align:center;color:#8a744a;font-size:.8rem;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍳 Buddies Cafe <span>Kitchen</span></h1>
+  <button id="soundBtn" type="button">🔔 Sound On Karo</button>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">Connect ho raha hai…</span></div>
+</header>
+<main>
+  <div class="empty" id="empty">
+    <div class="big">🍽️</div>
+    <p><b>Abhi koi order nahi hai.</b><br>Ye page phone par khula rakho —<br>customer table se order karega to yahin live dikhega, sound ke saath.</p>
+  </div>
+  <div id="orders"></div>
+</main>
+<footer>Buddies Cafe Demo • Kitchen screen — page band mat karo, screen on rakho</footer>
+<script src="orders.js"></script>
+<script>
+(function(){
+"use strict";
+var orders={}; /* id -> order */
+var seen={};   /* id -> true (flash/sound sirf pehli baar) */
+var firstLoad=true;
+var audioCtx=null, soundOn=false;
+
+var soundBtn=document.getElementById("soundBtn");
+function unlockAudio(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    soundOn=true;
+    soundBtn.textContent="🔔 Sound On Hai ✓";
+    soundBtn.classList.add("on");
+  }catch(e){}
+}
+soundBtn.addEventListener("click",function(){unlockAudio();beep();});
+document.addEventListener("pointerdown",function(){if(!soundOn)unlockAudio();},{once:true});
+
+function beep(){
+  if(!audioCtx||!soundOn)return;
+  [0,0.28,0.56].forEach(function(off){
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type="sine";o.frequency.value=1180;
+    g.gain.setValueAtTime(0.0001,audioCtx.currentTime+off);
+    g.gain.exponentialRampToValueAtTime(0.5,audioCtx.currentTime+off+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+off+0.24);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+off);o.stop(audioCtx.currentTime+off+0.26);
+  });
+}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN");}
+function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function timeAgo(ts){
+  var s=Math.max(0,Math.floor((Date.now()-ts)/1000));
+  if(s<60)return "abhi abhi";
+  var m=Math.floor(s/60);
+  if(m<60)return m+" minute pehle";
+  return Math.floor(m/60)+" ghante pehle";
+}
+function render(newId){
+  var list=Object.keys(orders).map(function(k){return orders[k];})
+    .sort(function(a,b){return b.ts-a.ts;});
+  document.getElementById("empty").style.display=list.length?"none":"block";
+  document.getElementById("orders").innerHTML=list.map(function(o){
+    var items=o.items.map(function(it){
+      return '<li><span><span class="q">×'+esc(it.q)+'</span> '+esc(it.n)+'</span>'
+        +(it.p!=null?'<span class="amt">'+money(it.p*it.q)+'</span>':'<span class="amt">rate counter par</span>')
+        +'</li>';
+    }).join("");
+    return '<article class="order'+(o.id===newId?" new":"")+'">'
+      +'<div class="top"><span class="table-badge">Table '+esc(o.table||"?")+'</span>'
+      +'<span class="when">'+timeAgo(o.ts)+'</span>'
+      +'<span class="oid">'+esc(o.id)+(o.demo?' • Demo '+esc(o.demo):'')+'</span></div>'
+      +'<ul class="items">'+items+'</ul>'
+      +(o.name?'<div class="note">👤 '+esc(o.name)+'</div>':'')
+      +(o.note?'<div class="note">📝 '+esc(o.note)+'</div>':'')
+      +'<div class="total-row"><span>Total '+money(o.total)+'</span>'
+      +'<button class="done" type="button" data-done="'+esc(o.id)+'">Done ✓</button></div>'
+      +'</article>';
+  }).join("");
+}
+setInterval(function(){render(null);},30000);
+
+var conns=[];
+function onMessage(topic,payload){
+  var id=topic.split("/").pop();
+  if(!payload){ /* Done ho gaya / clear */
+    if(orders[id]){delete orders[id];render(null);}
+    return;
+  }
+  var o;try{o=JSON.parse(payload);}catch(e){return;}
+  if(!o||!o.items)return;
+  o.id=o.id||id;
+  var isNew=!seen[o.id];
+  seen[o.id]=true;
+  orders[o.id]=o;
+  render(isNew&&!firstLoad?o.id:null);
+  if(isNew&&!firstLoad){
+    beep();
+    if(navigator.vibrate)navigator.vibrate([250,120,250]);
+  }
+}
+var states={};
+function refreshStatus(){
+  var on=Object.keys(states).filter(function(k){return states[k];}).length;
+  document.getElementById("dot").classList.toggle("on",on>0);
+  document.getElementById("statusText").textContent=
+    on>0?("Live hai ✓ ("+on+"/3 connection)"):"Connect ho raha hai…";
+}
+BuddiesKitchen.BROKERS.forEach(function(url){
+  states[url]=false;
+  conns.push(BuddiesKitchen.connect(url,{
+    subscribe:true,
+    onMessage:onMessage,
+    onState:function(ok){states[url]=ok;refreshStatus();}
+  }));
+});
+/* Retained purane orders pehle 4 second me aate hain — unpar sound nahi */
+setTimeout(function(){firstLoad=false;},4000);
+
+document.addEventListener("click",function(e){
+  var btn=e.target.closest&&e.target.closest("[data-done]");
+  if(!btn)return;
+  var id=btn.getAttribute("data-done");
+  delete orders[id];render(null);
+  conns.forEach(function(c){c.clear(BuddiesKitchen.TOPIC+id);});
+});
+
+/* Screen on rakho (jahan browser allow kare) */
+function wake(){
+  if(navigator.wakeLock)navigator.wakeLock.request("screen").catch(function(){});
+}
+wake();document.addEventListener("visibilitychange",function(){if(!document.hidden)wake();});
+render(null);refreshStatus();
+})();
+</script>
+</body>
+</html>
