@@ -1,57 +1,146 @@
-<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buddy MenuKart Solution, JJN — Website, QR Menu & App</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#081a14;color:#fff}header{padding:48px 20px 32px;text-align:center;background:radial-gradient(circle at 20% 0,#ff7a1a88,transparent 45%),linear-gradient(135deg,#0f2b23,#123)}h1{margin:8px 0;font-size:clamp(28px,6vw,52px)}p{opacity:.92;line-height:1.6}.wrap{max-width:1180px;margin:auto;padding:24px}h2{margin:34px 0 6px;font-size:28px}.sub{opacity:.82;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:#fff;color:#14201b;border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 10px 28px #0006;cursor:pointer;border:0;text-align:left;font:inherit;width:100%}.prev{height:180px;overflow:hidden;background:#eee}.prev iframe{width:800px;height:560px;border:0;transform:scale(.32);transform-origin:0 0;pointer-events:none}.meta{padding:16px}.meta b{font-size:18px}.meta span{display:block;margin-top:6px;color:#ff6a00;font-weight:800}.cat{padding:22px}.cat .ico{font-size:42px}.cat b{font-size:20px;display:block;margin:8px 0}.cat small{color:#555;line-height:1.5;display:block}.cat .pr{color:#ff6a00;font-weight:900;font-size:18px;margin-top:10px;display:block}.panel{background:#fff;color:#14201b;border-radius:24px;padding:26px;margin:20px 0;box-shadow:0 14px 36px #0007}.panel h2{margin-top:0}.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:16px 0}.feat div{background:#fff3e8;border-radius:14px;padding:14px}.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.pack{border:2px solid #eee;border-radius:18px;padding:18px;cursor:pointer;background:#fff;text-align:left;font:inherit}.pack.sel{border-color:#ff7a1a;background:#fff7ed}.pack b{font-size:26px;color:#ff6a00}.btn{display:inline-block;background:#ff7a1a;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:800;margin:6px;border:0;cursor:pointer;font-size:16px}.btn.ghost{background:#fff;color:#14201b}.btn.green{background:#25d366}.back{background:none;border:0;color:#ffb26b;font-weight:800;cursor:pointer;font-size:16px;padding:8px 0}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.steps span{background:#ffffff22;padding:8px 14px;border-radius:999px;font-weight:700}.steps span.on{background:#ff7a1a}.bill{background:#f7f7f7;border-radius:16px;padding:18px;line-height:2}.bill .tot{font-size:24px;font-weight:900;color:#ff6a00}.phone{width:280px;margin:20px auto;background:#111;border-radius:42px;padding:12px}.screen{background:#fff7ed;color:#222;border-radius:32px;overflow:hidden;height:500px}.screen .top{background:#0f2b23;color:#fff;padding:22px}.item{display:flex;justify-content:space-between;background:#fff;margin:12px;padding:14px;border-radius:14px}.add{background:#ff7a1a;color:#fff;border-radius:8px;padding:4px 10px}.nav{display:flex;justify-content:space-around;padding:14px;background:#fff}footer{text-align:center;padding:34px;opacity:.85}.hide{display:none}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buddy MenuKart Solution, JJN — Website, QR Menu & Mobile App</title>
+<meta name="description" content="Professional websites, QR menus and mobile apps for cafes, restaurants, salons, hotels and shops. For further inquiry, contact Aryan Saini: +91 7073902309">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10231c;--deep:#0a1f18;--gold:#e8a33d;--orange:#ff7a1a;--cream:#fff8ef;--mut:#5c6b64;--line:#e9e2d6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,Arial;color:var(--ink);background:var(--cream)}
+a{color:inherit}.topbar{background:var(--deep);color:#f5e9d5;text-align:center;padding:10px 16px;font-size:14px}.topbar a{color:var(--gold);font-weight:700;text-decoration:none}
+header{background:radial-gradient(900px 420px at 85% -10%,#ff7a1a55,transparent 60%),radial-gradient(700px 400px at 0% 110%,#e8a33d33,transparent 60%),linear-gradient(160deg,#0d2a20,#081a14 70%);color:#fff;padding:64px 20px 72px;text-align:center}
+.badge{display:inline-block;border:1px solid #ffffff44;border-radius:999px;padding:7px 16px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ffd9a8}
+h1{font-family:Fraunces,serif;font-size:clamp(34px,6.5vw,62px);line-height:1.08;margin:20px auto 14px;max-width:820px}h1 em{color:var(--gold);font-style:normal}
+.lead{max-width:640px;margin:0 auto;color:#d8e4dc;font-size:clamp(16px,2.4vw,19px);line-height:1.65}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.primary{background:linear-gradient(135deg,var(--orange),#ff9a3d);color:#fff;box-shadow:0 12px 28px #ff7a1a55}
+.btn.wa{background:#25d366;color:#fff}.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff66}.btn.dark{background:var(--deep);color:#fff}
+.trust{max-width:1080px;margin:-34px auto 0;padding:0 20px;position:relative;z-index:2}
+.trust .row{background:#fff;border-radius:20px;box-shadow:0 20px 44px #10231c22;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));overflow:hidden}
+.trust div{padding:22px;text-align:center;border-right:1px solid var(--line)}.trust div:last-child{border:0}
+.trust b{font-size:26px;color:var(--orange);display:block}.trust span{color:var(--mut);font-size:14px}
+.wrap{max-width:1120px;margin:auto;padding:26px 20px 10px}
+h2{font-family:Fraunces,serif;font-size:clamp(26px,4vw,36px);margin:52px 0 8px}.sub{color:var(--mut);margin:0 0 22px;line-height:1.6;max-width:680px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 6px}.steps span{background:#fff;border:1.5px solid var(--line);padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mut)}
+.steps span.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;cursor:pointer;text-align:left;font:inherit;width:100%;padding:0;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px #10231c1f}
+.cat{padding:26px}.cat .ico{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#fff1df,#ffe3c2);display:flex;align-items:center;justify-content:center;font-size:30px}
+.cat b{font-size:20px;display:block;margin:16px 0 6px}.cat small{color:var(--mut);line-height:1.55;display:block;font-size:14.5px}
+.cat .pr{color:var(--orange);font-weight:800;margin-top:16px;display:flex;justify-content:space-between;align-items:center}.cat .pr i{font-style:normal;background:var(--deep);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.prev{height:190px;overflow:hidden;background:#eef2ef}.prev iframe{width:800px;height:580px;border:0;transform:scale(.34);transform-origin:0 0;pointer-events:none}
+.meta{padding:18px 20px}.meta b{font-size:17px}.meta span{display:block;margin-top:5px;color:var(--orange);font-weight:700;font-size:14.5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;margin:22px 0;box-shadow:0 24px 48px #10231c14}
+.panel h2{margin-top:6px}.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:20px 0}
+.feat div{background:#fff6ea;border:1px solid #ffe4c4;border-radius:16px;padding:16px;font-weight:500}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:16px 0}
+.pack{border:2px solid var(--line);border-radius:20px;padding:24px;cursor:pointer;background:#fff;text-align:left;font:inherit;position:relative}
+.pack.sel{border-color:var(--orange);background:#fff8ef;box-shadow:0 16px 32px #ff7a1a26}.pack .amt{font-size:32px;font-weight:800}
+.pack .tag{position:absolute;top:-12px;right:16px;background:var(--orange);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.pack p{color:var(--mut);line-height:1.55;margin:8px 0 0}
+.bill{background:#f7f3ea;border:1px dashed #d9c9a8;border-radius:18px;padding:22px;line-height:2.05;font-size:16.5px}
+.bill .tot{font-size:28px;font-weight:800;color:var(--orange)}
+.back{background:none;border:0;color:var(--orange);font-weight:700;cursor:pointer;font-size:16px;padding:10px 0;font-family:inherit}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}.why b{display:block;margin-bottom:6px;font-size:17px}.why p{color:var(--mut);line-height:1.6;margin:0}
+.phone{width:290px;margin:26px auto;background:#111;border-radius:46px;padding:12px;box-shadow:0 30px 60px #10231c33}
+.screen{background:#fff7ed;border-radius:36px;overflow:hidden;height:520px;display:flex;flex-direction:column}
+.screen .top{background:linear-gradient(150deg,#0d2a20,#123528);color:#fff;padding:26px 22px}
+.item{display:flex;justify-content:space-between;align-items:center;background:#fff;margin:12px 14px 0;padding:15px;border-radius:16px;box-shadow:0 6px 16px #0001}
+.add{background:var(--orange);color:#fff;border-radius:9px;padding:5px 12px;font-weight:700;font-size:13px}
+.nav{margin-top:auto;display:flex;justify-content:space-around;padding:14px;background:#fff;text-align:center;font-size:12px}
+.final{background:linear-gradient(150deg,#0d2a20,#081a14);color:#fff;border-radius:28px;padding:46px 30px;text-align:center;margin:56px 0 20px}
+.final h2{margin-top:0;color:#fff}.final p{color:#d8e4dc;line-height:1.65}
+footer{text-align:center;padding:30px 20px 44px;color:var(--mut);line-height:1.8}
+.floatwa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;border-radius:999px;padding:15px 22px;font-weight:800;text-decoration:none;box-shadow:0 16px 34px #25d36666;z-index:9}
+.hide{display:none}
+@media(max-width:560px){header{padding:48px 18px 64px}.panel{padding:24px 20px}.trust div{border:0;border-bottom:1px solid var(--line)}}
 </style></head><body>
-<header><div style="font-size:52px">▦🍽️</div><h1>Buddy MenuKart Solution, JJN</h1><p>Har dukaan / business ke liye professional website, QR menu, live kitchen order aur mobile app</p><a class="btn" href="tel:7073902309">📞 7073902309</a><a class="btn green" href="https://wa.me/917073902309">WhatsApp Karo</a></header>
+<div class="topbar">For further inquiry, contact Aryan Saini: <a href="tel:+917073902309">+91 7073902309</a></div>
+<header>
+<span class="badge">Buddy MenuKart Solution, JJN</span>
+<h1>Aapke Business ki Website, <em>QR Menu</em> aur Mobile App</h1>
+<p class="lead">Customer table par QR scan kare, menu dekhe aur order kare — order seedha kitchen me. Cafe, restaurant, salon, hotel ya koi bhi dukaan, sabke liye professional website.</p>
+<div class="cta"><a class="btn primary" href="#categories">Apni Website Chuno</a><a class="btn wa" href="https://wa.me/917073902309">WhatsApp Karo</a><a class="btn ghost" href="tel:+917073902309">📞 +91 7073902309</a></div>
+</header>
+<div class="trust"><div class="row">
+<div><b>12+</b><span>Ready demo designs</span></div>
+<div><b>₹4,999</b><span>Se website shuru</span></div>
+<div><b>₹20,000</b><span>Mobile app setup</span></div>
+<div><b>0 App</b><span>Customer ko download nahi</span></div>
+</div></div>
 <div class="wrap">
-<div class="steps"><span id="s1" class="on">1. Category Chuno</span><span id="s2">2. Detail Dekho</span><span id="s3">3. Payment</span></div>
-
+<div class="steps"><span id="s1" class="on">1 · Category Chuno</span><span id="s2">2 · Detail & Package</span><span id="s3">3 · Payment</span></div>
 <section id="view-home">
-<h2>🏪 Kaisi Website Banwani Hai?</h2><p class="sub">Apne business ki category chuno, phir detail aur price dikhega.</p>
+<h2 id="categories">Kaisi Website Banwani Hai?</h2>
+<p class="sub">Apne business ki category chuno. Phir uski detail, package aur price saaf dikhega — koi chhupa kharcha nahi.</p>
 <div class="grid" id="cats"></div>
-<h2>🎨 Demo Designs — Live Preview</h2><p class="sub">Har card me asli website ka preview hai. Card dabao, poora demo khul jayega.</p><div class="grid" id="g"></div>
-<h2>👨‍🍳 Kitchen Screen Demo</h2><p class="sub">Customer order karega, order yahin table number ke saath live dikhega.</p><a class="card" href="kitchen/" style="display:block;max-width:420px"><div class="prev"><iframe loading="lazy" src="kitchen/"></iframe></div><div class="meta"><b>Live Kitchen Order</b><span>Kitchen Demo Dekho →</span></div></a>
-<h2>📱 App Build Preview</h2><p class="sub">Aapke business ki apni mobile app phone me aisi dikhegi.</p>
-<div class="phone"><div class="screen"><div class="top"><b>Buddy MenuKart</b><br><small>Namaste! Kya order karoge?</small></div><div class="item"><span>🍔 Burger<br><b>₹99</b></span><span class="add">ADD</span></div><div class="item"><span>🍕 Pizza<br><b>₹249</b></span><span class="add">ADD</span></div><div class="item"><span>🥤 Cold Drink<br><b>₹49</b></span><span class="add">ADD</span></div><div class="item"><span>🍟 Fries<br><b>₹79</b></span><span class="add">ADD</span></div><div class="nav"><span>🏠<br>Home</span><span>🍽️<br>Menu</span><span>🛒<br>Cart</span><span>👤<br>Profile</span></div></div></div>
+<h2>Demo Designs — Live Preview</h2>
+<p class="sub">Har card me asli website ka live preview hai. Card dabao, poora demo khul jayega. Jo design pasand aaye, wahi aapke naam aur menu ke saath banega.</p>
+<div class="grid" id="g"></div>
+<h2>Kitchen Screen Demo</h2>
+<p class="sub">Staff ye page kitchen ke phone par khula rakhe. Customer ka order table number ke saath yahin live dikhega.</p>
+<a class="card" href="kitchen/" style="display:block;max-width:440px"><div class="prev"><iframe loading="lazy" src="kitchen/"></iframe></div><div class="meta"><b>Live Kitchen Order</b><span>Kitchen Demo Dekho →</span></div></a>
+<h2>Mobile App Preview</h2>
+<p class="sub">Aapke business ki apni app phone me aisi dikhegi — menu, order, offers sab ek jagah.</p>
+<div class="phone"><div class="screen"><div class="top"><b style="font-size:19px">Buddy MenuKart</b><br><small style="opacity:.85">Namaste! Aaj kya order karoge?</small></div>
+<div class="item"><span>🍔 Burger<br><b>₹99</b></span><span class="add">ADD</span></div>
+<div class="item"><span>🍕 Pizza<br><b>₹249</b></span><span class="add">ADD</span></div>
+<div class="item"><span>🥤 Cold Drink<br><b>₹49</b></span><span class="add">ADD</span></div>
+<div class="item"><span>🍟 Fries<br><b>₹79</b></span><span class="add">ADD</span></div>
+<div class="nav"><span>🏠<br>Home</span><span>🍽️<br>Menu</span><span>🛒<br>Cart</span><span>👤<br>Profile</span></div></div></div>
+<h2>Humse Kyun Banwayein?</h2>
+<div class="why">
+<div><b>✅ Sab kuch ek jagah</b><p>Website, table QR, live kitchen order aur app — alag-alag jagah bhaagna nahi padega.</p></div>
+<div><b>✅ Price pehle se saaf</b><p>Package ki keemat yahin likhi hai. Domain ka kharcha bhi pehle bata dete hain.</p></div>
+<div><b>✅ Menu kabhi bhi badlo</b><p>Item, price ya offer badalna ho to bas batao, update ho jayega.</p></div>
+<div><b>✅ Apna domain bhi</b><p>yourcafe.in ya yourcafe.com — domain aapke naam par hoga, hum connect kar denge.</p></div>
+</div>
+<div class="final"><h2>Shuru Karne Ke Liye Bas Ek Message</h2>
+<p>For further inquiry, contact Aryan Saini: <b>+91 7073902309</b><br>WhatsApp par apne business ka naam bhejo, hum sahi package bata denge.</p>
+<div class="cta"><a class="btn wa" href="https://wa.me/917073902309">WhatsApp Karo</a><a class="btn ghost" href="tel:+917073902309">Call: +91 7073902309</a></div></div>
 </section>
-
 <section id="view-detail" class="hide"><button class="back" onclick="go('home')">← Wapas Category</button><div class="panel" id="detail"></div></section>
 <section id="view-pay" class="hide"><button class="back" onclick="go('detail')">← Wapas Detail</button><div class="panel" id="pay"></div></section>
 </div>
-<footer>Buddy MenuKart Solution, JJN • <a href="tel:7073902309" style="color:#ffb26b">7073902309</a></footer>
+<footer><b>Buddy MenuKart Solution, JJN</b><br>For further inquiry, contact Aryan Saini: <a href="tel:+917073902309">+91 7073902309</a></footer>
+<a class="floatwa" href="https://wa.me/917073902309">💬 WhatsApp</a>
 <script>
 const C=[
-["☕","Cafe QR Menu","Table QR scan, menu, live kitchen order",7999,["Table QR (har table alag)","Live kitchen order","Offers & search","Menu/price kabhi bhi badlo"]],
-["🍽️","Restaurant Website","Poora menu, photo, online order",9999,["Poora menu + photo","Online/WhatsApp order","Table booking","Location & call button"]],
-["💇","Salon Website","Services, price list, booking",4999,["Service & price list","Appointment booking","Photo gallery","Offers section"]],
-["🏨","Hotel Website","Room, photo, booking enquiry",9999,["Room list & price","Booking enquiry","Photo gallery","Location & call"]],
-["📚","Coaching Website","Course, fees, admission enquiry",5999,["Course & fees","Admission form","Result/topper section","WhatsApp enquiry"]],
-["🏥","Clinic Website","Doctor, timing, appointment",5999,["Doctor profile","Timing & services","Appointment enquiry","Location & call"]],
-["🛒","Kirana / Shop Website","Product list, price, WhatsApp order",4999,["Product list & price","WhatsApp order","Offers","Home delivery info"]],
-["💍","Jewellery Website","Design gallery, rate, enquiry",7999,["Design photo gallery","Gold/silver rate section","WhatsApp enquiry","Shop info"]],
-["📱","Mobile Shop Website","Phone list, price, offers",5999,["Mobile list & price","EMI/offers section","WhatsApp enquiry","Repair service info"]],
-["📲","Mobile App","Aapke business ki apni app",20000,["Android app setup","Menu/product & order","Offers & notification setup","Business naam par app"]]
+["☕","Cafe QR Menu","Table QR scan, menu aur live kitchen order",7999,["Har table ka alag QR","Live kitchen order","Offers & search","Menu/price kabhi bhi badlo"]],
+["🍽️","Restaurant Website","Poora menu, photo aur online order",9999,["Poora menu + photo","Online / WhatsApp order","Table booking","Location & call button"]],
+["💇","Salon Website","Services, price list aur booking",4999,["Service & price list","Appointment booking","Photo gallery","Offers section"]],
+["🏨","Hotel Website","Room, photo aur booking enquiry",9999,["Room list & price","Booking enquiry","Photo gallery","Location & call"]],
+["📚","Coaching Website","Course, fees aur admission enquiry",5999,["Course & fees","Admission form","Result / topper section","WhatsApp enquiry"]],
+["🏥","Clinic Website","Doctor, timing aur appointment",5999,["Doctor profile","Timing & services","Appointment enquiry","Location & call"]],
+["🛒","Kirana / Shop Website","Product list, price aur WhatsApp order",4999,["Product list & price","WhatsApp order","Offers section","Home delivery info"]],
+["💍","Jewellery Website","Design gallery, rate aur enquiry",7999,["Design photo gallery","Gold / silver rate section","WhatsApp enquiry","Shop info & location"]],
+["📱","Mobile Shop Website","Phone list, price aur offers",5999,["Mobile list & price","EMI / offers section","WhatsApp enquiry","Repair service info"]],
+["📲","Mobile App","Aapke business ki apni mobile app",20000,["Android app setup","Menu / product & order","Offers & notification setup","Business ke naam par app"]]
 ];
 let sel=0,pack=1;
-const P=[["Basic",4999,"Website + zaroori pages"],["Standard",7999,"Website + order/enquiry + gallery"],["Premium",9999,"Sab kuch + QR/order + offers"]];
+const P=[["Basic",4999,"Website + zaroori pages, photo aur call/WhatsApp button."],["Standard",7999,"Website + order/enquiry + gallery + offers. Sabse zyada chuna gaya."],["Premium",9999,"Sab kuch + QR menu / live order + offers + poora setup."]];
 function money(n){return "₹"+n.toLocaleString("en-IN")}
-document.getElementById('cats').innerHTML=C.map((c,i)=>`<button class="card cat" onclick="openCat(${i})"><span class="ico">${c[0]}</span><b>${c[1]}</b><small>${c[2]}</small><span class="pr">${money(c[3])} se shuru →</span></button>`).join('');
+document.getElementById('cats').innerHTML=C.map((c,i)=>`<button class="card cat" onclick="openCat(${i})"><span class="ico">${c[0]}</span><b>${c[1]}</b><small>${c[2]}</small><span class="pr">${money(c[3])} se shuru <i>→</i></span></button>`).join('');
 function go(v){["home","detail","pay"].forEach(x=>document.getElementById('view-'+x).classList.toggle('hide',x!==v));["s1","s2","s3"].forEach((s,i)=>document.getElementById(s).classList.toggle('on',["home","detail","pay"][i]===v));scrollTo({top:0,behavior:"smooth"})}
-function openCat(i){sel=i;pack=C[i][3]>=20000?0:(C[i][3]>=9999?2:C[i][3]>=7999?1:0);const c=C[i];
-document.getElementById('detail').innerHTML=`<div style="font-size:52px">${c[0]}</div><h2>${c[1]}</h2><p>${c[2]}</p><div class="feat">${c[4].map(f=>`<div>✅ ${f}</div>`).join('')}</div>
-<h3>Package Chuno</h3><div class="packs">${(c[3]>=20000?[["Mobile App",20000,"Poora app setup"]]:P).map((p,j)=>`<button class="pack ${j===pack?'sel':''}" onclick="pack=${j};openCat(${i})"><b>${money(p[1])}</b><br><strong>${p[0]}</strong><br>${p[2]}</button>`).join('')}</div>
-<p>Apna domain chahiye to alag se: .in ₹600–₹1,100/saal, .com ₹700–₹2,000/saal (GST ke saath).</p>
-<button class="btn" onclick="openPay()">Payment Page →</button> <a class="btn ghost" href="demo-1/">Demo Dekho</a>`;
+function openCat(i){sel=i;const c=C[i];if(!openCat.keep)pack=c[3]>=20000?0:(c[3]>=9999?2:c[3]>=7999?1:0);openCat.keep=false;
+const packs=c[3]>=20000?[["Mobile App",20000,"Poora app setup, aapke business ke naam par."]]:P;
+document.getElementById('detail').innerHTML=`<div style="font-size:52px">${c[0]}</div><h2>${c[1]}</h2><p class="sub">${c[2]}. Neeche sab kuch saaf likha hai — kya milega aur kitne me.</p>
+<div class="feat">${c[4].map(f=>`<div>✅ ${f}</div>`).join('')}</div>
+<h3 style="font-size:21px">Package Chuno</h3><div class="packs">${packs.map((p,j)=>`<button class="pack ${j===pack?'sel':''}" onclick="pack=${j};openCat.keep=true;openCat(${i})">${j===1&&packs.length>1?'<span class="tag">POPULAR</span>':''}<strong>${p[0]}</strong><div class="amt">${money(p[1])}</div><p>${p[2]}</p></button>`).join('')}</div>
+<p style="color:var(--mut);line-height:1.6">Apna domain chahiye to alag se: <b>.in ₹600–₹1,100/saal</b>, <b>.com ₹700–₹2,000/saal</b> (GST ke saath). Domain aapke naam par hoga.</p>
+<div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="openPay()">Payment Page Dekho →</button><a class="btn dark" href="demo-1/">Live Demo Dekho</a></div>
+<p style="color:var(--mut)">For further inquiry, contact Aryan Saini: <a href="tel:+917073902309"><b>+91 7073902309</b></a></p>`;
 go('detail')}
 function openPay(){const c=C[sel];const p=c[3]>=20000?["Mobile App",20000]:P[pack];
 const msg=encodeURIComponent(`Namaste, mujhe ${c[1]} (${p[0]} package, ${money(p[1])}) banwani hai. Payment kaise karun?`);
-document.getElementById('pay').innerHTML=`<h2>💳 Payment</h2><div class="bill">
-Website: <b>${c[1]}</b><br>Package: <b>${p[0]}</b><br>
-<span class="tot">Total Amount: ${money(p[1])}</span><br>
-<small>Domain alag se lagega agar chahiye (.in ₹600–₹1,100/saal, .com ₹700–₹2,000/saal).</small></div>
-<h3>Payment Kaise Karein?</h3><p>1. Neeche WhatsApp button dabao, order confirm karo.<br>2. Hum UPI number bhejenge, usi par ${money(p[1])} payment karo.<br>3. Screenshot bhejo, kaam shuru ho jayega.</p>
-<a class="btn green" href="https://wa.me/917073902309?text=${msg}">WhatsApp Par Order Confirm Karo</a>
-<a class="btn" href="tel:7073902309">📞 7073902309 Par Call Karo</a>
-<p><small>Payment sirf 7073902309 par confirm karke hi karein.</small></p>`;
+document.getElementById('pay').innerHTML=`<h2>Payment</h2><p class="sub">Bill saaf hai — jo website chuni, wahi amount. Koi chhupa kharcha nahi.</p>
+<div class="bill">Website: <b>${c[1]}</b><br>Package: <b>${p[0]}</b><br><span class="tot">Total Amount: ${money(p[1])}</span><br>
+<small style="color:var(--mut)">Domain alag se lagega agar chahiye (.in ₹600–₹1,100/saal, .com ₹700–₹2,000/saal).</small></div>
+<h3 style="font-size:20px;margin-top:26px">Payment Kaise Karein?</h3>
+<p style="line-height:1.8;color:var(--mut)">1. Neeche WhatsApp button dabao, order confirm karo.<br>2. Hum UPI number bhejenge, usi par <b>${money(p[1])}</b> payment karo.<br>3. Screenshot bhejo, kaam turant shuru ho jayega.</p>
+<div class="cta" style="justify-content:flex-start"><a class="btn wa" href="https://wa.me/917073902309?text=${msg}">WhatsApp Par Order Confirm Karo</a><a class="btn dark" href="tel:+917073902309">📞 +91 7073902309</a></div>
+<p style="color:var(--mut)"><small>Payment sirf +91 7073902309 par confirm karke hi karein. For further inquiry, contact Aryan Saini: +91 7073902309</small></p>`;
 go('pay')}
 const d=[["Colourful Street Food","demo-1/"],["Dark Premium","demo-2/"],["Light Fresh","demo-3/"],["Rajasthani Royal","demo-4/"],["Minimal Modern","demo-5/"],["Neon Night","demo-6/"],["Sunset Cafe","demo-7/"],["Ocean Blue","demo-8/"],["Candy Pink","demo-9/"],["Forest Fresh","demo-10/"],["Lavender Dream","demo-11/"],["Retro Diner","demo-12/"]];
 document.getElementById('g').innerHTML=d.map((x,i)=>`<a class="card" href="${x[1]}"><div class="prev"><iframe loading="lazy" src="${x[1]}"></iframe></div><div class="meta"><b>Demo ${i+1}: ${x[0]}</b><span>Poora Design Dekho →</span></div></a>`).join('');
