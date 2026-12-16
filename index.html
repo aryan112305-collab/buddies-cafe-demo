@@ -39,9 +39,9 @@ h2{font-family:Fraunces,serif;font-size:clamp(28px,4.4vw,42px);margin:10px 0 10p
 .card:hover{transform:translateY(-5px);box-shadow:0 26px 46px #10231c22}
 .prev{height:196px;overflow:hidden;background:#eef2ef;position:relative}.prev iframe{width:800px;height:580px;border:0;transform:scale(.345);transform-origin:0 0;pointer-events:none}
 .meta{padding:18px 20px 4px}.meta b{font-size:17.5px}.meta small{display:block;color:var(--mut);line-height:1.55;margin-top:5px;font-size:13.5px}
-.meta .price{display:flex;align-items:baseline;gap:9px;margin-top:9px}.meta .price b{color:var(--orange);font-size:22px}.meta .price s{color:#a8b3ac;font-size:14px}.meta .price em{font-style:normal;background:#e9f9ef;color:#128c4a;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.meta .price{pointer-events:none;cursor:default;display:flex;align-items:baseline;gap:9px;margin-top:9px}.meta .price b{color:var(--orange);font-size:22px}.meta .price s{color:#a8b3ac;font-size:14px}.meta .price em{font-style:normal;background:#e9f9ef;color:#128c4a;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
 .actions{display:flex;gap:10px;padding:14px 20px 20px}.actions a,.actions button{flex:1;text-align:center;padding:13px 8px;border-radius:999px;font-weight:800;font-size:14.5px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
-.actions .demo{background:#fff1df;color:#9a4a00;border:1.5px solid #ffd9a8}.actions .select{background:linear-gradient(135deg,var(--orange),#ff9a3d);color:#fff;box-shadow:0 10px 22px #ff7a1a40}
+.price-text{pointer-events:none;cursor:default}.actions .demo{background:#fff1df;color:#9a4a00;border:1.5px solid #ffd9a8}.actions .select{background:linear-gradient(135deg,var(--orange),#ff9a3d);color:#fff;box-shadow:0 10px 22px #ff7a1a40}
 .featgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
 .featcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .18s,box-shadow .18s}
 .featcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px #10231c1a}
@@ -112,17 +112,17 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 <h1>Aapke Business ki <em>Premium Website</em>, QR Menu aur Mobile App</h1>
 <p class="lead">Customer table par QR scan kare, menu dekhe, table book kare aur order kare — order seedha kitchen me live. Jo design pasand aaye wahi chuno, wahi design aapke business ke naam, menu aur photo ke saath banega.</p>
 <div class="hero-tags"><span>📷 QR Menu</span><span>🪑 Table Booking</span><span>🎉 Party Booking</span><span>💬 WhatsApp Order</span><span>🖼️ Gallery</span><span>🎁 Events &amp; Offers</span><span>📍 Google Map</span><span>📱 Phone Se Menu Edit</span><span>🛵 Online Ordering</span></div>
-<div class="cta"><a class="btn primary" href="#designs">Design Chuno — ₹4,999 Se</a><a class="btn wa" href="https://wa.me/917073902309">WhatsApp Karo</a><a class="btn ghost" href="tel:+917073902309">📞 +91 7073902309</a></div>
+<div class="cta"><a class="btn primary" href="#designs">Book Karo Website →</a><span class="btn ghost price-text" aria-label="Website price">₹5,999 Se Shuru</span><a class="btn wa" href="https://wa.me/917073902309">WhatsApp Karo</a><a class="btn ghost" href="tel:+917073902309">📞 +91 7073902309</a></div>
 </header>
 <div class="trust"><div class="row">
 <div><b>12+</b><span>Ready premium demo designs</span></div>
-<div><b>₹4,999</b><span>Se website shuru — market se sasta</span></div>
-<div><b>₹20,000</b><span>Mobile app setup</span></div>
+<div><b class="price-text">₹5,999</b><span>Se website shuru — market se sasta</span></div>
+<div><b class="price-text">₹20,000</b><span>Mobile app setup</span></div>
 <div><b>0 App</b><span>Customer ko kuch download nahi</span></div>
 <div><b>Live</b><span>Kitchen order screen</span></div>
 </div></div>
 <div class="wrap">
-<div class="steps"><span id="s1" class="on">1 · Design Chuno</span><span id="s2">2 · Design Detail</span><span id="s3">3 · Payment</span></div>
+<div class="steps"><span id="s1" class="on">1 · Book Karo Website</span><span id="s2">2 · Design Detail</span><span id="s3">3 · Payment</span></div>
 <section id="view-home">
 
 <p class="kicker">Kaise Kaam Karta Hai</p>
@@ -149,25 +149,25 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 <div class="featcard"><span class="ico">📱</span><b>Phone Se Menu Edit</b><p>Item, price ya sold-out — apne phone se badlo, website aur QR dono update. Developer ki zaroorat nahi.</p><span class="free">Neeche live demo hai</span></div>
 <div class="featcard"><span class="ico">🛵</span><b>Online Ordering</b><p>Ghar baithe customer bhi order kare — cart, UPI payment aur WhatsApp confirmation ke saath.</p><span class="free">Premium designs me</span></div>
 <div class="featcard"><span class="ico">👨‍🍳</span><b>Live Kitchen Screen</b><p>Order kitchen ke phone par live flash ho, table number ke saath. Neeche asli demo kholo.</p><span class="free">Live demo neeche hai</span></div>
-<div class="featcard"><span class="ico">🌐</span><b>Apna Domain</b><p>yourcafe.in ya yourcafe.com — domain aapke naam par hoga, hum connect kar denge.</p><span class="free">.in ₹600–₹1,100/saal</span></div>
-<div class="featcard"><span class="ico">📲</span><b>Mobile App</b><p>Aapke business ke naam par apni app — menu, order, offers aur notification.</p><span class="free">₹20,000 alag option</span></div>
+<div class="featcard"><span class="ico">🌐</span><b>Apna Domain</b><p>yourcafe.in ya yourcafe.com — domain aapke naam par hoga, hum connect kar denge.</p><span class="free price-text">.in ₹600–₹1,100/saal</span></div>
+<div class="featcard"><span class="ico">📲</span><b>Mobile App</b><p>Aapke business ke naam par apni app — menu, order, offers aur notification.</p><span class="free price-text">₹20,000 alag option</span></div>
 </div>
 
 <p class="kicker" id="designs">Website Designs</p>
 <h2>Design 1 Se Design 12 — Price Saaf Likhi Hai</h2>
-<p class="sub">Har design ki apni price uske neeche hai. Pehle "Demo Dekho" dabakar asli demo kholo, pasand aaye to "Select Karo" dabao — phir detail aayegi aur payment page par usi design ki amount dikhegi.</p>
+<p class="sub">Har design ki price uske neeche saaf likhi hai. Pehle "Demo Dekho" dabakar asli demo kholo, pasand aaye to "Book Karo Website" dabao — phir detail aayegi aur payment page par usi design ki amount dikhegi.</p>
 <div class="grid" id="g"></div>
 
 <p class="kicker">Price Comparison</p>
 <h2>Market Se Sasta, Kaam Poora</h2>
-<p class="sub">Bahar cafe website aam taur par ₹10,000–₹15,000 ki banti hai. Hum wahi saare options kam price me dete hain, kyunki design pehle se taiyaar hain.</p>
+<p class="sub">Bahar cafe website aam taur par <span class="price-text">₹10,000–₹15,000</span> ki banti hai. Hum wahi saare options kam price me dete hain, kyunki design pehle se taiyaar hain.</p>
 <table class="compare">
 <tr><th>Cheez</th><th>Bahar Market Me</th><th>Buddy MenuKart</th></tr>
-<tr><td>Cafe / business website</td><td>₹10,000–₹15,000</td><td><b>₹4,999 se shuru</b></td></tr>
+<tr><td>Cafe / business website</td><td class="price-text">₹10,000–₹15,000</td><td><b class="price-text">₹5,999 se shuru</b></td></tr>
 <tr><td>QR menu + table booking</td><td>Aksar alag kharcha</td><td><b>Design me shamil</b></td></tr>
-<tr><td>WhatsApp order flow</td><td>₹10,000–₹25,000 tak</td><td><b>Design me shamil</b></td></tr>
+<tr><td>WhatsApp order flow</td><td class="price-text">₹10,000–₹25,000 tak</td><td><b>Design me shamil</b></td></tr>
 <tr><td>Live kitchen screen</td><td>Aksar milta hi nahi</td><td><b>Shamil + live demo</b></td></tr>
-<tr><td>Mobile app</td><td>₹40,000 se upar</td><td><b>₹20,000</b></td></tr>
+<tr><td>Mobile app</td><td class="price-text">₹40,000 se upar</td><td><b class="price-text">₹20,000</b></td></tr>
 <tr><td>Price pehle se pata</td><td>Call par batate hain</td><td><b>Yahin saaf likhi hai</b></td></tr>
 </table>
 
@@ -242,14 +242,14 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 </div>
 
 <p class="kicker" id="app">Mobile App — Alag Option</p>
-<h2>Aapke Business Ki Apni App — ₹20,000</h2>
+<h2>Aapke Business Ki Apni App — <span class="price-text">₹20,000</span></h2>
 <p class="sub">Website ke saath ya alag se. Customer ke phone me aapke naam ki app, menu/product, order aur offers ke saath.</p>
 <div class="split" style="align-items:center">
 <div><div class="feat" style="margin-top:0">
 <div>✅ Android app setup</div><div>✅ Menu / product aur order</div><div>✅ Offers aur notification setup</div><div>✅ Business ke naam par app</div>
 </div>
-<div class="bill">Mobile app ki price<br><span class="tot">₹20,000</span></div>
-<div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="openApp()">App Select Karo →</button></div></div>
+<div class="bill price-text">Mobile app ki price<br><span class="tot">₹20,000</span></div>
+<div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="openApp()">Book Karo App →</button></div></div>
 <div class="phone"><div class="screen"><div class="top"><b style="font-size:19px">Buddy MenuKart</b><br><small style="opacity:.85">Namaste! Aaj kya order karoge?</small></div>
 <div class="item"><span>🍔 Burger<br><b>₹99</b></span><span class="add">ADD</span></div>
 <div class="item"><span>🍕 Pizza<br><b>₹249</b></span><span class="add">ADD</span></div>
@@ -262,7 +262,7 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 <h2>Sab Kuch Ek Jagah, Price Pehle Se Saaf</h2>
 <div class="why">
 <div><b>✅ Saare options ek site me</b><p>QR menu, table booking, party booking, gallery, events, WhatsApp order, map, live kitchen aur app — alag-alag bhaagna nahi.</p></div>
-<div><b>✅ Price pehle se saaf</b><p>Har design ki keemat yahin likhi hai. Domain ka kharcha bhi pehle bata dete hain, chhupa kharcha nahi.</p></div>
+<div><b>✅ Price pehle se saaf</b><p>Har design ki keemat yahin likhi hai, minimum <span class="price-text">₹5,999</span> se shuru. Domain ka kharcha bhi pehle bata dete hain, chhupa kharcha nahi.</p></div>
 <div><b>✅ Menu kabhi bhi badlo</b><p>Item, price ya offer phone se badlo, ya bas hume batao — update ho jayega.</p></div>
 <div><b>✅ Apna domain, apna naam</b><p>yourcafe.in ya yourcafe.com — domain aapke naam par hoga, hum connect kar denge.</p></div>
 <div><b>✅ Customer ko app nahi</b><p>QR scan karte hi menu khulta hai. Koi download, koi signup ki jhanjhat nahi.</p></div>
@@ -275,12 +275,12 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 <details><summary>Customer ko app download karna padega?</summary><p>Bilkul nahi. Table ka QR scan karte hi menu customer ke phone me khul jata hai aur wahi se order ho jata hai.</p></details>
 <details><summary>Menu ya price main khud badal sakta hoon?</summary><p>Haan, phone se item, price aur sold-out badal sakte ho. Upar iska live demo bhi hai. Chaaho to hume bata do, hum update kar denge.</p></details>
 <details><summary>Table aur party booking kaise aayegi?</summary><p>Customer website par date, time aur guest bhar kar bhejega, booking ka taiyaar message seedha aapke WhatsApp par aa jayega.</p></details>
-<details><summary>Domain ka kharcha kitna hai?</summary><p>Apna domain chahiye to .in lagbhag ₹600–₹1,100/saal aur .com ₹700–₹2,000/saal (GST ke saath) padta hai. Domain aapke naam par hoga, hum connect kar denge.</p></details>
+<details><summary>Domain ka kharcha kitna hai?</summary><p>Apna domain chahiye to .in lagbhag <span class="price-text">₹600–₹1,100/saal</span> aur .com <span class="price-text">₹700–₹2,000/saal</span> (GST ke saath) padta hai. Domain aapke naam par hoga, hum connect kar denge.</p></details>
 <details><summary>Payment kaise karna hai?</summary><p>Design select karke payment page par jao — UPI QR aur UPI ID wahi milegi, amount pehle se bhara hoga. Payment ke baad screenshot WhatsApp par +91 7073902309 par bhej do, kaam turant shuru ho jayega.</p></details>
 
 <div class="final" id="contact"><h2>Shuru Karne Ke Liye Bas Ek Message</h2>
 <p>For further inquiry, contact Aryan Saini: <b>+91 7073902309</b><br>WhatsApp par apne business ka naam bhejo, hum sahi design bata denge.</p>
-<div class="cta"><a class="btn wa" href="https://wa.me/917073902309">WhatsApp Karo</a><a class="btn ghost" href="tel:+917073902309">Call: +91 7073902309</a><a class="btn primary" href="#designs">Design Chuno</a></div></div>
+<div class="cta"><a class="btn wa" href="https://wa.me/917073902309">WhatsApp Karo</a><a class="btn ghost" href="tel:+917073902309">Call: +91 7073902309</a><a class="btn primary" href="#designs">Book Karo Website</a></div></div>
 </section>
 <section id="view-detail" class="hide"><button class="back" onclick="go('home')">← Wapas Designs</button><div class="panel" id="detail"></div></section>
 <section id="view-pay" class="hide"><button class="back" onclick="go('detail')">← Wapas Detail</button><div class="panel" id="pay"></div></section>
@@ -289,7 +289,7 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 <a class="floatwa" href="https://wa.me/917073902309">💬 WhatsApp</a>
 <script>
 const D=[
-["Colourful Street Food","demo-1/",4999,"Rang-biranga, mazedaar design — fast food aur street-style dukaan ke liye best."],
+["Colourful Street Food","demo-1/",5999,"Rang-biranga, mazedaar design — fast food aur street-style dukaan ke liye best."],
 ["Dark Premium","demo-2/",9999,"Dark premium look, royal feel — bade cafe/restaurant wali shaan."],
 ["Light Fresh","demo-3/",5999,"Halka, saaf aur fresh design — healthy/juice type business ke liye."],
 ["Rajasthani Royal","demo-4/",8999,"Rajasthani royal theme — paramparik aur shahi look."],
@@ -297,7 +297,7 @@ const D=[
 ["Neon Night","demo-6/",8999,"Neon night party look — raat wale cafe/club vibe ke liye."],
 ["Sunset Cafe","demo-7/",6499,"Sunset ke rang, garam aur cozy cafe feel."],
 ["Ocean Blue","demo-8/",6499,"Ocean blue thanda aur fresh look."],
-["Candy Pink","demo-9/",5499,"Candy pink cute design — bakery/dessert type ke liye."],
+["Candy Pink","demo-9/",5999,"Candy pink cute design — bakery/dessert type ke liye."],
 ["Forest Fresh","demo-10/",5999,"Hara-bhara forest fresh natural look."],
 ["Lavender Dream","demo-11/",6999,"Lavender soft dreamy premium feel."],
 ["Retro Diner","demo-12/",7499,"Purane zamane ka retro diner style, alag pehchan."]
@@ -313,14 +313,16 @@ document.getElementById('detail').innerHTML=`<h2>${sel.name}</h2><p class="sub">
 <h3 style="margin-top:26px">Is Design Me Saare Options</h3>
 <div class="feat">${FEAT.map(f=>`<div>✅ ${f}</div>`).join('')}</div>
 <div class="bill">Is design ki price<br><span class="tot">${money(sel.price)}</span><br><small style="color:var(--mut)">Apna domain chahiye to alag se: .in ₹600–₹1,100/saal, .com ₹700–₹2,000/saal (GST ke saath). Domain aapke naam par hoga.</small></div>
-<div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="openPay()">Payment Page Dekho →</button><a class="btn dark" href="${sel.link}" target="_blank" rel="noopener">👀 Live Demo Kholo</a><a class="btn wa" href="https://wa.me/917073902309?text=${encodeURIComponent('Namaste, mujhe '+sel.name+' ('+money(sel.price)+') pasand aaya hai. Mere business ke liye banana hai.')}">WhatsApp Par Baat Karo</a></div>
+<p style="color:var(--mut);line-height:1.7"><b>Abhi payment nahi karna?</b> Koi baat nahi — WhatsApp par order daal do, payment baad me kar sakte ho. Order message me design aur price apne aap aa jayega.</p>
+<div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="openPay()">Payment Page Dekho →</button><a class="btn wa" href="https://wa.me/917073902309?text=${encodeURIComponent('Namaste, main website order karna chahta/chahti hoon.\nDesign: '+sel.name+'\nPrice: '+money(sel.price)+'\nAbhi payment nahi kar raha/rahi, payment baad me karunga/karungi. Mere business ke liye ye design book kar dijiye.')}">💬 WhatsApp Par Order Karo — Payment Baad Me</a><a class="btn dark" href="${sel.link}" target="_blank" rel="noopener">👀 Live Demo Kholo</a></div>
 <p style="color:var(--mut)">For further inquiry, contact Aryan Saini: <a href="tel:+917073902309"><b>+91 7073902309</b></a></p>`;
 go('detail')}
 function openApp(){sel={name:APP[0],price:APP[1],link:null,desc:APP[2]};
 document.getElementById('detail').innerHTML=`<div style="font-size:52px">📲</div><h2>Mobile App</h2><p class="sub">${APP[2]}</p>
 <div class="feat">${["Android app setup","Menu / product aur order","Offers aur notification setup","Business ke naam par app","QR menu aur website ke saath jud sakti hai","Table / party booking bhi app me"].map(f=>`<div>✅ ${f}</div>`).join('')}</div>
 <div class="bill">Mobile app ki price<br><span class="tot">${money(APP[1])}</span></div>
-<div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="openPay()">Payment Page Dekho →</button><a class="btn wa" href="https://wa.me/917073902309?text=${encodeURIComponent('Namaste, mujhe Mobile App (₹20,000) apne business ke liye banwani hai.')}">WhatsApp Par Baat Karo</a></div>
+<p style="color:var(--mut);line-height:1.7"><b>Abhi payment nahi karna?</b> WhatsApp par order daal do, payment baad me kar sakte ho.</p>
+<div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="openPay()">Payment Page Dekho →</button><a class="btn wa" href="https://wa.me/917073902309?text=${encodeURIComponent('Namaste, main Mobile App order karna chahta/chahti hoon.\nPrice: ₹20,000\nAbhi payment nahi kar raha/rahi, payment baad me karunga/karungi. Mere business ke liye book kar dijiye.')}">💬 WhatsApp Par Order Karo — Payment Baad Me</a></div>
 <p style="color:var(--mut)">For further inquiry, contact Aryan Saini: <a href="tel:+917073902309"><b>+91 7073902309</b></a></p>`;
 go('detail')}
 function openPay(){const note=encodeURIComponent(sel.name+" - Buddy MenuKart Solution");const upi=`upi://pay?pa=9717131104-5@ybl&pn=${encodeURIComponent("Aryan Saini")}&am=${sel.price}&cu=INR&tn=${note}`;const msg=encodeURIComponent(`Namaste, maine ${sel.name} (${money(sel.price)}) ke liye UPI payment kar diya hai. Screenshot bhej raha/rahi hoon.`);
@@ -347,5 +349,5 @@ function editDemo(){document.getElementById('ed-show-name').textContent=val('ed-
 const p=parseInt(val('ed-price'))||0;document.getElementById('ed-show-price').textContent=money(p);
 const on=val('ed-stock')==="on";const s=document.getElementById('ed-show-stock');
 s.textContent=on?"Available":"Sold out";s.style.color=on?"#128c4a":"#c62828"}
-document.getElementById('g').innerHTML=D.map((x,i)=>`<article class="card"><div class="prev"><iframe loading="lazy" src="${x[1]}"></iframe></div><div class="meta"><b>Design ${i+1}: ${x[0]}</b><small>${x[3]}</small><span class="price"><b>${money(x[2])}</b><s>₹10,000+</s><em>Market se sasta</em></span></div><div class="actions"><a class="demo" href="${x[1]}" target="_blank" rel="noopener">👀 Demo Dekho</a><button class="select" onclick="openDesign(${i})">Select Karo →</button></div></article>`).join('');
+document.getElementById('g').innerHTML=D.map((x,i)=>`<article class="card"><div class="prev"><iframe loading="lazy" src="${x[1]}"></iframe></div><div class="meta"><b>Design ${i+1}: ${x[0]}</b><small>${x[3]}</small><span class="price"><b>${money(x[2])}</b><s>₹10,000+</s><em>Market se sasta</em></span></div><div class="actions"><a class="demo" href="${x[1]}" target="_blank" rel="noopener">👀 Demo Dekho</a><button class="select" onclick="openDesign(${i})">Book Karo Website →</button></div></article>`).join('');
 </script></body></html>
