@@ -305,7 +305,29 @@
   }
 </style>
 </head>
-<body>
+<body><style>.bc-social{background:#2B1608;color:#FFF9EC;font-family:inherit;position:relative;z-index:60}
+.bc-social-in{max-width:1100px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+.bc-social b{font-size:14px;margin-right:auto;letter-spacing:.02em}
+.bc-social button{width:38px;height:38px;border-radius:14px;border:1.5px solid #FFC400;background:transparent;color:#FFF9EC;display:grid;place-items:center;cursor:pointer;padding:8px}
+.bc-social button:hover,.bc-social button.on{background:#FFC400;color:#2B1608}
+.bc-social svg{width:20px;height:20px}
+.bc-panel{display:none;max-width:1100px;margin:0 auto;padding:4px 14px 14px;font-size:14px;line-height:1.7}
+.bc-panel.open{display:block}
+.bc-panel a{color:#FFC400;font-weight:800;text-decoration:none;margin-right:14px;white-space:nowrap}
+.bc-panel .bc-name{font-size:17px;font-weight:900}</style><div class="bc-social"><div class="bc-social-in"><b>Buddies Cafe</b>
+<button type="button" aria-label="Instagram" title="Instagram" onclick="bcToggle(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></button>
+<button type="button" aria-label="WhatsApp" title="WhatsApp" onclick="bcToggle(this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></button>
+<button type="button" aria-label="Call" title="Call" onclick="bcToggle(this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></button>
+<button type="button" aria-label="Location" title="Location" onclick="bcToggle(this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></button></div>
+<div class="bc-panel" id="bcPanel"><span class="bc-name">Buddies Cafe</span> (sample)<br>
+📍 Address: Main Market, Sikar, Rajasthan<br>🕘 Timing: Subah 9 baje – Raat 11 baje (roz)<br>📞 Phone: +91 7073902309<br>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram Kholo</a>
+<a href="https://wa.me/917073902309" target="_blank" rel="noopener">WhatsApp Karo</a>
+<a href="tel:+917073902309">Call Karo</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Buddies+Cafe+Sikar+Rajasthan" target="_blank" rel="noopener">Google Maps Par Dekho</a>
+<br><small>Ye sample details hain — asli cafe ki details yahan aayegi.</small></div></div>
+<script>function bcToggle(b){var p=document.getElementById('bcPanel');var was=b.classList.contains('on');document.querySelectorAll('.bc-social button').forEach(function(x){x.classList.remove('on')});if(was){p.classList.remove('open')}else{b.classList.add('on');p.classList.add('open')}}</script>
+
 
 <header class="hero">
   <div class="wrap hero-inner">
@@ -374,7 +396,7 @@
         <p>Price ya item badalna ho to print nahi karwana — website par turant update.</p>
       </div>
     </div>
-    <p class="price-line">Poora setup <b>₹10,000 ke andar</b> — website + QR, sab included.</p>
+    <p class="price-line">Website + QR setup ke saath <b>basic Google SEO</b> bhi — taaki Google search me cafe upar dikhe.</p>
   </section>
 
   <footer>
