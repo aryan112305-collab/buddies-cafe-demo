@@ -12,4 +12,7 @@
 - Demo 10: demo-10/
 - Demo 11: demo-11/
 - Demo 12: demo-12/
+- Demo 13: demo-13/
+- Demo 14: demo-14/
+- Demo 15: demo-15/
 - Kitchen: kitchen/ (staff screen, live orders)

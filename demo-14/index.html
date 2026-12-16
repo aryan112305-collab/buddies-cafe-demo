@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buddies Cafe — ShopStyle Teal | QR Menu</title><meta name="description" content="Buddies Cafe QR menu, table se order karo.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f6f8;color:#282c3f;padding-bottom:78px}
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 2px 14px #0002;padding:10px 14px}
+.top{display:flex;align-items:center;gap:10px;max-width:1100px;margin:auto}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px}.logo b{color:#0aa6a6}.logo small{display:block;font-size:10px;letter-spacing:2px;color:#7e818c;font-weight:700}
+.icons{margin-left:auto;display:flex;gap:16px;font-size:20px}.icons span{position:relative;cursor:pointer}.badge{position:absolute;top:-7px;right:-9px;background:#0aa6a6;color:#fff;font-size:10px;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;font-weight:800}
+.dhamaka{max-width:1100px;margin:10px auto 0;background:linear-gradient(90deg,#0aa6a6,#14c8b8);color:#fff;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;text-align:center}
+.search{max-width:1100px;margin:10px auto 0;display:flex;gap:8px}.search input{flex:1;border:1px solid #d4d5d9;border-radius:10px;padding:12px 14px;font-size:15px;background:#f5f5f6;outline-color:#0aa6a6}
+.search select{border:1px solid #d4d5d9;border-radius:10px;background:#fff;padding:0 8px}
+main{max-width:1100px;margin:auto;padding:12px}
+.carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.carousel::-webkit-scrollbar{display:none}
+.banner{min-width:92%;scroll-snap-align:start;border-radius:18px;padding:26px 22px;color:#fff;min-height:150px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 24px #0003}
+@media(min-width:700px){.banner{min-width:48%}}
+.banner h1{margin:0;font-size:30px;line-height:1.1}.banner p{margin:8px 0 0;opacity:.95;font-weight:600}
+.b1{background:linear-gradient(120deg,#0aa6a6,#14c8b8)}.b2{background:linear-gradient(120deg,#07332f,#0aa6a6)}.b3{background:linear-gradient(120deg,#f59e0b,#ef4444)}
+.cats{display:flex;gap:16px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{text-align:center;min-width:70px;cursor:pointer;background:none;border:0;font:inherit;color:inherit}
+.cat .cir{width:66px;height:66px;border-radius:50%;margin:auto;display:grid;place-items:center;font-size:30px;background:#e8fbf8;border:2px solid transparent;box-shadow:0 4px 12px #0001}
+.cat.on .cir{border-color:#0aa6a6;transform:scale(1.05)}.cat span{font-size:12px;font-weight:700;display:block;margin-top:6px}
+h2.sec{font-size:20px;margin:20px 0 4px;letter-spacing:1px;text-transform:uppercase}h2.sec i{color:#0aa6a6;font-style:normal}
+.sub{color:#7e818c;margin:0 0 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 14px #0001;display:flex;flex-direction:column}
+.thumb{height:118px;display:grid;place-items:center;font-size:52px;position:relative}
+.tag{position:absolute;top:8px;left:8px;background:#fff;color:#0aa6a6;font-size:10px;font-weight:900;padding:3px 7px;border-radius:6px;letter-spacing:.5px}
+.veg{position:absolute;top:8px;right:8px;width:16px;height:16px;border:2px solid #0a8a3a;background:#fff;display:grid;place-items:center}.veg:after{content:"";width:7px;height:7px;border-radius:50%;background:#0a8a3a}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.brand{font-weight:800;font-size:14px}.name{color:#535766;font-size:13px;line-height:1.35;flex:1}
+.price{font-weight:900}.price small{color:#0a8a3a;font-weight:800}
+.add{margin-top:8px;border:1.5px solid #0aa6a6;color:#0aa6a6;background:#fff;font-weight:900;border-radius:9px;padding:9px;cursor:pointer;font-size:14px}
+.add:active{background:#e8fbf8}.qty{display:flex;align-items:center;justify-content:space-between;margin-top:8px;background:#0aa6a6;color:#fff;border-radius:9px;font-weight:900}
+.qty button{background:none;border:0;color:#fff;font-size:19px;padding:7px 14px;cursor:pointer}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;box-shadow:0 -3px 16px #0002;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav.bottom button{background:none;border:0;font:inherit;font-size:11px;font-weight:700;color:#535766;cursor:pointer}nav.bottom button b{display:block;font-size:20px}
+nav.bottom button.on{color:#0aa6a6}
+#cartBar{position:fixed;left:12px;right:12px;bottom:74px;z-index:41;background:#07332f;color:#fff;border:0;border-radius:14px;padding:15px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 10px 24px #0005;display:none}
+#modal{display:none;position:fixed;inset:0;background:#0008;z-index:60;align-items:flex-end;justify-content:center}
+#sheet{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;padding:14px 0}
+.bigBtn{width:100%;background:#0aa6a6;color:#fff;border:0;border-radius:12px;padding:15px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
+.ghostBtn{width:100%;background:#fff;border:1px solid #d4d5d9;border-radius:12px;padding:13px;font-weight:800;cursor:pointer;margin-top:8px}
+input.name{width:100%;padding:12px;border:1px solid #d4d5d9;border-radius:10px;margin-top:10px;font-size:15px}
+.tableLock{background:#e8fbf8;border-radius:10px;padding:10px;font-weight:800;text-align:center}
+.empty{text-align:center;color:#7e818c;padding:40px 10px}
+footer{text-align:center;color:#7e818c;font-size:12px;padding:24px}
+</style></head><body>
+<header><div class="top"><div class="logo">Buddies<b>Cafe</b><small>ShopStyle Teal · PURE VEG · SIKAR</small></div>
+<div class="icons"><span title="Offers" onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})">🎁</span><span title="Bag" onclick="openCart()">🛍️<span class="badge" id="bagCount">0</span></span></div></div>
+<div class="dhamaka">🔥 Aaj Ke Dhamake — Table QR se order karo, bina waiter bulaye!</div>
+<div class="search"><input id="q" placeholder="🔍 Pizza, burger, shake dhundho..."><select id="sort"><option value="">Sort</option><option value="low">Price kam → zyada</option><option value="high">Price zyada → kam</option></select></div></header>
+<main>
+<div class="carousel" id="offers">
+<div class="banner b1"><h1>TASTE KA<br>GRAND SALE 🎉</h1><p>144+ items · Table par seedha order</p></div>
+<div class="banner b2"><h1>SCAN. ORDER.<br>CHILL. 😎</h1><p>QR scan karo, khana kitchen tak seedha</p></div>
+<div class="banner b3"><h1>COMBO<br>DHAMAKA 🍱</h1><p>Thali aur combo par khaas daam</p></div>
+</div>
+<div class="cats" id="cats"></div>
+<div id="menu"></div>
+<footer>Buddies Cafe · ShopStyle Teal demo<br>Buddy MenuKart Solution, JJN</footer>
+</main>
+<button id="cartBar" onclick="openCart()"></button>
+<nav class="bottom">
+<button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><b>🏠</b>Home</button>
+<button onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})"><b>▦</b>Categories</button>
+<button onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})"><b>🏷️</b>Offers</button>
+<button onclick="openCart()"><b>🛍️</b>Bag</button>
+</nav>
+<div id="modal"><div id="sheet"></div></div>
+<script>
+var MENU=[{"name": "Fast Food", "subs": [{"name": "Pizza", "items": [{"n": "Buddies Special Pizza", "p": 365}, {"n": "Chilli Paneer Pizza", "p": 335}, {"n": "Paneer Makhani Pizza", "p": 335}, {"n": "Garlic Mushroom Pizza", "p": 295}, {"n": "Mushroom Pizza", "p": 285}, {"n": "Onion Capsicum Pizza", "p": 285}, {"n": "Vegetable Delight Pizza", "p": 270}, {"n": "Capsicum Pizza", "p": 245}, {"n": "Plain Cheese / Cheese Pizza", "p": 230}, {"n": "Tomato Pizza", "p": 245}, {"n": "Vegetable Pizza", "p": 399}, {"n": "OTC Pizza", "p": 210}, {"n": "Buddies Loaded Special Pizza", "p": 389}, {"n": "Buddies Special Pizza (8\")", "p": 279}, {"n": "Peppy Paneer Pizza", "p": 259}, {"n": "Onion Capsicum Tomato Pizza", "p": 189}, {"n": "Corn and Cheese Pizza", "p": 169}, {"n": "Margherita Pizza", "p": 149}, {"n": "Mexican Pizza (8\")", "p": 380}, {"n": "Tandoori Paneer Pizza (8\")", "p": 350}]}, {"name": "Burger", "items": [{"n": "Cheese Burger", "p": 95}, {"n": "Mushroom Burger", "p": 120}, {"n": "Paneer Burger", "p": 110}, {"n": "Paneer Patty Burger", "p": 135}, {"n": "Vegetable Burger", "p": 70}, {"n": "Paneer Tikka Burger", "p": 165}]}, {"name": "Sandwich", "items": [{"n": "Club Sandwich", "p": 120}, {"n": "Three Layered Puff Sandwich", "p": 135}, {"n": "Maharaja Sandwich", "p": 215}, {"n": "Paneer Tikka Sandwich", "p": 169}, {"n": "Buddies Special Sandwich", "p": 199}, {"n": "Veg Grilled Sandwich", "p": 110}, {"n": "Cheese Sandwich", "p": 119}, {"n": "Veg Sandwich", "p": 89}]}, {"name": "Chinese / Pasta / Momos", "items": [{"n": "Dry Manchurian", "p": 190}, {"n": "Mushroom Noodles", "p": 120}, {"n": "Veg Chowmein", "p": 230}, {"n": "Penne Alfredo Pasta (White)", "p": 299}, {"n": "Alfredo White Sauce Pasta", "p": 190}, {"n": "Arrabiata Red Sauce Pasta", "p": 160}, {"n": "Red Sauce Pasta", "p": 195}, {"n": "Chilli Paneer", "p": 372}, {"n": "Paneer 65", "p": 310}, {"n": "Veg Spring Roll", "p": 245}, {"n": "Paneer Momos", "p": 170}, {"n": "Veg Momos", "p": 110}, {"n": "Extra Momo Chutney", "p": 35}, {"n": "Chilli Garlic Noodles", "p": null}]}, {"name": "Fries / Snacks", "items": [{"n": "Loaded Fries", "p": 150}, {"n": "Masala French Fries", "p": 135}, {"n": "Plain French Fries", "p": 110}, {"n": "Cheese Maggie", "p": 95}, {"n": "Bhel Puri", "p": 89}]}]}, {"name": "Main Course", "subs": [{"name": "Paneer ki Sabzi", "items": [{"n": "Kadhai Paneer", "p": 410}, {"n": "Paneer Lababdar", "p": 450}, {"n": "Shahi Paneer", "p": 320}, {"n": "Paneer Tikka Masala", "p": 340}, {"n": "Matar Paneer", "p": null}]}, {"name": "Veg / Kaju Curry", "items": [{"n": "Buddies Special Anguri Veg", "p": 419}, {"n": "Kaju Curry", "p": 380}, {"n": "Sweet Khoya Kaju Curry", "p": 320}, {"n": "Mix Veg", "p": null}]}, {"name": "Dal", "items": [{"n": "Dal Fry", "p": 250}, {"n": "Dal Makhani", "p": null}]}, {"name": "Tandoor / Tikka / Rolls", "items": [{"n": "Buddies Special Sigri Platter", "p": 699}, {"n": "Paneer Tikka", "p": 372}, {"n": "Achari Paneer Tikka", "p": 372}, {"n": "Hariyali Paneer Tikka", "p": 384}, {"n": "Lehsooni Paneer Tikka", "p": 372}, {"n": "Malai Paneer Seekh Kabab", "p": 384}, {"n": "Malai Paneer Tikka", "p": 408}, {"n": "Stuff Paneer Tikka", "p": 444}, {"n": "Tiranga Paneer Tikka", "p": 348}, {"n": "Paneer Angara Tikka", "p": 319}, {"n": "Soya Malai Tikka", "p": 339}, {"n": "Chef Special Paneer Multani Tikka", "p": 399}, {"n": "Paneer Steak Sizzler", "p": 432}, {"n": "Paneer Tikka Roll", "p": 300}, {"n": "Chilli Paneer Roll", "p": 264}, {"n": "Paneer Roll", "p": 288}, {"n": "Paneer Pakoda (10 pcs)", "p": 288}, {"n": "Dahi Ke Kebab", "p": null}, {"n": "Mushroom Tikka", "p": null}]}, {"name": "South Indian / Dosa", "items": [{"n": "Mysore Masala Dosa", "p": 229}, {"n": "Paneer Masala Dosa", "p": 299}, {"n": "Chilli Paneer Dosa", "p": 299}, {"n": "Cheese Chilli Paneer Dosa", "p": 329}, {"n": "Plain Dosa", "p": 149}, {"n": "Chef Special Dosa", "p": 349}, {"n": "Masala Dosa", "p": null}]}, {"name": "Roti / Paratha / Naan", "items": [{"n": "Aloo Pyaz Paratha", "p": 114}, {"n": "Paneer Paratha", "p": 144}, {"n": "Aloo Paratha", "p": 79}, {"n": "Cheese Paratha", "p": 109}, {"n": "Plain Paratha", "p": 39}, {"n": "Tawa Roti", "p": 20}]}, {"name": "Thali / Combo", "items": [{"n": "Paneer Naan Combo", "p": 299}, {"n": "Dal Makhani Jeera Rice Combo", "p": 299}, {"n": "Dal Makhani Naan Combo", "p": 299}, {"n": "Paneer Jeera Rice Combo", "p": 299}, {"n": "Student Thali", "p": 222}, {"n": "Buddies Special Thali", "p": 432}, {"n": "Jain Thali", "p": 330}, {"n": "Special Dal Bati Churma", "p": 350}]}, {"name": "Nashta / Breakfast", "items": [{"n": "Matar Kulcha", "p": 264}, {"n": "Chole Bhature", "p": null}, {"n": "Poha", "p": null}, {"n": "Dal Kachori", "p": null}, {"n": "Dal Pakwan", "p": null}]}]}, {"name": "Salad", "subs": [{"name": "", "items": [{"n": "Green Salad", "p": 95}, {"n": "Russian Salad", "p": 169}]}]}, {"name": "Shakes / Drinks", "subs": [{"name": "Cold Coffee", "items": [{"n": "Cold Coffee", "p": 135}, {"n": "Cold Coffee with Choco Chips", "p": 175}, {"n": "Cold Coffee with Chocolate Ice Cream", "p": 139}]}, {"name": "Shakes", "items": [{"n": "Alphonso Mango Milkshake", "p": 190}, {"n": "Mango Shake", "p": 129}, {"n": "Chocolate Shake", "p": 160}, {"n": "Oreo Shake", "p": 200}, {"n": "Butterscotch Shake", "p": 135}, {"n": "Pan Shake", "p": 135}, {"n": "Vanilla Shake", "p": 110}, {"n": "Strawberry Shake", "p": 129}, {"n": "Pineapple Shake", "p": 135}]}, {"name": "Soda / Lassi / Chhachh", "items": [{"n": "Ice Cream Soda", "p": 110}, {"n": "Fresh Lime Soda", "p": 79}, {"n": "Fresh Lime Water", "p": 40}, {"n": "Soft Drink", "p": 40}, {"n": "Masala Soda", "p": 89}, {"n": "Masala Chhachh", "p": 55}, {"n": "Buddies Special Lassi", "p": 149}, {"n": "Sweet Lassi", "p": 85}, {"n": "Plain Dahi", "p": 69}]}, {"name": "Hot Drinks / Extra", "items": [{"n": "Hot Coffee", "p": 50}, {"n": "Mineral Water", "p": 25}, {"n": "Extra Bhatura", "p": 45}]}]}, {"name": "Ice Cream / Dessert", "subs": [{"name": "Ice Cream", "items": [{"n": "Vanilla Ice Cream", "p": 50}, {"n": "Pink Rose Ice Cream", "p": 50}, {"n": "Strawberry Ice Cream", "p": 60}, {"n": "Butterscotch Ice Cream", "p": 65}, {"n": "Mango Ice Cream", "p": 65}, {"n": "Chocolate Ice Cream", "p": 65}]}, {"name": "Dessert / Cake", "items": [{"n": "Hot Gulab Jamun with Vanilla Ice Cream", "p": 169}, {"n": "Chocolate Pastry", "p": 75}, {"n": "Eggless Chocolate Cake (450g)", "p": 489}]}]}];
+var EMOJI={"Fast Food":"🍕","Main Course":"🍛","Salad":"🥗","Shakes / Drinks":"🥤","Ice Cream / Dessert":"🍨"};
+var SUBEMOJI={"Pizza":"🍕","Burger":"🍔","Sandwich":"🥪","Chinese / Pasta / Momos":"🍜","Fries / Snacks":"🍟","Paneer ki Sabzi":"🧀","Tandoor / Tikka / Rolls":"🔥","South Indian / Dosa":"🫓","Roti / Paratha / Naan":"🫓","Thali / Combo":"🍱","Nashta / Breakfast":"☀️","Cold Coffee":"🧋","Shakes":"🥤","Ice Cream":"🍨","Dessert / Cake":"🍰"};
+var GRAD=["linear-gradient(135deg,#ffe3ec,#ffc2d4)","linear-gradient(135deg,#fff3d6,#ffe0a3)","linear-gradient(135deg,#dcfce7,#a7f3d0)","linear-gradient(135deg,#dbeafe,#bfdbfe)","linear-gradient(135deg,#ede9fe,#ddd6fe)","linear-gradient(135deg,#ffedd5,#fed7aa)"];
+var ITEMS=[],id=0;
+MENU.forEach(function(c){c.subs.forEach(function(s){s.items.forEach(function(it){ITEMS.push({id:id++,n:it.n,p:it.p,cat:c.name,sub:s.name||c.name});});});});
+window.ITEMS=ITEMS;
+var params=new URLSearchParams(location.search);
+var raw=(params.get("table")||params.get("t")||"").trim();
+var tableNo=/^\d{1,3}$/.test(raw)?parseInt(raw,10):null;
+window.tableNo=tableNo;
+var cart={};window.cart=cart;
+var catFilter="All";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function qty(i){return cart[i]||0;}
+function count(){return Object.values(cart).reduce(function(a,b){return a+b;},0);}
+function total(){return Object.keys(cart).reduce(function(a,i){var it=ITEMS[i];return a+(it.p?it.p*cart[i]:0);},0);}
+window.chg=function(i,d){cart[i]=Math.max(0,qty(i)+d);if(!cart[i])delete cart[i];render();if(document.getElementById("modal").style.display==="flex"&&document.getElementById("sheet").dataset.view==="cart")openCart();};
+function addBtn(it){
+ if(it.p==null)return '<button class="add" onclick="alert(\'Is item ka price counter par confirm hoga 🙏\')">Price Poochho</button>';
+ if(!qty(it.id))return '<button class="add" onclick="chg('+it.id+',1)">ADD +</button>';
+ return '<div class="qty"><button onclick="chg('+it.id+',-1)">−</button><span>'+qty(it.id)+'</span><button onclick="chg('+it.id+',1)">+</button></div>';
+}
+function renderCats(){
+ var cats=["All"].concat(MENU.map(function(c){return c.name;}));
+ document.getElementById("cats").innerHTML=cats.map(function(c){
+  return '<button class="cat'+(catFilter===c?" on":"")+'" onclick="setCat(\''+esc(c)+'\')"><span class="cir">'+(c==="All"?"✨":EMOJI[c]||"🍽️")+'</span><span>'+esc(c)+'</span></button>';
+ }).join("");
+}
+window.setCat=function(c){catFilter=c;render();document.getElementById("menu").scrollIntoView({behavior:"smooth"});};
+function render(){
+ renderCats();
+ var q=document.getElementById("q").value.trim().toLowerCase();
+ var sort=document.getElementById("sort").value;
+ var html="";
+ MENU.forEach(function(c){
+  if(catFilter!=="All"&&catFilter!==c.name)return;
+  var items=ITEMS.filter(function(it){return it.cat===c.name&&(!q||it.n.toLowerCase().includes(q)||it.sub.toLowerCase().includes(q));});
+  if(!items.length)return;
+  if(sort==="low")items=items.slice().sort(function(a,b){return (a.p==null?9e9:a.p)-(b.p==null?9e9:b.p);});
+  if(sort==="high")items=items.slice().sort(function(a,b){return (b.p||0)-(a.p||0);});
+  html+='<h2 class="sec">'+esc(c.name)+' <i>· '+items.length+' items</i></h2><p class="sub">Pure veg · Table se seedha order</p><div class="grid">';
+  html+=items.map(function(it,i){
+   return '<div class="card"><div class="thumb" style="background:'+GRAD[it.id%GRAD.length]+'">'+(SUBEMOJI[it.sub]||EMOJI[it.cat]||"🍽️")+(i<3?'<span class="tag">BESTSELLER</span>':"")+'<span class="veg"></span></div>'
+   +'<div class="body"><div class="brand">Buddies Cafe</div><div class="name">'+esc(it.n)+'</div>'
+   +'<div class="price">'+(it.p==null?"Price counter par":"₹"+it.p+' <small>· '+esc(it.sub)+'</small>')+'</div>'+addBtn(it)+'</div></div>';
+  }).join("");
+  html+="</div>";
+ });
+ document.getElementById("menu").innerHTML=html||'<div class="empty">😕 Kuch nahi mila buddy, doosra naam try karo.</div>';
+ document.getElementById("bagCount").textContent=count();
+ var bar=document.getElementById("cartBar");
+ if(count()){bar.style.display="block";bar.textContent="🛍️ "+count()+" items · ₹"+total()+(tableNo?" · Table "+tableNo:"")+" — Bag Dekho →";}
+ else bar.style.display="none";
+}
+window.openCart=function(){
+ var sheet=document.getElementById("sheet");sheet.dataset.view="cart";
+ var list=Object.keys(cart).map(function(i){return{it:ITEMS[i],q:cart[i]};});
+ if(!list.length){sheet.innerHTML='<h2>Bag khaali hai 🛍️</h2><p class="sub">Kuch tasty ADD karo pehle.</p><button class="ghostBtn" onclick="closeModal()">Band karo</button>';}
+ else{
+  sheet.innerHTML='<h2>🛍️ Aapka Bag</h2><div class="tableLock">🔒 '+(tableNo?("Table "+tableNo+" — QR se auto select hua"):"Aapki QR wali table — scan se auto select")+'</div>'
+  +list.map(function(x){return '<div class="line"><span>'+esc(x.it.n)+'<br><small>'+(x.it.p==null?"":"₹"+x.it.p+" × "+x.q)+'</small></span><span><b>'+(x.it.p==null?"—":"₹"+x.it.p*x.q)+'</b></span></div>';}).join("")
+  +'<div class="total"><span>Total</span><span>₹'+total()+'</span></div>'
+  +'<input class="name" id="custName" placeholder="Aapka naam (optional)">'
+  +'<button class="bigBtn" onclick="placeOrder()">Order Karo ✅</button>'
+  +'<button class="ghostBtn" onclick="closeModal()">Menu par wapas</button>';
+ }
+ document.getElementById("modal").style.display="flex";
+};
+window.closeModal=function(){document.getElementById("modal").style.display="none";};
+window.placeOrder=function(){
+ var name=(document.getElementById("custName")||{}).value||"";
+ var sheet=document.getElementById("sheet");sheet.dataset.view="done";
+ sheet.innerHTML='<div style="text-align:center;padding:14px"><div style="font-size:56px">🎉</div><h2>Order Mil Gaya!</h2><p><b>'+(tableNo?("Table "+tableNo):"Aapki table")+'</b> · '+count()+' items · <b>₹'+total()+'</b></p>'
+ +(name?'<p>Naam: '+esc(name)+'</p>':"")
+ +'<p class="sub">15–20 minute me khana table par hoga. Tab tak chill karo 😎</p>'
+ +'<button class="bigBtn" onclick="closeModal()">Theek Hai 👍</button></div>';
+ cart={};window.cart=cart;render();
+};
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal();});
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+render();
+</script><script src="../kitchen/orders.js"></script>
+</body></html>
