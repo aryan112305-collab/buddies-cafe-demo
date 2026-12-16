@@ -46,9 +46,56 @@ input.name{width:100%;padding:12px;border:1px solid #d4d5d9;border-radius:10px;m
 .tableLock{background:#f4efff;border-radius:10px;padding:10px;font-weight:800;text-align:center}
 .empty{text-align:center;color:#7e818c;padding:40px 10px}
 footer{text-align:center;color:#7e818c;font-size:12px;padding:24px}
+.flyItem{position:fixed;z-index:999;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:34px;pointer-events:none;box-shadow:0 14px 30px #0005;border:3px solid #fff;will-change:transform,opacity}
+@keyframes bagBounce{0%{transform:scale(1)}35%{transform:scale(1.35,.75)}60%{transform:scale(.85,1.2)}80%{transform:scale(1.12,.92)}100%{transform:scale(1)}}
+#bagIcon{display:inline-block}#bagIcon.bagHit{animation:bagBounce .55s ease}
+@keyframes badgePop{0%{transform:scale(1)}45%{transform:scale(1.7)}100%{transform:scale(1)}}
+.badge.badgePop{animation:badgePop .45s ease}
+.spark{position:fixed;z-index:998;pointer-events:none;font-size:14px;will-change:transform,opacity}
+.add.added{background:#0a8a3a!important;border-color:#0a8a3a!important;color:#fff!important;transition:background .2s}
+@media(prefers-reduced-motion:reduce){#bagIcon.bagHit,.badge.badgePop{animation:none}}
+html{scroll-behavior:smooth}
+header{transition:box-shadow .3s}header.scrolled{box-shadow:0 6px 22px #0003}
+.dhamaka{background-size:200% 100%;animation:shimmer 3.2s linear infinite}
+@keyframes shimmer{0%{background-position:0% 0}100%{background-position:200% 0}}
+.banner{transition:transform .35s}.banner:active{transform:scale(.985)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.dots span{width:7px;height:7px;border-radius:99px;background:#d4d5d9;transition:all .35s}
+.dots span.on{width:22px;background:#282c3f}
+.cat{transition:transform .18s}.cat:active{transform:scale(.86)}
+.cat .cir{transition:transform .25s,border-color .25s}
+@keyframes catPop{0%{transform:scale(.8)}55%{transform:scale(1.18)}100%{transform:scale(1.05)}}
+.cat.on .cir{animation:catPop .45s ease}
+#cats.noanim .cat.on .cir{animation:none}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.card{animation:cardIn .5s cubic-bezier(.2,.8,.3,1) both;transition:transform .25s,box-shadow .25s}
+#menu.noanim .card{animation:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0002}
+.card:active{transform:scale(.965)}
+.thumb{transition:font-size .25s}.card:hover .thumb{font-size:60px}
+.add{transition:transform .18s,background .2s,color .2s}.add:hover{transform:translateY(-1px)}.add:active{transform:scale(.95)}
+.qty span{animation:badgePop .3s ease;display:inline-block}
+.qty button{transition:transform .15s}.qty button:active{transform:scale(1.35)}
+nav.bottom button{transition:transform .18s,color .2s}nav.bottom button:active{transform:scale(.85)}
+@keyframes navPop{0%{transform:translateY(0)}45%{transform:translateY(-5px) scale(1.2)}100%{transform:none}}
+nav.bottom button.on b{animation:navPop .5s ease}
+@keyframes barPop{0%{transform:translateY(16px) scale(.96);opacity:0}60%{transform:translateY(-3px) scale(1.02);opacity:1}100%{transform:none;opacity:1}}
+#cartBar.barPop{animation:barPop .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#modal.open{animation:fadeIn .25s ease}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+#sheet.sheetIn{animation:sheetUp .38s cubic-bezier(.2,.9,.3,1)}
+.checkWrap{width:92px;height:92px;margin:6px auto}
+.checkWrap circle{fill:none;stroke:#0a8a3a;stroke-width:5;stroke-linecap:round;stroke-dasharray:290;stroke-dashoffset:290;transform:rotate(-90deg);transform-origin:center;animation:drawC .7s ease forwards}
+.checkWrap path{fill:none;stroke:#0a8a3a;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:drawC .45s .55s ease forwards}
+@keyframes drawC{to{stroke-dashoffset:0}}
+.confetti{position:fixed;top:-14px;z-index:1000;width:9px;height:14px;border-radius:2px;pointer-events:none;will-change:transform,opacity}
+.search input{transition:box-shadow .25s,transform .25s}.search input:focus{box-shadow:0 6px 18px #0002;transform:scale(1.01)}
+.bigBtn{transition:transform .18s}.bigBtn:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.card,.cat.on .cir,.dhamaka,nav.bottom button.on b,#cartBar.barPop,#sheet.sheetIn,#modal.open{animation:none}html{scroll-behavior:auto}}
 </style></head><body>
 <header><div class="top"><div class="logo">Buddies<b>Cafe</b><small>ShopStyle Royal · PURE VEG · SIKAR</small></div>
-<div class="icons"><span title="Offers" onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})">🎁</span><span title="Bag" onclick="openCart()">🛍️<span class="badge" id="bagCount">0</span></span></div></div>
+<div class="icons"><span title="Offers" onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})">🎁</span><span title="Bag" id="bagIcon" onclick="openCart()">🛍️<span class="badge" id="bagCount">0</span></span></div></div>
 <div class="dhamaka">🔥 Aaj Ke Dhamake — Table QR se order karo, bina waiter bulaye!</div>
 <div class="search"><input id="q" placeholder="🔍 Pizza, burger, shake dhundho..."><select id="sort"><option value="">Sort</option><option value="low">Price kam → zyada</option><option value="high">Price zyada → kam</option></select></div></header>
 <main>
@@ -88,10 +135,53 @@ function qty(i){return cart[i]||0;}
 function count(){return Object.values(cart).reduce(function(a,b){return a+b;},0);}
 function total(){return Object.keys(cart).reduce(function(a,i){var it=ITEMS[i];return a+(it.p?it.p*cart[i]:0);},0);}
 window.chg=function(i,d){cart[i]=Math.max(0,qty(i)+d);if(!cart[i])delete cart[i];render();if(document.getElementById("modal").style.display==="flex"&&document.getElementById("sheet").dataset.view==="cart")openCart();};
+
+window.addAnim=function(btn,i){
+ var card=btn.closest(".card"),thumb=card?card.querySelector(".thumb"):null;
+ var bag=document.getElementById("bagIcon");
+ var isAdd=btn.classList.contains("add");
+ if(isAdd){btn.classList.add("added");btn.textContent="✓ Added";btn.disabled=true;}
+ var done=false;
+ function land(){
+   if(done)return;done=true;
+   chg(i,1);
+   if(bag){bag.classList.remove("bagHit");void bag.offsetWidth;bag.classList.add("bagHit");
+     var bd=document.getElementById("bagCount");bd.classList.remove("badgePop");void bd.offsetWidth;bd.classList.add("badgePop");
+     sparkle(bag);}
+ }
+ if(!thumb||!bag||matchMedia("(prefers-reduced-motion: reduce)").matches){setTimeout(land,isAdd?450:0);return;}
+ var t=thumb.getBoundingClientRect(),b=bag.getBoundingClientRect();
+ var fly=document.createElement("div");fly.className="flyItem";
+ fly.textContent=(thumb.textContent||"🍽️").replace(/BESTSELLER/g,"").trim().slice(0,2)||"🍽️";
+ fly.style.background=getComputedStyle(thumb).backgroundImage||"#fff";
+ fly.style.left=(t.left+t.width/2-32)+"px";fly.style.top=(t.top+t.height/2-32)+"px";
+ document.body.appendChild(fly);
+ var dx=(b.left+b.width/2)-(t.left+t.width/2),dy=(b.top+b.height/2)-(t.top+t.height/2);
+ var lift=Math.min(140,Math.max(60,Math.abs(dy)*0.35));
+ var anim=fly.animate([
+  {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1,offset:0},
+  {transform:"translate("+(dx*0.45)+"px,"+(dy*0.45-lift)+"px) scale(.72) rotate(-12deg)",opacity:1,offset:.48},
+  {transform:"translate("+dx+"px,"+dy+"px) scale(.12) rotate(18deg)",opacity:.85,offset:1}
+ ],{duration:720,easing:"cubic-bezier(.25,.7,.35,1)",fill:"forwards"});
+ setTimeout(land,640);
+ anim.onfinish=function(){fly.remove();land();};
+ setTimeout(function(){if(fly.parentNode)fly.remove();land();},1100);
+};
+function sparkle(bag){
+ var b=bag.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ ["✨","⭐","✨","💫","✨","⭐"].forEach(function(s,k){
+  var el=document.createElement("span");el.className="spark";el.textContent=s;
+  el.style.left=(cx-7)+"px";el.style.top=(cy-7)+"px";document.body.appendChild(el);
+  var a=(k/6)*Math.PI*2,d=34+Math.random()*16;
+  el.animate([{transform:"translate(0,0) scale(.4)",opacity:1},
+   {transform:"translate("+(Math.cos(a)*d)+"px,"+(Math.sin(a)*d-10)+"px) scale(1.15)",opacity:0}],
+   {duration:520,easing:"ease-out",fill:"forwards"}).onfinish=function(){el.remove();};
+ });
+}
 function addBtn(it){
  if(it.p==null)return '<button class="add" onclick="alert(\'Is item ka price counter par confirm hoga 🙏\')">Price Poochho</button>';
- if(!qty(it.id))return '<button class="add" onclick="chg('+it.id+',1)">ADD +</button>';
- return '<div class="qty"><button onclick="chg('+it.id+',-1)">−</button><span>'+qty(it.id)+'</span><button onclick="chg('+it.id+',1)">+</button></div>';
+ if(!qty(it.id))return '<button class="add" onclick="addAnim(this,'+it.id+')">ADD +</button>';
+ return '<div class="qty"><button onclick="chg('+it.id+',-1)">−</button><span>'+qty(it.id)+'</span><button onclick="addAnim(this,'+it.id+')">+</button></div>';
 }
 function renderCats(){
  var cats=["All"].concat(MENU.map(function(c){return c.name;}));
@@ -99,7 +189,7 @@ function renderCats(){
   return '<button class="cat'+(catFilter===c?" on":"")+'" onclick="setCat(\''+esc(c)+'\')"><span class="cir">'+(c==="All"?"✨":EMOJI[c]||"🍽️")+'</span><span>'+esc(c)+'</span></button>';
  }).join("");
 }
-window.setCat=function(c){catFilter=c;render();document.getElementById("menu").scrollIntoView({behavior:"smooth"});};
+window.setCat=function(c){catFilter=c;document.getElementById("menu").classList.remove("noanim");document.getElementById("cats").classList.remove("noanim");render();setTimeout(function(){document.getElementById("menu").classList.add("noanim");document.getElementById("cats").classList.add("noanim");},900);document.getElementById("menu").scrollIntoView({behavior:"smooth"});};
 function render(){
  renderCats();
  var q=document.getElementById("q").value.trim().toLowerCase();
@@ -113,7 +203,7 @@ function render(){
   if(sort==="high")items=items.slice().sort(function(a,b){return (b.p||0)-(a.p||0);});
   html+='<h2 class="sec">'+esc(c.name)+' <i>· '+items.length+' items</i></h2><p class="sub">Pure veg · Table se seedha order</p><div class="grid">';
   html+=items.map(function(it,i){
-   return '<div class="card"><div class="thumb" style="background:'+GRAD[it.id%GRAD.length]+'">'+(SUBEMOJI[it.sub]||EMOJI[it.cat]||"🍽️")+(i<3?'<span class="tag">BESTSELLER</span>':"")+'<span class="veg"></span></div>'
+   return '<div class="card" style="animation-delay:'+((i%8)*45)+'ms"><div class="thumb" style="background:'+GRAD[it.id%GRAD.length]+'">'+(SUBEMOJI[it.sub]||EMOJI[it.cat]||"🍽️")+(i<3?'<span class="tag">BESTSELLER</span>':"")+'<span class="veg"></span></div>'
    +'<div class="body"><div class="brand">Buddies Cafe</div><div class="name">'+esc(it.n)+'</div>'
    +'<div class="price">'+(it.p==null?"Price counter par":"₹"+it.p+' <small>· '+esc(it.sub)+'</small>')+'</div>'+addBtn(it)+'</div></div>';
   }).join("");
@@ -122,8 +212,8 @@ function render(){
  document.getElementById("menu").innerHTML=html||'<div class="empty">😕 Kuch nahi mila buddy, doosra naam try karo.</div>';
  document.getElementById("bagCount").textContent=count();
  var bar=document.getElementById("cartBar");
- if(count()){bar.style.display="block";bar.textContent="🛍️ "+count()+" items · ₹"+total()+(tableNo?" · Table "+tableNo:"")+" — Bag Dekho →";}
- else bar.style.display="none";
+ if(count()){bar.style.display="block";if(window._lc!==count()){window._lc=count();bar.classList.remove("barPop");void bar.offsetWidth;bar.classList.add("barPop");}bar.textContent="🛍️ "+count()+" items · ₹"+total()+(tableNo?" · Table "+tableNo:"")+" — Bag Dekho →";}
+ else{bar.style.display="none";window._lc=0;}
 }
 window.openCart=function(){
  var sheet=document.getElementById("sheet");sheet.dataset.view="cart";
@@ -137,21 +227,66 @@ window.openCart=function(){
   +'<button class="bigBtn" onclick="placeOrder()">Order Karo ✅</button>'
   +'<button class="ghostBtn" onclick="closeModal()">Menu par wapas</button>';
  }
- document.getElementById("modal").style.display="flex";
+ var _m=document.getElementById("modal");_m.style.display="flex";_m.classList.remove("open");void _m.offsetWidth;_m.classList.add("open");sheet.classList.remove("sheetIn");void sheet.offsetWidth;sheet.classList.add("sheetIn");
 };
 window.closeModal=function(){document.getElementById("modal").style.display="none";};
 window.placeOrder=function(){
  var name=(document.getElementById("custName")||{}).value||"";
  var sheet=document.getElementById("sheet");sheet.dataset.view="done";
- sheet.innerHTML='<div style="text-align:center;padding:14px"><div style="font-size:56px">🎉</div><h2>Order Mil Gaya!</h2><p><b>'+(tableNo?("Table "+tableNo):"Aapki table")+'</b> · '+count()+' items · <b>₹'+total()+'</b></p>'
+ sheet.innerHTML='<div style="text-align:center;padding:14px"><div class="checkWrap"><svg viewBox="0 0 100 100" width="92" height="92"><circle cx="50" cy="50" r="46"/><path d="M30 52 L45 66 L72 36"/></svg></div><h2>Order Mil Gaya! 🎉</h2><p><b>'+(tableNo?("Table "+tableNo):"Aapki table")+'</b> · '+count()+' items · <b>₹'+total()+'</b></p>'
  +(name?'<p>Naam: '+esc(name)+'</p>':"")
  +'<p class="sub">15–20 minute me khana table par hoga. Tab tak chill karo 😎</p>'
  +'<button class="bigBtn" onclick="closeModal()">Theek Hai 👍</button></div>';
- cart={};window.cart=cart;render();
+ cart={};window.cart=cart;render();confetti();
 };
 document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal();});
 document.getElementById("q").addEventListener("input",render);
 document.getElementById("sort").addEventListener("change",render);
 render();
+
+function confetti(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var cols=["#ff3f6c","#f59e0b","#0a8a3a","#3b82f6","#8b5cf6","#14c8b8"];
+ for(var k=0;k<70;k++){
+  var el=document.createElement("span");el.className="confetti";
+  el.style.left=(Math.random()*100)+"vw";el.style.background=cols[k%cols.length];
+  if(k%3===0)el.style.borderRadius="50%";
+  document.body.appendChild(el);
+  var drift=(Math.random()*160-80),dur=1700+Math.random()*1300;
+  el.animate([{transform:"translate(0,-5vh) rotate(0deg)",opacity:1},
+   {transform:"translate("+drift+"px,105vh) rotate("+(540+Math.random()*540)+"deg)",opacity:.9}],
+   {duration:dur,delay:Math.random()*350,easing:"cubic-bezier(.2,.6,.4,1)",fill:"forwards"})
+   .onfinish=(function(e){return function(){e.remove();};})(el);
+ }
+}
+(function(){
+ var car=document.getElementById("offers");if(!car)return;
+ var banners=car.children.length,idx=0,pauseUntil=0;
+ var dots=document.createElement("div");dots.className="dots";
+ for(var k=0;k<banners;k++){var d=document.createElement("span");if(!k)d.className="on";dots.appendChild(d);}
+ car.after(dots);
+ function setDot(i){for(var k=0;k<dots.children.length;k++)dots.children[k].className=(k===i?"on":"");}
+ ["pointerdown","touchstart","wheel"].forEach(function(ev){
+  car.addEventListener(ev,function(){pauseUntil=Date.now()+9000;},{passive:true});});
+ var ticking=false;
+ car.addEventListener("scroll",function(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){ticking=false;
+   idx=Math.round(car.scrollLeft/(car.children[0].offsetWidth+10));
+   idx=Math.max(0,Math.min(banners-1,idx));setDot(idx);});
+ },{passive:true});
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  setInterval(function(){
+   if(document.hidden||Date.now()<pauseUntil)return;
+   if(document.getElementById("modal").style.display==="flex")return;
+   idx=(idx+1)%banners;
+   car.scrollTo({left:idx*(car.children[0].offsetWidth+10),behavior:"smooth"});
+   setDot(idx);
+  },3600);
+ }
+ var hdr=document.querySelector("header");
+ addEventListener("scroll",function(){hdr.classList.toggle("scrolled",scrollY>10);},{passive:true});
+})();
+setTimeout(function(){document.getElementById("menu").classList.add("noanim");document.getElementById("cats").classList.add("noanim");},1000);
 </script><script src="../kitchen/orders.js"></script>
 </body></html>
