@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharma Medical Store — Demo Pharmacy Website</title>
+<meta name="description" content="Demo pharmacy website: licence details, pharmacist information, weekly stock, medicine search, WhatsApp order and counter QR.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#0b7a55;--dark:#063d2c;--teal:#0ea47a;--bg:#f2f8f5;--card:#fff;--ink:#12312a;--mut:#5c736c;--amber:#f59e0b;--red:#dc2626}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+.top{background:var(--dark);color:#dff5ec;font-size:13px;padding:8px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header{background:linear-gradient(135deg,var(--dark),var(--green) 60%,var(--teal));color:#fff;padding:28px 16px 34px}
+.wrap{max-width:1080px;margin:auto}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:58px;height:58px;border-radius:16px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:34px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+h1{font-size:clamp(24px,5vw,40px);line-height:1.1}
+.sub{opacity:.92;margin-top:6px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.btn-wa{background:#25d366;color:#063d2c}.btn-white{background:#fff;color:var(--dark)}.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+main{max-width:1080px;margin:auto;padding:22px 16px 90px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px}
+.card{background:var(--card);border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(6,61,44,.08)}
+.card h2{font-size:19px;margin-bottom:12px;color:var(--dark)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #dce8e2;font-size:14.5px}
+.row:last-child{border:0}.row b{text-align:right}
+.pharm{display:flex;gap:16px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#bfe9d8,#7fd1ae);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--dark);flex:none;border:3px solid #e2f3ea}
+.note{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.5}
+.qr{text-align:center}.qr img{width:190px;height:190px;border:8px solid #eef6f2;border-radius:14px}
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input[type=search],input[type=text],input[type=tel],input[type=date]{flex:1;min-width:200px;padding:13px 16px;border:1.5px solid #cfe3da;border-radius:12px;font-size:15px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:8px 14px;border-radius:999px;border:1.5px solid #cfe3da;background:#fff;cursor:pointer;font-weight:600;font-size:13.5px}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;background:#e8f4ee;padding:10px;color:var(--dark)}
+td{padding:10px;border-bottom:1px solid #edf3f0}
+.stock-ok{color:var(--green);font-weight:700}.stock-low{color:var(--amber);font-weight:700}.stock-out{color:var(--red);font-weight:700}
+.add{background:var(--green);color:#fff;border:0;padding:7px 14px;border-radius:9px;font-weight:700;cursor:pointer}
+.add:disabled{background:#cbd5d1;cursor:not-allowed}
+.meds{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.med{background:#f7fbf9;border:1px solid #e2efe8;border-radius:14px;padding:14px}
+.med .cat{font-size:11.5px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.med h3{font-size:15.5px;margin:5px 0 3px}.med p{font-size:13px;color:var(--mut)}
+.med .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:800;color:var(--dark)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.feat{background:#f7fbf9;border:1px solid #e2efe8;border-radius:14px;padding:16px}
+.feat h3{font-size:15.5px;margin-bottom:6px}.feat p{font-size:13.5px;color:var(--mut);line-height:1.5}
+.upload{border:2px dashed #9fd3ba;border-radius:14px;padding:18px;text-align:center;background:#f4fbf7;cursor:pointer}
+.cartbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:760px;margin:auto;background:var(--dark);color:#fff;border-radius:16px;padding:14px 16px;display:none;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.3);z-index:9}
+footer{background:var(--dark);color:#cfe9dd;padding:26px 16px;font-size:13.5px;line-height:1.7}
+.disclaimer{background:#fff7e6;border:1px solid #f3d9a4;color:#7a5a12;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px;line-height:1.5}
+@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="top"><span>🟢 Open Now · 8:00 AM – 10:30 PM (All Days)</span><span>Demo Website — Sample Details</span></div>
+<header><div class="wrap">
+  <div class="brand"><div class="logo">✚</div><div>
+    <h1>Sharma Medical Store</h1>
+    <p class="sub">Your neighbourhood pharmacy — genuine medicines, weekly stock updates &amp; home delivery</p>
+  </div></div>
+  <div class="badges">
+    <span class="badge">Drug Licence No. UP-LKO-20B/2026/XXXXX (Demo)</span>
+    <span class="badge">Registered Pharmacist Available</span>
+    <span class="badge">Weekly Stock Updated</span>
+    <span class="badge">Home Delivery</span>
+  </div>
+  <div class="actions">
+    <a class="btn btn-wa" href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20order%20medicines" target="_blank" rel="noopener">💬 WhatsApp Order</a>
+    <a class="btn btn-white" href="tel:+919876543210">📞 Call Store</a>
+    <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Lucknow" target="_blank" rel="noopener">📍 Get Directions</a>
+  </div>
+</div></header>
+
+<main>
+  <div class="disclaimer"><b>Demo note:</b> This is a sample pharmacy website. Licence number, pharmacist details, stock and prices shown here are demo data — a real store's own verified details will be displayed on its website.</div>
+
+  <div class="grid">
+    <section class="card"><h2>🏥 Licence &amp; Store Details</h2>
+      <div class="row"><span>Store Name</span><b>Sharma Medical Store (Demo)</b></div>
+      <div class="row"><span>Drug Licence No. (Form 20B/21B)</span><b>UP-LKO-20B/2026/XXXXX</b></div>
+      <div class="row"><span>Licence Valid Till</span><b>31 Dec 2028 (Demo)</b></div>
+      <div class="row"><span>Issued By</span><b>Food Safety &amp; Drug Administration, UP</b></div>
+      <div class="row"><span>Address</span><b>Shop No. 12, Main Market, Lucknow, UP</b></div>
+      <div class="row"><span>Timings</span><b>8:00 AM – 10:30 PM, All Days</b></div>
+      <div class="row"><span>Phone / WhatsApp</span><b>+91 98765 43210 (Demo)</b></div>
+    </section>
+
+    <section class="card"><h2>👨‍⚕️ Registered Pharmacist</h2>
+      <div class="pharm"><div class="avatar">RS</div><div>
+        <b style="font-size:17px">Rahul Sharma, B.Pharm</b>
+        <p class="note" style="margin-top:4px">Registered Pharmacist<br>UP Pharmacy Council Reg. No. UPPC/XXXXX (Demo)<br>Available: 9 AM – 9 PM</p>
+      </div></div>
+      <p class="note">Pharmacist photo, name and registration number are displayed here so customers can verify who dispenses their medicines. (Photo placeholder in demo.)</p>
+    </section>
+
+    <section class="card qr"><h2>🔳 Counter QR Code</h2>
+      <img alt="Counter QR code for this demo pharmacy website" src="https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=8&color=063d2c&data=https%3A%2F%2Fbuddymenukart.netlify.app%2Fpharmacy-demo%2F">
+      <p class="note">Print this QR and paste it on the shop counter.<br>Customers scan it to see licence details, pharmacist information and this week's stock — no app needed.</p>
+    </section>
+  </div>
+
+  <section class="card" style="margin-bottom:16px"><h2>🔍 Search Medicines &amp; Weekly Stock</h2>
+    <p class="note" style="margin:0 0 12px">Stock last updated: <b id="upd"></b> · Updated every week by the store. Prices are sample MRP.</p>
+    <div class="searchbar"><input type="search" id="q" placeholder="Search medicine — e.g. Paracetamol, Cetirizine, ORS…"></div>
+    <div class="chips" id="chips"></div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Medicine</th><th>Category</th><th>Pack</th><th>Sample MRP</th><th>Stock</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note" id="none" style="display:none">No medicine found. WhatsApp us — we will arrange it for you.</p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px"><h2>⭐ Popular Categories</h2>
+    <div class="meds" id="meds"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card"><h2>📋 Upload Prescription (Demo)</h2>
+      <label class="upload" for="rx">📷 Tap to upload prescription photo<br><span class="note">We verify it and confirm your order on WhatsApp</span></label>
+      <input type="file" id="rx" accept="image/*" hidden>
+      <p class="note" id="rxname"></p>
+      <p class="note">Schedule H medicines are given only against a valid prescription.</p>
+    </section>
+    <section class="card"><h2>🔔 Refill Reminder (Demo)</h2>
+      <div class="searchbar"><input type="text" id="rname" placeholder="Medicine name"><input type="date" id="rdate"></div>
+      <button class="btn btn-wa" onclick="remind()">Set Reminder on WhatsApp</button>
+      <p class="note" id="rmsg"></p>
+    </section>
+  </div>
+
+  <section class="card"><h2>✨ More Services</h2>
+    <div class="feats">
+      <div class="feat"><h3>🛵 Home Delivery</h3><p>Free delivery within 3 km on orders above ₹299. Same-day delivery for orders before 8 PM.</p></div>
+      <div class="feat"><h3>📦 Weekly Stock &amp; Expiry Update</h3><p>Stock list refreshed every week. Near-expiry medicines are removed from sale and shown separately to the owner.</p></div>
+      <div class="feat"><h3>🩺 Free BP &amp; Sugar Check</h3><p>Free BP check at store. Sugar test available at nominal charge.</p></div>
+      <div class="feat"><h3>💉 Vaccines &amp; Cold Chain</h3><p>Insulin and vaccines stored in proper cold chain. Availability shown in weekly stock.</p></div>
+      <div class="feat"><h3>👴 Senior Citizen Discount</h3><p>Extra discount for senior citizens on monthly medicines.</p></div>
+      <div class="feat"><h3>🌙 Emergency Support</h3><p>Call us at night for urgent medicine needs — we try our best to help.</p></div>
+    </div>
+  </section>
+</main>
+
+<div class="cartbar" id="cartbar"><span id="cartinfo"></span><a class="btn btn-wa" id="cartwa" target="_blank" rel="noopener" href="#">Order on WhatsApp</a></div>
+
+<footer><div class="wrap">
+  <b>Sharma Medical Store (Demo)</b> · Shop No. 12, Main Market, Lucknow, UP · 8 AM – 10:30 PM<br>
+  Drug Licence No. UP-LKO-20B/2026/XXXXX (Demo) · Pharmacist: Rahul Sharma, Reg. No. UPPC/XXXXX (Demo)<br>
+  <span style="opacity:.8">Demo website by Buddy MenuKart Solution, JJN · For a website like this for your pharmacy, contact Aryan Saini: +91 7073902309</span>
+</div></footer>
+
+<script>
+const MEDS=[
+["Paracetamol 650mg","Fever & Pain","Strip of 15",35,"In Stock"],
+["Cetirizine 10mg","Allergy","Strip of 10",22,"In Stock"],
+["ORS Powder","Hydration","21g Sachet",25,"In Stock"],
+["Pantoprazole 40mg","Acidity","Strip of 15",110,"In Stock"],
+["Metformin 500mg","Diabetes","Strip of 20",48,"In Stock"],
+["Amlodipine 5mg","BP Care","Strip of 30",65,"Low Stock"],
+["Vitamin D3 60K","Vitamins","Strip of 4",120,"In Stock"],
+["Multivitamin Tablets","Vitamins","Bottle of 30",299,"In Stock"],
+["Cough Syrup 100ml","Cold & Cough","Bottle",95,"In Stock"],
+["Antiseptic Liquid 250ml","First Aid","Bottle",140,"In Stock"],
+["Digital Thermometer","Devices","1 Piece",249,"In Stock"],
+["BP Monitor","Devices","1 Piece",1499,"Low Stock"],
+["Glucometer Strips (50)","Diabetes","Pack of 50",899,"In Stock"],
+["Baby Diapers (M, 32 pcs)","Baby Care","Pack",549,"In Stock"],
+["Sunscreen SPF 50","Skin Care","50g Tube",399,"In Stock"],
+["Insulin Glargine","Diabetes","3ml Pen",650,"Out of Stock"],
+["Azithromycin 500mg","Antibiotic (Rx)","Strip of 5",130,"In Stock"],
+["Diclofenac Gel 30g","Pain Relief","Tube",85,"In Stock"]
+];
+const cats=["All",...new Set(MEDS.map(m=>m[1]))];
+let cat="All",cart={};
+document.getElementById('upd').textContent=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+const chips=document.getElementById('chips');
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;[...chips.children].forEach(x=>x.classList.toggle('on',x.textContent===c));render()};chips.appendChild(b)});
+function stockCls(s){return s==='In Stock'?'stock-ok':s==='Low Stock'?'stock-low':'stock-out'}
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const list=MEDS.filter(m=>(cat==='All'||m[1]===cat)&&m[0].toLowerCase().includes(q));
+  document.getElementById('rows').innerHTML=list.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td><td>${m[2]}</td><td>₹${m[3]}</td><td class="${stockCls(m[4])}">${m[4]}</td><td><button class="add" ${m[4]==='Out of Stock'?'disabled':''} onclick="addCart('${m[0]}',${m[3]})">ADD</button></td></tr>`).join('');
+  document.getElementById('none').style.display=list.length?'none':'block';
+}
+document.getElementById('q').addEventListener('input',render);render();
+document.getElementById('meds').innerHTML=MEDS.slice(0,8).map(m=>`<div class="med"><div class="cat">${m[1]}</div><h3>${m[0]}</h3><p>${m[2]} · <span class="${stockCls(m[4])}">${m[4]}</span></p><div class="foot"><span class="price">₹${m[3]}</span><button class="add" ${m[4]==='Out of Stock'?'disabled':''} onclick="addCart('${m[0]}',${m[3]})">ADD</button></div></div>`).join('');
+function addCart(name,price){cart[name]=cart[name]||{price,qty:0};cart[name].qty++;updateCart()}
+function updateCart(){
+  const items=Object.entries(cart);const bar=document.getElementById('cartbar');
+  if(!items.length){bar.style.display='none';return}
+  const total=items.reduce((s,[,v])=>s+v.price*v.qty,0),count=items.reduce((s,[,v])=>s+v.qty,0);
+  bar.style.display='flex';
+  document.getElementById('cartinfo').textContent=`${count} item(s) · ₹${total}`;
+  const text='Hello, I want to order:%0A'+items.map(([n,v])=>`• ${n} x${v.qty} — ₹${v.price*v.qty}`).join('%0A')+`%0ATotal: ₹${total}`;
+  document.getElementById('cartwa').href='https://wa.me/919876543210?text='+text;
+}
+document.getElementById('rx').addEventListener('change',e=>{
+  const f=e.target.files[0];
+  document.getElementById('rxname').textContent=f?('Selected: '+f.name+' — in the real website this goes to the store WhatsApp for verification.'):'';
+});
+function remind(){
+  const n=document.getElementById('rname').value.trim(),d=document.getElementById('rdate').value;
+  document.getElementById('rmsg').textContent=(n&&d)?`Reminder set (demo): ${n} on ${d}. We will message you on WhatsApp.`:'Please enter medicine name and date.';
+}
+</script>
+</body>
+</html>
