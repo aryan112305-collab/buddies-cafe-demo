@@ -1,6 +1,6 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Buddy MenuKart Solution, JJN — Premium Website, QR Menu, Table Booking & Mobile App</title>
-<meta name="description" content="Premium website designs, QR menu, table booking, party booking, WhatsApp order, live kitchen aur mobile app har shop/business ke liye. For further inquiry, contact Aryan Saini: +91 7073902309">
+<title>Buddy MenuKart Solution, JJN — Premium Website, QR Menu, Table Booking & Mobile App</title><!--launch-meta--><meta name="description" content="Premium website designs, QR menu, table booking, party booking, WhatsApp order, live kitchen aur mobile app har shop/business ke liye. For further inquiry, contact Aryan Saini: +91 7073902309"><link rel="canonical" href="https://buddymenukart.netlify.app/"><meta name="theme-color" content="#071a13"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:title" content="Buddy MenuKart Solution, JJN — Premium Website, QR Menu, Table Booking &amp; Mobile App"><meta property="og:description" content="Premium website designs, QR menu, table booking, party booking, WhatsApp order, live kitchen aur mobile app har shop/business ke liye. For further inquiry, contact Aryan Saini: +91 7073902309"><meta property="og:url" content="https://buddymenukart.netlify.app/"><meta property="og:image" content="https://buddymenukart.netlify.app/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Buddy MenuKart Solution, JJN — Premium Website, QR Menu, Table Booking &amp; Mobile App"><meta name="twitter:description" content="Premium website designs, QR menu, table booking, party booking, WhatsApp order, live kitchen aur mobile app har shop/business ke liye. For further inquiry, contact Aryan Saini: +91 7073902309"><meta name="twitter:image" content="https://buddymenukart.netlify.app/og-image.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#10231c;--deep:#071a13;--deep2:#0d2a20;--gold:#e8a33d;--gold2:#ffd9a8;--orange:#ff7a1a;--cream:#fff8ef;--mut:#5c6b64;--line:#e9e2d6;--green:#25d366}
@@ -165,15 +165,15 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 <p class="sub">Ye asli demo hai. Form bhar kar dekho — booking ka taiyaar message WhatsApp par ban jayega. Aapki website par ye message seedha aapke number par aayega.</p>
 <div class="split">
 <div class="panel" style="margin:0"><h3>🪑 Table Book Karo</h3>
-<label>Aapka naam</label><input id="bk-name" placeholder="Naam likho">
-<div class="formrow"><div><label>Date</label><input id="bk-date" type="date"></div><div><label>Time</label><input id="bk-time" type="time"></div></div>
+<label>Aapka naam</label><input id="bk-name" placeholder="Naam likho" required maxlength="60" autocomplete="name">
+<div class="formrow"><div><label>Date</label><input id="bk-date" type="date" required></div><div><label>Time</label><input id="bk-time" type="time"></div></div>
 <div class="formrow"><div><label>Kitne guest?</label><select id="bk-guests"><option>2 log</option><option>4 log</option><option>6 log</option><option>8 log</option><option>10+ log</option></select></div>
 <div><label>Khaas request</label><select id="bk-req"><option>Koi nahi</option><option>Birthday cake</option><option>Decoration</option><option>Window seat</option><option>Quiet corner / kaam ke liye</option></select></div></div>
 <div class="cta" style="justify-content:flex-start"><button class="btn wa" onclick="bookWA('table')">WhatsApp Par Booking Bhejo</button></div></div>
 <div class="panel" style="margin:0"><h3>🎉 Party / Event Book Karo</h3>
-<label>Aapka naam</label><input id="pt-name" placeholder="Naam likho">
+<label>Aapka naam</label><input id="pt-name" placeholder="Naam likho" required maxlength="60" autocomplete="name">
 <div class="formrow"><div><label>Event type</label><select id="pt-type"><option>Birthday party</option><option>Family dinner</option><option>Kitty party</option><option>Office party</option><option>Poora cafe booking</option></select></div>
-<div><label>Date</label><input id="pt-date" type="date"></div></div>
+<div><label>Date</label><input id="pt-date" type="date" required></div></div>
 <div class="formrow"><div><label>Kitne log?</label><select id="pt-guests"><option>10–20 log</option><option>20–40 log</option><option>40–80 log</option><option>80+ log</option></select></div>
 <div><label>Party style</label><select id="pt-budget"><option>Simple</option><option>Medium decoration</option><option>Grand celebration</option></select></div></div>
 <div class="cta" style="justify-content:flex-start"><button class="btn primary" onclick="bookWA('party')">WhatsApp Par Party Enquiry Bhejo</button></div></div>
@@ -226,7 +226,7 @@ footer{text-align:center;padding:32px 20px 48px;color:var(--mut);line-height:1.8
 <p class="sub" style="margin-bottom:6px">Customer jo chune, uska taiyaar order message WhatsApp par ban jata hai. Neeche try karo:</p>
 <label>Kya order karna hai?</label><select id="wo-item"><option>Masala Burger — ₹99</option><option>Cheese Pizza — ₹249</option><option>Cold Coffee — ₹129</option><option>Family Combo — ₹499</option></select>
 <div class="formrow"><div><label>Kitna?</label><select id="wo-qty"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
-<div><label>Table number / ghar</label><input id="wo-table" placeholder="Jaise: Table 5"></div></div>
+<div><label>Table number / ghar</label><input id="wo-table" placeholder="Jaise: Table 5" maxlength="40"></div></div>
 <div class="cta" style="justify-content:flex-start"><button class="btn wa" onclick="orderWA()">WhatsApp Par Order Bhejo</button></div></div>
 </div>
 
@@ -315,7 +315,7 @@ document.getElementById('detail').innerHTML=`<div style="font-size:52px">📲</d
 <p style="color:var(--mut)">For further inquiry, contact Aryan Saini: <a href="tel:+917073902309"><b>+91 7073902309</b></a></p>`;
 go('detail')}
 function val(id){const e=document.getElementById(id);return e?e.value.trim():""}
-function bookWA(type){let msg;
+function bookWA(type){/*launch-validate*/const nm=document.getElementById(type==='table'?'bk-name':'pt-name');const dt=document.getElementById(type==='table'?'bk-date':'pt-date');if(!nm.value.trim()){alert('Please enter your name');nm.focus();return}if(!dt.value){alert('Please choose a date');dt.focus();return}let msg;
 if(type==="table"){msg=`Namaste, table book karna hai.\nNaam: ${val('bk-name')||'-'}\nDate: ${val('bk-date')||'-'}\nTime: ${val('bk-time')||'-'}\nGuest: ${val('bk-guests')}\nKhaas request: ${val('bk-req')}`}
 else{msg=`Namaste, party/event book karna hai.\nNaam: ${val('pt-name')||'-'}\nEvent: ${val('pt-type')}\nDate: ${val('pt-date')||'-'}\nLog: ${val('pt-guests')}\nParty style: ${val('pt-budget')}`}
 window.open("https://wa.me/917073902309?text="+encodeURIComponent(msg),"_blank")}
@@ -326,4 +326,4 @@ const p=parseInt(val('ed-price'))||0;document.getElementById('ed-show-price').te
 const on=val('ed-stock')==="on";const s=document.getElementById('ed-show-stock');
 s.textContent=on?"Available":"Sold out";s.style.color=on?"#128c4a":"#c62828"}
 document.getElementById('g').innerHTML=D.map((x,i)=>`<article class="card"><div class="prev"><iframe loading="lazy" src="${x[1]}"></iframe></div><div class="meta"><b>Design ${i+1}: ${x[0]}</b><small>${x[2]}</small></div><div class="actions"><a class="demo" href="${x[1]}" target="_blank" rel="noopener">👀 Demo Dekho</a><button class="select" onclick="openDesign(${i})">Book Karo Website →</button></div></article>`).join('');
-</script></body></html>
+</script><!--launch-cookie--><div id="cookieBar" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#071a13;color:#fff;padding:14px 16px;border-radius:14px;font:14px system-ui;box-shadow:0 10px 30px #0006">We use small browser storage for cart and preferences. <a href="/privacy/" style="color:#ffd9a8">Privacy</a> <button onclick="localStorage.setItem('cookie-ok','1');document.getElementById('cookieBar').remove()" style="margin-left:10px;padding:8px 16px;border:0;border-radius:999px;background:#ff7a1a;color:#fff;font-weight:700;cursor:pointer">OK</button></div><script>if(!localStorage.getItem('cookie-ok'))document.getElementById('cookieBar').style.display='block'</script><div style="text-align:center;padding:18px;font-size:13px"><a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms &amp; Conditions</a></div></body></html>

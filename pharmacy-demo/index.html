@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sharma Medical Store — Demo Pharmacy Website</title>
-<meta name="description" content="Demo pharmacy website: licence details, pharmacist information, weekly stock, medicine search, WhatsApp order and counter QR.">
+<title>Sharma Medical Store — Demo Pharmacy Website</title><!--launch-meta--><meta name="description" content="Demo pharmacy website: licence details, pharmacist information, weekly stock, medicine search, WhatsApp order and counter QR."><link rel="canonical" href="https://buddymenukart.netlify.app/pharmacy-demo/"><meta name="theme-color" content="#071a13"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:title" content="Sharma Medical Store — Demo Pharmacy Website"><meta property="og:description" content="Demo pharmacy website: licence details, pharmacist information, weekly stock, medicine search, WhatsApp order and counter QR."><meta property="og:url" content="https://buddymenukart.netlify.app/pharmacy-demo/"><meta property="og:image" content="https://buddymenukart.netlify.app/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sharma Medical Store — Demo Pharmacy Website"><meta name="twitter:description" content="Demo pharmacy website: licence details, pharmacist information, weekly stock, medicine search, WhatsApp order and counter QR."><meta name="twitter:image" content="https://buddymenukart.netlify.app/og-image.png">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--green:#0b7a55;--dark:#063d2c;--teal:#0ea47a;--bg:#f2f8f5;--card:#fff;--ink:#12312a;--mut:#5c736c;--amber:#f59e0b;--red:#dc2626}
@@ -102,7 +102,7 @@ footer{background:var(--dark);color:#cfe9dd;padding:26px 16px;font-size:13.5px;l
     </section>
 
     <section class="card qr"><h2>🔳 Counter QR Code</h2>
-      <img alt="Counter QR code for this demo pharmacy website" src="https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=8&color=063d2c&data=https%3A%2F%2Fbuddymenukart.netlify.app%2Fpharmacy-demo%2F">
+      <img loading="lazy" alt="Counter QR code for this demo pharmacy website" src="https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=8&color=063d2c&data=https%3A%2F%2Fbuddymenukart.netlify.app%2Fpharmacy-demo%2F">
       <p class="note">Print this QR and paste it on the shop counter.<br>Customers scan it to see licence details, pharmacist information and this week's stock — no app needed.</p>
     </section>
   </div>
@@ -210,5 +210,5 @@ function remind(){
   document.getElementById('rmsg').textContent=(n&&d)?`Reminder set (demo): ${n} on ${d}. We will message you on WhatsApp.`:'Please enter medicine name and date.';
 }
 </script>
-</body>
+<!--launch-cookie--><div id="cookieBar" style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#071a13;color:#fff;padding:14px 16px;border-radius:14px;font:14px system-ui;box-shadow:0 10px 30px #0006">We use small browser storage for cart and preferences. <a href="/privacy/" style="color:#ffd9a8">Privacy</a> <button onclick="localStorage.setItem('cookie-ok','1');document.getElementById('cookieBar').remove()" style="margin-left:10px;padding:8px 16px;border:0;border-radius:999px;background:#ff7a1a;color:#fff;font-weight:700;cursor:pointer">OK</button></div><script>if(!localStorage.getItem('cookie-ok'))document.getElementById('cookieBar').style.display='block'</script></body>
 </html>
