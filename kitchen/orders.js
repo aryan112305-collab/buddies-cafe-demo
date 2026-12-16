@@ -76,7 +76,7 @@ document.addEventListener("click",function(e){
   var btn=e.target.closest&&e.target.closest("button");
   if(!btn)return;
   var txt=(btn.textContent||"").trim();
-  if(!/order\s*(karo|bhejo|bhejein|place)|place\s*karo/i.test(txt))return;
+  if(!/order\s*(karo|bhejo|bhejein|place)|place\s*(karo|order)/i.test(txt))return;
   if(/dekho/i.test(txt))return;
   var now=Date.now(); if(now-sentAt<3000)return; sentAt=now;
   try{

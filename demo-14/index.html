@@ -1,5 +1,5 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Buddies Cafe — ShopStyle Teal | QR Menu</title><meta name="description" content="Buddies Cafe QR menu, table se order karo.">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buddies Cafe — ShopStyle Teal | QR Menu</title><meta name="description" content="Buddies Cafe QR menu. Order straight from your table.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f6f8;color:#282c3f;padding-bottom:78px}
 header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 2px 14px #0002;padding:10px 14px}
@@ -93,16 +93,34 @@ nav.bottom button.on b{animation:navPop .5s ease}
 .search input{transition:box-shadow .25s,transform .25s}.search input:focus{box-shadow:0 6px 18px #0002;transform:scale(1.01)}
 .bigBtn{transition:transform .18s}.bigBtn:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.card,.cat.on .cir,.dhamaka,nav.bottom button.on b,#cartBar.barPop,#sheet.sheetIn,#modal.open{animation:none}html{scroll-behavior:auto}}
+
+@keyframes cartHit{0%{transform:scale(1)}35%{transform:scale(1.04,.88)}60%{transform:scale(.98,1.06)}80%{transform:scale(1.02,.96)}100%{transform:scale(1)}}
+#cartBar.cartHit{animation:cartHit .55s ease}
+#bottomBag{position:relative}#bottomBag.bagHit{animation:bagBounce .55s ease}
+.stepper{display:inline-flex;align-items:center;gap:2px;border:1.5px solid #d4d5d9;border-radius:99px;padding:2px}
+.stepper button{width:30px;height:30px;border-radius:50%;border:0;background:#f6f6f8;font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.stepper button:active{transform:scale(.88)}.stepper b{min-width:22px;text-align:center}
+.removeBtn{background:none;border:0;color:#e11d48;font-size:12px;font-weight:800;cursor:pointer;padding:2px 0}
+.placeBtn{position:relative;overflow:hidden}
+.placeBtn.placing{pointer-events:none;opacity:.92}
+.placeBtn.placing:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff66 50%,transparent 70%);animation:sweep .8s linear infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.spinner{display:inline-block;width:16px;height:16px;border:3px solid #fff7;border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kitchenHead{background:#111827;color:#fff;border-radius:16px;padding:16px;text-align:center}
+.kitchenHead .live{display:inline-block;background:#16a34a;color:#fff;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:900;letter-spacing:1px}
+.statusPill{display:inline-block;background:#fef3c7;color:#92400e;border-radius:99px;padding:4px 12px;font-weight:900;font-size:13px}
+@media(prefers-reduced-motion:reduce){#cartBar.cartHit,#bottomBag.bagHit,.placeBtn.placing:after{animation:none}}
 </style></head><body>
 <header><div class="top"><div class="logo">Buddies<b>Cafe</b><small>ShopStyle Teal · PURE VEG · SIKAR</small></div>
 <div class="icons"><span title="Offers" onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})">🎁</span><span title="Bag" id="bagIcon" onclick="openCart()">🛍️<span class="badge" id="bagCount">0</span></span></div></div>
-<div class="dhamaka">🔥 Aaj Ke Dhamake — Table QR se order karo, bina waiter bulaye!</div>
-<div class="search"><input id="q" placeholder="🔍 Pizza, burger, shake dhundho..."><select id="sort"><option value="">Sort</option><option value="low">Price kam → zyada</option><option value="high">Price zyada → kam</option></select></div></header>
+<div class="dhamaka">🔥 Today's Special — Order from your table, no need to call a waiter!</div>
+<div class="search"><input id="q" placeholder="🔍 Search pizza, burger, shakes..."><select id="sort"><option value="">Sort</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div></header>
 <main>
 <div class="carousel" id="offers">
-<div class="banner b1"><h1>TASTE KA<br>GRAND SALE 🎉</h1><p>144+ items · Table par seedha order</p></div>
-<div class="banner b2"><h1>SCAN. ORDER.<br>CHILL. 😎</h1><p>QR scan karo, khana kitchen tak seedha</p></div>
-<div class="banner b3"><h1>COMBO<br>DHAMAKA 🍱</h1><p>Thali aur combo par khaas daam</p></div>
+<div class="banner b1"><h1>THE GRAND<br>TASTE SALE 🎉</h1><p>144+ items · Order straight from your table</p></div>
+<div class="banner b2"><h1>SCAN. ORDER.<br>CHILL. 😎</h1><p>Scan the QR code, your order goes straight to the kitchen</p></div>
+<div class="banner b3"><h1>COMBO<br>SPECIAL 🍱</h1><p>Special prices on thalis and combos</p></div>
 </div>
 <div class="cats" id="cats"></div>
 <div id="menu"></div>
@@ -113,7 +131,7 @@ nav.bottom button.on b{animation:navPop .5s ease}
 <button class="on" onclick="scrollTo({top:0,behavior:'smooth'})"><b>🏠</b>Home</button>
 <button onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})"><b>▦</b>Categories</button>
 <button onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})"><b>🏷️</b>Offers</button>
-<button onclick="openCart()"><b>🛍️</b>Bag</button>
+<button id="bottomBag" onclick="openCart()"><b>🛍️</b>Bag</button>
 </nav>
 <div id="modal"><div id="sheet"></div></div>
 <script>
@@ -138,18 +156,22 @@ window.chg=function(i,d){cart[i]=Math.max(0,qty(i)+d);if(!cart[i])delete cart[i]
 
 window.addAnim=function(btn,i){
  var card=btn.closest(".card"),thumb=card?card.querySelector(".thumb"):null;
- var bag=document.getElementById("bagIcon");
+ var barEl=document.getElementById("cartBar");
+ var bag=(barEl&&barEl.style.display!=="none"&&count()>0)?barEl:(document.getElementById("bottomBag")||document.getElementById("bagIcon"));
  var isAdd=btn.classList.contains("add");
  if(isAdd){btn.classList.add("added");btn.textContent="✓ Added";btn.disabled=true;}
  var done=false;
  function land(){
    if(done)return;done=true;
    chg(i,1);
+   var bar2=document.getElementById("cartBar");
+   if(bar2&&bar2.style.display!=="none"){bar2.classList.remove("cartHit");void bar2.offsetWidth;bar2.classList.add("cartHit");}
+   var bb=document.getElementById("bottomBag");if(bb){bb.classList.remove("bagHit");void bb.offsetWidth;bb.classList.add("bagHit");}
    if(bag){bag.classList.remove("bagHit");void bag.offsetWidth;bag.classList.add("bagHit");
      var bd=document.getElementById("bagCount");bd.classList.remove("badgePop");void bd.offsetWidth;bd.classList.add("badgePop");
      sparkle(bag);}
  }
- if(!thumb||!bag||matchMedia("(prefers-reduced-motion: reduce)").matches){setTimeout(land,isAdd?450:0);return;}
+ if(!thumb||!bag||!document.body.animate||matchMedia("(prefers-reduced-motion: reduce)").matches){setTimeout(land,isAdd?450:0);return;}
  var t=thumb.getBoundingClientRect(),b=bag.getBoundingClientRect();
  var fly=document.createElement("div");fly.className="flyItem";
  fly.textContent=(thumb.textContent||"🍽️").replace(/BESTSELLER/g,"").trim().slice(0,2)||"🍽️";
@@ -173,13 +195,13 @@ function sparkle(bag){
   var el=document.createElement("span");el.className="spark";el.textContent=s;
   el.style.left=(cx-7)+"px";el.style.top=(cy-7)+"px";document.body.appendChild(el);
   var a=(k/6)*Math.PI*2,d=34+Math.random()*16;
-  el.animate([{transform:"translate(0,0) scale(.4)",opacity:1},
+  if(el.animate)el.animate([{transform:"translate(0,0) scale(.4)",opacity:1},
    {transform:"translate("+(Math.cos(a)*d)+"px,"+(Math.sin(a)*d-10)+"px) scale(1.15)",opacity:0}],
    {duration:520,easing:"ease-out",fill:"forwards"}).onfinish=function(){el.remove();};
  });
 }
 function addBtn(it){
- if(it.p==null)return '<button class="add" onclick="alert(\'Is item ka price counter par confirm hoga 🙏\')">Price Poochho</button>';
+ if(it.p==null)return '<button class="add" onclick="alert(\'Please confirm this item\'s price at the counter 🙏\')">Ask Price</button>';
  if(!qty(it.id))return '<button class="add" onclick="addAnim(this,'+it.id+')">ADD +</button>';
  return '<div class="qty"><button onclick="chg('+it.id+',-1)">−</button><span>'+qty(it.id)+'</span><button onclick="addAnim(this,'+it.id+')">+</button></div>';
 }
@@ -201,43 +223,63 @@ function render(){
   if(!items.length)return;
   if(sort==="low")items=items.slice().sort(function(a,b){return (a.p==null?9e9:a.p)-(b.p==null?9e9:b.p);});
   if(sort==="high")items=items.slice().sort(function(a,b){return (b.p||0)-(a.p||0);});
-  html+='<h2 class="sec">'+esc(c.name)+' <i>· '+items.length+' items</i></h2><p class="sub">Pure veg · Table se seedha order</p><div class="grid">';
+  html+='<h2 class="sec">'+esc(c.name)+' <i>· '+items.length+' items</i></h2><p class="sub">Pure veg · Order straight from your table</p><div class="grid">';
   html+=items.map(function(it,i){
    return '<div class="card" style="animation-delay:'+((i%8)*45)+'ms"><div class="thumb" style="background:'+GRAD[it.id%GRAD.length]+'">'+(SUBEMOJI[it.sub]||EMOJI[it.cat]||"🍽️")+(i<3?'<span class="tag">BESTSELLER</span>':"")+'<span class="veg"></span></div>'
    +'<div class="body"><div class="brand">Buddies Cafe</div><div class="name">'+esc(it.n)+'</div>'
-   +'<div class="price">'+(it.p==null?"Price counter par":"₹"+it.p+' <small>· '+esc(it.sub)+'</small>')+'</div>'+addBtn(it)+'</div></div>';
+   +'<div class="price">'+(it.p==null?"Ask at counter":"₹"+it.p+' <small>· '+esc(it.sub)+'</small>')+'</div>'+addBtn(it)+'</div></div>';
   }).join("");
   html+="</div>";
  });
- document.getElementById("menu").innerHTML=html||'<div class="empty">😕 Kuch nahi mila buddy, doosra naam try karo.</div>';
+ document.getElementById("menu").innerHTML=html||'<div class="empty">😕 Nothing found. Please try another name.</div>';
  document.getElementById("bagCount").textContent=count();
  var bar=document.getElementById("cartBar");
- if(count()){bar.style.display="block";if(window._lc!==count()){window._lc=count();bar.classList.remove("barPop");void bar.offsetWidth;bar.classList.add("barPop");}bar.textContent="🛍️ "+count()+" items · ₹"+total()+(tableNo?" · Table "+tableNo:"")+" — Bag Dekho →";}
+ if(count()){bar.style.display="block";if(window._lc!==count()){window._lc=count();bar.classList.remove("barPop");void bar.offsetWidth;bar.classList.add("barPop");}bar.textContent="🛍️ "+count()+" items · ₹"+total()+(tableNo?" · Table "+tableNo:"")+" — View Bag →";}
  else{bar.style.display="none";window._lc=0;}
 }
 window.openCart=function(){
  var sheet=document.getElementById("sheet");sheet.dataset.view="cart";
  var list=Object.keys(cart).map(function(i){return{it:ITEMS[i],q:cart[i]};});
- if(!list.length){sheet.innerHTML='<h2>Bag khaali hai 🛍️</h2><p class="sub">Kuch tasty ADD karo pehle.</p><button class="ghostBtn" onclick="closeModal()">Band karo</button>';}
+ if(!list.length){sheet.innerHTML='<h2>Your bag is empty 🛍️</h2><p class="sub">Add something tasty first.</p><button class="ghostBtn" onclick="closeModal()">Close</button>';}
  else{
-  sheet.innerHTML='<h2>🛍️ Aapka Bag</h2><div class="tableLock">🔒 '+(tableNo?("Table "+tableNo+" — QR se auto select hua"):"Aapki QR wali table — scan se auto select")+'</div>'
-  +list.map(function(x){return '<div class="line"><span>'+esc(x.it.n)+'<br><small>'+(x.it.p==null?"":"₹"+x.it.p+" × "+x.q)+'</small></span><span><b>'+(x.it.p==null?"—":"₹"+x.it.p*x.q)+'</b></span></div>';}).join("")
+  sheet.innerHTML='<h2>🛍️ Your Bag</h2><div class="tableLock">🔒 '+(tableNo?("Table "+tableNo+" — selected automatically from the QR code"):"Your QR table — selected automatically on scan")+'</div>'
+  +list.map(function(x){return '<div class="line"><span>'+esc(x.it.n)+'<br><small>'+(x.it.p==null?"":"₹"+x.it.p+" each")+'</small><br><button class="removeBtn" onclick="chg('+x.it.id+',-'+x.q+')">Remove item</button></span><span style="text-align:right"><span class="stepper"><button aria-label="Remove one" onclick="chg('+x.it.id+',-1)">−</button><b>'+x.q+'</b><button aria-label="Add one" onclick="chg('+x.it.id+',1)">+</button></span><br><b>'+(x.it.p==null?"—":"₹"+x.it.p*x.q)+'</b></span></div>';}).join("")
   +'<div class="total"><span>Total</span><span>₹'+total()+'</span></div>'
-  +'<input class="name" id="custName" placeholder="Aapka naam (optional)">'
-  +'<button class="bigBtn" onclick="placeOrder()">Order Karo ✅</button>'
-  +'<button class="ghostBtn" onclick="closeModal()">Menu par wapas</button>';
+  +'<input class="name" id="custName" placeholder="Your name (optional)">'
+  +'<button class="bigBtn placeBtn" onclick="placeOrder(this)">Place order ✅</button>'
+  +'<button class="ghostBtn" onclick="closeModal()">Back to menu</button>';
  }
  var _m=document.getElementById("modal");_m.style.display="flex";_m.classList.remove("open");void _m.offsetWidth;_m.classList.add("open");sheet.classList.remove("sheetIn");void sheet.offsetWidth;sheet.classList.add("sheetIn");
 };
 window.closeModal=function(){document.getElementById("modal").style.display="none";};
-window.placeOrder=function(){
- var name=(document.getElementById("custName")||{}).value||"";
- var sheet=document.getElementById("sheet");sheet.dataset.view="done";
- sheet.innerHTML='<div style="text-align:center;padding:14px"><div class="checkWrap"><svg viewBox="0 0 100 100" width="92" height="92"><circle cx="50" cy="50" r="46"/><path d="M30 52 L45 66 L72 36"/></svg></div><h2>Order Mil Gaya! 🎉</h2><p><b>'+(tableNo?("Table "+tableNo):"Aapki table")+'</b> · '+count()+' items · <b>₹'+total()+'</b></p>'
- +(name?'<p>Naam: '+esc(name)+'</p>':"")
- +'<p class="sub">15–20 minute me khana table par hoga. Tab tak chill karo 😎</p>'
- +'<button class="bigBtn" onclick="closeModal()">Theek Hai 👍</button></div>';
- cart={};window.cart=cart;render();confetti();
+window.lastOrder=null;
+window.placeOrder=function(btn){
+ if(!count())return;
+ var name=((document.getElementById("custName")||{}).value||"").trim();
+ window.lastOrder={table:tableNo,name:name,count:count(),total:total(),
+  items:Object.keys(cart).map(function(i){return{n:ITEMS[i].n,p:ITEMS[i].p,q:cart[i]};})};
+ if(btn){btn.classList.add("placing");btn.innerHTML='<span class="spinner"></span>Placing your order...';}
+ var bar=document.getElementById("cartBar");
+ if(bar){bar.classList.remove("cartHit");void bar.offsetWidth;bar.classList.add("cartHit");}
+ setTimeout(function(){
+  var o=window.lastOrder,sheet=document.getElementById("sheet");sheet.dataset.view="done";
+  sheet.innerHTML='<div style="text-align:center;padding:14px"><div class="checkWrap"><svg viewBox="0 0 100 100" width="92" height="92"><circle cx="50" cy="50" r="46"/><path d="M30 52 L45 66 L72 36"/></svg></div><h2>Order placed! 🎉</h2><p>Your order will arrive in <b>15 minutes</b>.</p><p><b>'+(o.table?("Table "+o.table):"Your table")+'</b> · '+o.count+' items · <b>₹'+o.total+'</b></p>'
+  +(o.name?'<p>Name: '+esc(o.name)+'</p>':"")
+  +'<button class="bigBtn" onclick="showKitchen()">Kitchen Live Screen 🔴</button>'
+  +'<button class="ghostBtn" onclick="closeModal()">Done 👍</button></div>';
+  cart={};window.cart=cart;render();confetti();
+ },950);
+};
+window.showKitchen=function(){
+ var o=window.lastOrder;if(!o)return;
+ var sheet=document.getElementById("sheet");sheet.dataset.view="kitchen";
+ sheet.innerHTML='<div class="kitchenHead"><span class="live">● LIVE</span><h2 style="margin:8px 0 2px">Kitchen Screen</h2><p style="margin:0;opacity:.85">This is what the kitchen sees</p></div>'
+ +'<div style="text-align:center;padding:14px 0 4px"><span class="statusPill">👨‍🍳 Preparing</span><p><b>'+(o.table?("Table "+o.table):"QR Table")+'</b> · '+o.count+' items · <b>₹'+o.total+'</b></p>'+(o.name?'<p class="sub">Name: '+esc(o.name)+'</p>':"")+'</div>'
+ +o.items.map(function(x){return '<div class="line"><span>'+esc(x.n)+' <small>× '+x.q+'</small></span><b>'+(x.p==null?"—":"₹"+x.p*x.q)+'</b></div>';}).join("")
+ +'<div class="total"><span>Total</span><span>₹'+o.total+'</span></div>'
+ +'<a href="../kitchen/" target="_blank" rel="noopener" style="text-decoration:none"><button class="bigBtn">Open Full Kitchen Screen ↗</button></a>'
+ +'<button class="ghostBtn" onclick="closeModal()">Close</button>';
+ sheet.classList.remove("sheetIn");void sheet.offsetWidth;sheet.classList.add("sheetIn");
 };
 document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeModal();});
 document.getElementById("q").addEventListener("input",render);
@@ -253,7 +295,7 @@ function confetti(){
   if(k%3===0)el.style.borderRadius="50%";
   document.body.appendChild(el);
   var drift=(Math.random()*160-80),dur=1700+Math.random()*1300;
-  el.animate([{transform:"translate(0,-5vh) rotate(0deg)",opacity:1},
+  if(el.animate)el.animate([{transform:"translate(0,-5vh) rotate(0deg)",opacity:1},
    {transform:"translate("+drift+"px,105vh) rotate("+(540+Math.random()*540)+"deg)",opacity:.9}],
    {duration:dur,delay:Math.random()*350,easing:"cubic-bezier(.2,.6,.4,1)",fill:"forwards"})
    .onfinish=(function(e){return function(){e.remove();};})(el);
