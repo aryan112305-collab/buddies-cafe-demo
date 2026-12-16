@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project 1 — Cafe, Restaurant & Hotel QR System | Buddy MenuKart Solution, JJN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;color:#fff;background:#0b0a12;overscroll-behavior:contain}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 15% 0%,#7c2d12aa,transparent),radial-gradient(55% 45% at 90% 10%,#831843aa,transparent),radial-gradient(60% 60% at 50% 105%,#312e81aa,transparent),linear-gradient(160deg,#14101f,#0b0a12)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,#ffffff10 45%,transparent 60%);pointer-events:none}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;margin:0}.wrap{max-width:1180px;margin:auto;padding:0 18px 120px}
+.glass{background:rgba(20,18,30,.58);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.18);border-radius:26px;box-shadow:inset 0 1px 0 #ffffff33,0 24px 60px #0008}
+header{position:sticky;top:10px;z-index:50;margin:10px auto;max-width:1180px;padding:12px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px}.logo span{background:linear-gradient(90deg,#fbbf24,#fb7185,#a78bfa);-webkit-background-clip:text;color:transparent}
+.social{display:flex;gap:8px}.social a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:8px 11px;border:1px solid #ffffff2a;border-radius:999px;background:#ffffff12}
+.hero{padding:54px 8px 26px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.eyebrow{color:#fcd34d;font-weight:800;letter-spacing:.14em;font-size:12px}.hero h1{font-size:clamp(42px,7vw,82px);margin:12px 0}.hero h1 em{font-family:"Playfair Display";font-weight:400;background:linear-gradient(90deg,#fbbf24,#fb7185);-webkit-background-clip:text;color:transparent}
+.hero p{color:#e7e5f4;font-size:18px;line-height:1.55;max-width:620px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:14px 20px;color:#1c1005;background:linear-gradient(90deg,#fbbf24,#fb923c);box-shadow:0 12px 30px #f59e0b44;transition:transform .25s cubic-bezier(.34,1.8,.4,1)}.btn:active{transform:scale(.92)}.btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff2e;box-shadow:none}
+.qrcard{padding:24px;text-align:center}.qr{width:min(230px,70vw);aspect-ratio:1;margin:14px auto;background:#fff;border-radius:22px;padding:14px}.qr img{width:100%;height:100%}
+.tabs{position:relative;display:flex;gap:4px;padding:6px;border-radius:999px;margin:18px 0}.tab{flex:1;position:relative;z-index:1;border:0;background:transparent;color:#d6d3e8;font:inherit;font-weight:800;padding:13px 6px;border-radius:999px;cursor:pointer}.tab.on{color:#1c1005}
+#tabPill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#fb7185);transition:left .45s cubic-bezier(.34,1.6,.4,1),width .45s cubic-bezier(.34,1.6,.4,1)}
+section{margin-top:34px}.secHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.secHead h2{font-size:clamp(30px,4.5vw,48px)}.secHead p{color:#cfcbe0;margin:6px 0 0}
+.special{padding:20px;background:linear-gradient(120deg,#92400ecc,#831843cc);border-radius:26px;border:1px solid #ffffff2a}
+.search{width:100%;padding:16px 18px;border-radius:18px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;font:inherit;font-size:16px;outline:none}.search::placeholder{color:#bdb8d4}
+.cats{display:flex;gap:8px;overflow:auto;padding:14px 2px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;border-radius:999px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.8,.4,1)}.chip.on{background:#fbbf24;color:#1c1005}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{overflow:hidden;border-radius:22px;background:rgba(24,21,38,.72);border:1px solid #ffffff1f;box-shadow:inset 0 1px 0 #ffffff26;transition:transform .3s cubic-bezier(.34,1.6,.4,1)}.card:hover{transform:translateY(-4px)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#29243d}.cardBody{padding:13px}.veg{display:inline-block;width:14px;height:14px;border:2px solid #22c55e;border-radius:3px;position:relative;vertical-align:-2px;margin-right:6px}.veg:after{content:"";position:absolute;inset:2px;background:#22c55e;border-radius:50%}
+.card h3{font-size:16px;line-height:1.25;min-height:40px}.price{font-weight:800;color:#fcd34d;margin:6px 0 10px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.add{border:0;background:linear-gradient(90deg,#fbbf24,#fb923c);color:#1c1005;font:inherit;font-weight:900;border-radius:12px;padding:9px 16px;cursor:pointer}.step{display:flex;align-items:center;gap:10px;background:#ffffff14;border-radius:12px;padding:5px 8px}.step button{border:0;background:#fbbf24;width:28px;height:28px;border-radius:9px;font-weight:900;cursor:pointer}
+.heart{border:1px solid #ffffff2a;background:#ffffff10;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}.heart.on{color:#fb7185;border-color:#fb7185}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:850px){.feats{grid-template-columns:repeat(4,1fr)}}
+.feat{padding:20px}.feat .ic{font-size:30px}.feat h3{margin:10px 0 6px}.feat p{color:#cfcbe0;line-height:1.5;margin:0}
+.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:800px){.serviceGrid{grid-template-columns:repeat(5,1fr)}}
+.service{padding:20px 12px;text-align:center;cursor:pointer;color:#fff;font:inherit}.service .ic{font-size:32px;display:block;margin-bottom:8px}.service:active{transform:scale(.95)}
+.panel{padding:22px}.posGrid{display:grid;gap:16px}@media(min-width:850px){.posGrid{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid #ffffff1c;text-align:left}.kot{background:#fff8e7;color:#29200d;border-radius:16px;padding:16px;font-family:ui-monospace,monospace}
+.stars{display:flex;gap:6px}.star{font-size:38px;background:none;border:0;color:#57516e;cursor:pointer;transition:transform .25s cubic-bezier(.34,2,.4,1)}.star.on{color:#fbbf24;text-shadow:0 0 18px #f59e0b88}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:60;display:flex;gap:6px;padding:8px;border-radius:999px}
+#dock button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:12px;padding:10px 13px;border-radius:999px;cursor:pointer;position:relative;transition:transform .25s cubic-bezier(.34,1.8,.4,1)}#dock button:hover{transform:scale(1.18) translateY(-4px)}
+.badge{position:absolute;top:2px;right:4px;background:#fb7185;color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+#cartBar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:82px;z-index:59;width:min(560px,92vw);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;transition:transform .45s cubic-bezier(.34,1.5,.4,1)}#cartBar.show{transform:translate(-50%,0)}
+#drawer{position:fixed;inset:auto 0 0 0;z-index:80;max-height:86vh;overflow:auto;border-radius:28px 28px 0 0;padding:22px;transform:translateY(105%);transition:transform .5s cubic-bezier(.34,1.3,.4,1)}#drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:#000a;z-index:70;opacity:0;pointer-events:none;transition:.3s}.scrim.on{opacity:1;pointer-events:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.split button{padding:15px;border-radius:16px;border:1px solid #ffffff2a;font:inherit;font-weight:900;cursor:pointer}.cancel{background:#ffffff10;color:#fff}.confirm{background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff}
+input[type=number],input[type=text]{padding:12px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:inherit}
+#mascot{position:fixed;right:16px;bottom:150px;z-index:65;width:92px;text-align:center;filter:drop-shadow(0 14px 24px #000a);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}#mascot .bubble{background:#fff;color:#241b35;border-radius:16px;padding:8px;font-size:12px;font-weight:800;margin-bottom:6px}
+#mascot.celebrate{animation:party .7s cubic-bezier(.34,2,.4,1) 3}@keyframes party{40%{transform:translateY(-22px) rotate(-6deg) scale(1.1)}}
+#mascot.sad{filter:grayscale(.7) drop-shadow(0 14px 24px #000a)}
+.toast{position:fixed;top:82px;left:50%;transform:translate(-50%,-20px);z-index:90;background:#fff;color:#241b35;font-weight:800;padding:13px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:44px;padding:26px;text-align:center;color:#cfcbe0}.fly{position:fixed;z-index:99;width:18px;height:18px;border-radius:50%;background:#fbbf24;pointer-events:none;box-shadow:0 0 20px #f59e0b}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.social a{padding:7px 8px}#mascot{width:76px;bottom:158px}header{margin:8px}}
+.switcher{display:flex;gap:6px;padding:6px;border-radius:999px;margin:22px auto 0;max-width:560px;position:relative}
+.switcher button{flex:1;position:relative;z-index:1;border:0;background:transparent;color:#d6d3e8;font:inherit;font-weight:900;font-size:17px;padding:16px 8px;border-radius:999px;cursor:pointer}
+.switcher button.on{color:#1c1005}#switchPill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#fb7185);transition:left .45s cubic-bezier(.34,1.6,.4,1),width .45s cubic-bezier(.34,1.6,.4,1)}
+.mode{display:none}.mode.on{display:block;animation:fadeUp .45s cubic-bezier(.34,1.4,.4,1)}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+.hotelHero{padding:38px 26px;text-align:center}.hotelHero h2{font-size:clamp(34px,6vw,60px)}.hotelHero p{color:#e7e5f4;line-height:1.55}
+.formGrid{display:grid;gap:12px}@media(min-width:850px){.formGrid{grid-template-columns:1fr 1fr}}
+.formGrid label{display:block;font-weight:800;margin:10px 0 6px}.formGrid input,.formGrid select{width:100%;padding:13px;border-radius:13px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:inherit}
+.staffRow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff1c}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="glass"><div class="logo">Buddy <span>MenuKart</span> · Project 1</div><nav class="social">
+<a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/917073902309" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+917073902309">Call</a><a href="https://www.google.com/maps/search/?api=1&query=Buddies+Cafe+Sikar" target="_blank" rel="noopener">Location</a></nav></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">CAFE · RESTAURANT · HOTEL — ONE QR SYSTEM</div>
+<h1>Scan. Order.<br><em>Kitchen gets it live.</em></h1>
+<p>One special website for the whole place — table QR ordering, a live kitchen screen, one-tap waiter, room service, billing and reviews, all in a smoked-glass design your guests will love touching.</p>
+<div class="cta"><a href="#menu"><button class="btn">See the live menu</button></a><a href="../kitchen/"><button class="btn ghost">Kitchen Live Screen</button></a></div>
+<p id="tableNote" style="font-weight:800;color:#fcd34d"></p></div>
+<div class="glass qrcard"><h3>Table QR</h3><div class="qr"><img id="qrImg" alt="Table QR code"></div><p style="color:#cfcbe0">Guests scan this at the table.<br>No app download. Menu opens instantly.</p></div></section>
+
+<div class="switcher glass" id="topSwitch"><div id="switchPill"></div>
+<button class="on" data-mode="cafe">🍽️ Cafe / Restaurant</button><button data-mode="hotel">🏨 Hotel</button></div>
+<div class="mode on" id="mode-cafe"><nav class="tabs glass" id="modeTabs"><div id="tabPill"></div>
+<button class="tab on" data-go="#menu">Cafe Menu</button><button class="tab" data-go="#hotel">Hotel Rooms</button><button class="tab" data-go="#pos">POS & KOT</button><button class="tab" data-go="#review">Reviews</button></nav>
+
+<section class="feats">
+<div class="glass feat"><span class="ic">📱</span><h3>Table QR ordering</h3><p>Scan, browse photos, order from the phone. Table number comes from the QR itself.</p></div>
+<div class="glass feat"><span class="ic">👨‍🍳</span><h3>Live kitchen screen</h3><p>Orders flash on the kitchen display the moment they are placed, with timers.</p></div>
+<div class="glass feat"><span class="ic">🛎️</span><h3>One-tap waiter</h3><p>Water, bill or help — one tap and staff gets the alert with the table number.</p></div>
+<div class="glass feat"><span class="ic">🏨</span><h3>Hotel room QR</h3><p>Food, towels, water, staff and WiFi from one code inside the room.</p></div>
+</section>
+
+<section id="menu"><div class="secHead"><div><h2>Live Menu</h2><p id="menuCount"></p></div></div>
+<div class="special"><strong>TODAY'S SPECIAL</strong> — Paneer Tikka, Cold Coffee and the Buddies Special Thali are flying today. Tap ADD and watch it jump into your bag.</div>
+<div style="height:14px"></div><input class="search" id="search" type="search" placeholder="Search pizza, paneer, shake, dosa...">
+<div class="cats" id="cats"></div><div class="grid" id="grid"></div>
+<p id="empty" style="display:none;color:#cfcbe0;font-weight:700">Nothing matched that search. Try “paneer” or “shake”.</p></section>
+
+<section id="hotel"><div class="secHead"><div><h2>Hotel Room Service</h2><p>Room QR se ek tap — staff screen par live request.</p></div></div>
+<div class="serviceGrid" id="services"></div></section>
+
+<section id="pos"><div class="secHead"><div><h2>POS, Billing & KOT</h2><p>Counter billing, kitchen ticket and bill split — browser mein hi.</p></div></div>
+<div class="posGrid"><div class="glass panel"><h3>Today at the counter</h3><table>
+<tr><th>Orders today</th><td id="posOrders">38</td></tr><tr><th>Tables busy</th><td>9 / 14</td></tr>
+<tr><th>Best seller</th><td>Paneer Tikka</td></tr><tr><th>Kitchen average</th><td>14 minutes</td></tr></table>
+<div style="height:14px"></div><label>Split the bill between <input type="number" id="splitN" value="2" min="1" max="20" style="width:70px"> people</label>
+<p id="splitOut" style="font-weight:800;color:#fcd34d"></p></div>
+<div class="kot" id="kot"><strong>KOT — Kitchen Order Ticket</strong><hr><div id="kotBody">No order yet. Add something from the menu and place the order — the ticket prints here.</div></div></div></section>
+
+<section id="review"><div class="glass panel"><h2>How was it?</h2><p style="color:#cfcbe0">Tap the stars. Happy guests go to Google, complaints stay private with the owner.</p>
+<div class="stars" id="stars"></div><p id="rateLabel" style="font-weight:900;color:#fcd34d"></p></div></section>
+
+</div>
+<div class="mode" id="mode-hotel">
+<section class="glass hotelHero"><div class="eyebrow">HOTEL QR SYSTEM</div><h2>Booking se checkout tak,<br><em style="font-family:'Playfair Display';background:linear-gradient(90deg,#fbbf24,#fb7185);-webkit-background-clip:text;color:transparent">sab phone par.</em></h2>
+<p>Booking QR scan karo, online ID check-in karo, room QR se food, towels, water, staff aur WiFi maango. Staff ko live screen par request dikhti hai, GST invoice WhatsApp par jaata hai.</p>
+<div class="qr"><img id="hotelQr" alt="Hotel booking QR code"></div><p style="color:#cfcbe0">Booking QR — reception aur room dono jagah lagao.</p></section>
+
+<section><div class="secHead"><div><h2>Online Check-In</h2><p>ID ke saath ghar baithe check-in, reception par line nahi.</p></div></div>
+<div class="formGrid"><div class="glass panel">
+<label>Guest name</label><input type="text" id="guestName" placeholder="Full name">
+<label>Phone (WhatsApp)</label><input type="text" id="guestPhone" placeholder="+91 ">
+<label>Room type</label><select id="roomType"><option>Deluxe Room</option><option>Family Room</option><option>Suite</option></select>
+<label>ID proof</label><input type="file" id="guestId" accept="image/*,.pdf" style="color:#fff">
+<div style="height:16px"></div><button class="btn" id="checkinBtn" style="width:100%">Check in online</button>
+<p id="checkinMsg" style="font-weight:800;color:#86efac"></p></div>
+<div class="glass panel"><h3>Live Staff Screen</h3><p style="color:#cfcbe0">Room requests yahan live aati hain.</p><div id="staffList">
+<div class="staffRow"><span>Room 204 — Fresh towels</span><strong style="color:#fcd34d">2 min</strong></div>
+<div class="staffRow"><span>Room 108 — Drinking water</span><strong style="color:#86efac">Done</strong></div>
+<div class="staffRow"><span>Room 312 — WiFi help</span><strong style="color:#fcd34d">5 min</strong></div></div></div></div></section>
+
+<section><div class="secHead"><div><h2>Room Service</h2><p>Room QR se ek tap — request seedha staff screen par.</p></div></div>
+<div class="serviceGrid" id="hotelServices"></div></section>
+
+<section><div class="formGrid">
+<div class="glass panel"><h3>GST Invoice on WhatsApp</h3><p style="color:#cfcbe0;line-height:1.55">Checkout par GST invoice guest ke WhatsApp par bhej do — print ka jhanjhat khatam.</p>
+<button class="btn" id="invoiceBtn">Send GST invoice on WhatsApp</button><p id="invoiceMsg" style="font-weight:800;color:#86efac"></p></div>
+<div class="glass panel"><h3>Owner Dashboard</h3><table>
+<tr><th>Rooms booked today</th><td>18 / 24</td></tr><tr><th>Check-ins pending</th><td>3</td></tr>
+<tr><th>Room requests open</th><td id="dashOpen">2</td></tr><tr><th>Google rating</th><td>4.8 ★</td></tr></table></div>
+</div></section>
+
+<section><div class="glass panel"><h2>Guest Feedback</h2><p style="color:#cfcbe0">5-star wale guest Google review par, complaint private mein owner ke paas — public mein nahi.</p>
+<div class="stars" id="hotelStars"></div><p id="hotelRateLabel" style="font-weight:900;color:#fcd34d"></p></div></section>
+</div>
+<footer class="glass"><strong>Buddy MenuKart Solution, JJN</strong><br>For further inquiry, contact Aryan Saini: +91 7073902309<br><span style="font-size:13px">Project 1 demo — cafe, restaurant and hotel in one QR system.</span></footer>
+</main>
+
+<div id="mascot"><div class="bubble" id="bubble">Hi! Main Buddy hun 🤍</div>
+<svg viewBox="0 0 120 120" width="100%" aria-label="Buddy mascot"><circle cx="60" cy="62" r="44" fill="#fbbf24"/><circle cx="60" cy="62" r="44" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="M28 34 Q60 8 92 34 L92 44 Q60 28 28 44Z" fill="#831843"/><circle cx="45" cy="58" r="6" fill="#241b35"/><circle cx="75" cy="58" r="6" fill="#241b35"/>
+<path id="mouth" d="M45 78 Q60 90 75 78" stroke="#241b35" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="34" cy="72" r="7" fill="#fb7185" opacity=".7"/><circle cx="86" cy="72" r="7" fill="#fb7185" opacity=".7"/></svg></div>
+
+<div id="cartBar" class="glass"><div><strong id="cartInfo">0 items</strong><div id="cartTotal" style="color:#fcd34d;font-weight:800"></div></div><button class="btn" id="openCart">View bag</button></div>
+<nav id="dock" class="glass"><button data-go="#menu">🍽️ Menu</button><button data-go="#hotel">🏨 Hotel</button><button id="dockWaiter">🛎️ Waiter</button><button id="dockCart">👜 Bag<span class="badge" id="badge" style="display:none">0</span></button></nav>
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" class="glass"><h2>Your bag</h2><div id="cartLines"></div>
+<p id="drawerTotal" style="font-weight:900;color:#fcd34d"></p>
+<input type="text" id="custName" placeholder="Your name (optional)" style="width:100%"><div style="height:8px"></div>
+<input type="text" id="custNote" placeholder="Note for kitchen (less spicy...)" style="width:100%">
+<div class="split"><button class="cancel" id="closeCart">Cancel</button><button class="confirm" id="placeOrder">Place order</button></div>
+<p id="orderMsg" style="font-weight:800"></p>
+<a href="../kitchen/"><button class="btn ghost" style="width:100%">Kitchen Live Screen</button></a></aside>
+<div class="toast" id="toast"></div>
+<script src="../kitchen/orders.js"></script>
+<script>
+const MENU=[{"n": "Taste N Toast Special Pizza", "c": "Fast Food", "p": 365, "img": "taste-n-toast-special-pizza.svg"}, {"n": "Chilli Paneer Pizza", "c": "Fast Food", "p": 335, "img": "chilli-paneer-pizza.svg"}, {"n": "Paneer Makhani Pizza", "c": "Fast Food", "p": 335, "img": "paneer-makhani-pizza.svg"}, {"n": "Garlic Mushroom Pizza", "c": "Fast Food", "p": 295, "img": "garlic-mushroom-pizza.svg"}, {"n": "Mushroom Pizza", "c": "Fast Food", "p": 285, "img": "mushroom-pizza.svg"}, {"n": "Onion Capsicum Pizza", "c": "Fast Food", "p": 285, "img": "onion-capsicum-pizza.svg"}, {"n": "Vegetable Delight Pizza", "c": "Fast Food", "p": 270, "img": "vegetable-delight-pizza.svg"}, {"n": "Capsicum Pizza", "c": "Fast Food", "p": 245, "img": "capsicum-pizza.svg"}, {"n": "Plain Cheese / Cheese Pizza", "c": "Fast Food", "p": 230, "img": "plain-cheese-cheese-pizza.svg"}, {"n": "Tomato Pizza", "c": "Fast Food", "p": 245, "img": "tomato-pizza.svg"}, {"n": "Vegetable Pizza", "c": "Fast Food", "p": 399, "img": "vegetable-pizza.svg"}, {"n": "OTC Pizza", "c": "Fast Food", "p": 210, "img": "otc-pizza.svg"}, {"n": "Dekchi Special Pizza", "c": "Fast Food", "p": 389, "img": "dekchi-special-pizza.svg"}, {"n": "Madhav Special Pizza (8\")", "c": "Fast Food", "p": 279, "img": "madhav-special-pizza.svg"}, {"n": "Peppy Paneer Pizza", "c": "Fast Food", "p": 259, "img": "peppy-paneer-pizza.svg"}, {"n": "Onion Capsicum Tomato Pizza", "c": "Fast Food", "p": 189, "img": "onion-capsicum-tomato-pizza.svg"}, {"n": "Corn and Cheese Pizza", "c": "Fast Food", "p": 169, "img": "corn-and-cheese-pizza.svg"}, {"n": "Margherita Pizza", "c": "Fast Food", "p": 149, "img": "margherita-pizza.svg"}, {"n": "Mexican Pizza (8\")", "c": "Fast Food", "p": 380, "img": "mexican-pizza.svg"}, {"n": "Tandoori Paneer Pizza (8\")", "c": "Fast Food", "p": 350, "img": "tandoori-paneer-pizza.svg"}, {"n": "Cheese Burger", "c": "Fast Food", "p": 95, "img": "cheese-burger.svg"}, {"n": "Mushroom Burger", "c": "Fast Food", "p": 120, "img": "mushroom-burger.svg"}, {"n": "Paneer Burger", "c": "Fast Food", "p": 110, "img": "paneer-burger.svg"}, {"n": "Paneer Patty Burger", "c": "Fast Food", "p": 135, "img": "paneer-patty-burger.svg"}, {"n": "Vegetable Burger", "c": "Fast Food", "p": 70, "img": "vegetable-burger.svg"}, {"n": "Paneer Tikka Burger", "c": "Fast Food", "p": 165, "img": "paneer-tikka-burger.svg"}, {"n": "Club Sandwich", "c": "Fast Food", "p": 120, "img": "club-sandwich.svg"}, {"n": "Three Layered Puff Sandwich", "c": "Fast Food", "p": 135, "img": "three-layered-puff-sandwich.svg"}, {"n": "Maharaja Sandwich", "c": "Fast Food", "p": 215, "img": "maharaja-sandwich.svg"}, {"n": "Paneer Tikka Sandwich", "c": "Fast Food", "p": 169, "img": "paneer-tikka-sandwich.svg"}, {"n": "Dekchi Special Sandwich", "c": "Fast Food", "p": 199, "img": "dekchi-special-sandwich.svg"}, {"n": "Veg Grilled Sandwich", "c": "Fast Food", "p": 110, "img": "veg-grilled-sandwich.svg"}, {"n": "Cheese Sandwich", "c": "Fast Food", "p": 119, "img": "cheese-sandwich.svg"}, {"n": "Veg Sandwich", "c": "Fast Food", "p": 89, "img": "veg-sandwich.svg"}, {"n": "Dry Manchurian", "c": "Fast Food", "p": 190, "img": "dry-manchurian.svg"}, {"n": "Mushroom Noodles", "c": "Fast Food", "p": 120, "img": "mushroom-noodles.svg"}, {"n": "Veg Chowmein", "c": "Fast Food", "p": 230, "img": "veg-chowmein.svg"}, {"n": "Penne Alfredo Pasta (White)", "c": "Fast Food", "p": 299, "img": "penne-alfredo-pasta.svg"}, {"n": "Alfredo White Sauce Pasta", "c": "Fast Food", "p": 190, "img": "alfredo-white-sauce-pasta.svg"}, {"n": "Arrabiata Red Sauce Pasta", "c": "Fast Food", "p": 160, "img": "arrabiata-red-sauce-pasta.svg"}, {"n": "Red Sauce Pasta", "c": "Fast Food", "p": 195, "img": "red-sauce-pasta.svg"}, {"n": "Chilli Paneer", "c": "Fast Food", "p": 372, "img": "chilli-paneer.svg"}, {"n": "Paneer 65", "c": "Fast Food", "p": 310, "img": "paneer-65.svg"}, {"n": "Veg Spring Roll", "c": "Fast Food", "p": 245, "img": "veg-spring-roll.svg"}, {"n": "Paneer Momos", "c": "Fast Food", "p": 170, "img": "paneer-momos.svg"}, {"n": "Veg Momos", "c": "Fast Food", "p": 110, "img": "veg-momos.svg"}, {"n": "Extra Momo Chutney", "c": "Fast Food", "p": 35, "img": "extra-momo-chutney.svg"}, {"n": "Chilli Garlic Noodles", "c": "Fast Food", "p": null, "img": "chilli-garlic-noodles.svg"}, {"n": "Loaded Fries", "c": "Fast Food", "p": 150, "img": "loaded-fries.svg"}, {"n": "Masala French Fries", "c": "Fast Food", "p": 135, "img": "masala-french-fries.svg"}, {"n": "Plain French Fries", "c": "Fast Food", "p": 110, "img": "plain-french-fries.svg"}, {"n": "Cheese Maggie", "c": "Fast Food", "p": 95, "img": "cheese-maggie.svg"}, {"n": "Bhel Puri", "c": "Fast Food", "p": 89, "img": "bhel-puri.svg"}, {"n": "Kadhai Paneer", "c": "Main Course", "p": 410, "img": "kadhai-paneer.svg"}, {"n": "Paneer Lababdar", "c": "Main Course", "p": 450, "img": "paneer-lababdar.svg"}, {"n": "Shahi Paneer", "c": "Main Course", "p": 320, "img": "shahi-paneer.svg"}, {"n": "Paneer Tikka Masala", "c": "Main Course", "p": 340, "img": "paneer-tikka-masala.svg"}, {"n": "Matar Paneer", "c": "Main Course", "p": null, "img": "matar-paneer.svg"}, {"n": "Dekchi Special Anguri Veg", "c": "Main Course", "p": 419, "img": "dekchi-special-anguri-veg.svg"}, {"n": "Kaju Curry", "c": "Main Course", "p": 380, "img": "kaju-curry.svg"}, {"n": "Sweet Khoya Kaju Curry", "c": "Main Course", "p": 320, "img": "sweet-khoya-kaju-curry.svg"}, {"n": "Mix Veg", "c": "Main Course", "p": null, "img": "mix-veg.svg"}, {"n": "Dal Fry", "c": "Main Course", "p": 250, "img": "dal-fry.svg"}, {"n": "Dal Makhani", "c": "Main Course", "p": null, "img": "dal-makhani.svg"}, {"n": "Dekchi Special Sigri Platter", "c": "Main Course", "p": 699, "img": "dekchi-special-sigri-platter.svg"}, {"n": "Paneer Tikka", "c": "Main Course", "p": 372, "img": "paneer-tikka.svg"}, {"n": "Achari Paneer Tikka", "c": "Main Course", "p": 372, "img": "achari-paneer-tikka.svg"}, {"n": "Hariyali Paneer Tikka", "c": "Main Course", "p": 384, "img": "hariyali-paneer-tikka.svg"}, {"n": "Lehsooni Paneer Tikka", "c": "Main Course", "p": 372, "img": "lehsooni-paneer-tikka.svg"}, {"n": "Malai Paneer Seekh Kabab", "c": "Main Course", "p": 384, "img": "malai-paneer-seekh-kabab.svg"}, {"n": "Malai Paneer Tikka", "c": "Main Course", "p": 408, "img": "malai-paneer-tikka.svg"}, {"n": "Stuff Paneer Tikka", "c": "Main Course", "p": 444, "img": "stuff-paneer-tikka.svg"}, {"n": "Tiranga Paneer Tikka", "c": "Main Course", "p": 348, "img": "tiranga-paneer-tikka.svg"}, {"n": "Paneer Angara Tikka", "c": "Main Course", "p": 319, "img": "paneer-angara-tikka.svg"}, {"n": "Soya Malai Tikka", "c": "Main Course", "p": 339, "img": "soya-malai-tikka.svg"}, {"n": "Chef Special Paneer Multani Tikka", "c": "Main Course", "p": 399, "img": "chef-special-paneer-multani-tikka.svg"}, {"n": "Paneer Steak Sizzler", "c": "Main Course", "p": 432, "img": "paneer-steak-sizzler.svg"}, {"n": "Paneer Tikka Roll", "c": "Main Course", "p": 300, "img": "paneer-tikka-roll.svg"}, {"n": "Chilli Paneer Roll", "c": "Main Course", "p": 264, "img": "chilli-paneer-roll.svg"}, {"n": "Paneer Roll", "c": "Main Course", "p": 288, "img": "paneer-roll.svg"}, {"n": "Paneer Pakoda (10 pcs)", "c": "Main Course", "p": 288, "img": "paneer-pakoda.svg"}, {"n": "Dahi Ke Kebab", "c": "Main Course", "p": null, "img": "dahi-ke-kebab.svg"}, {"n": "Mushroom Tikka", "c": "Main Course", "p": null, "img": "mushroom-tikka.svg"}, {"n": "Mysore Masala Dosa", "c": "Main Course", "p": 229, "img": "mysore-masala-dosa.svg"}, {"n": "Paneer Masala Dosa", "c": "Main Course", "p": 299, "img": "paneer-masala-dosa.svg"}, {"n": "Chilli Paneer Dosa", "c": "Main Course", "p": 299, "img": "chilli-paneer-dosa.svg"}, {"n": "Cheese Chilli Paneer Dosa", "c": "Main Course", "p": 329, "img": "cheese-chilli-paneer-dosa.svg"}, {"n": "Plain Dosa", "c": "Main Course", "p": 149, "img": "plain-dosa.svg"}, {"n": "Chef Special Dosa", "c": "Main Course", "p": 349, "img": "chef-special-dosa.svg"}, {"n": "Masala Dosa", "c": "Main Course", "p": null, "img": "masala-dosa.svg"}, {"n": "Aloo Pyaz Paratha", "c": "Main Course", "p": 114, "img": "aloo-pyaz-paratha.svg"}, {"n": "Paneer Paratha", "c": "Main Course", "p": 144, "img": "paneer-paratha.svg"}, {"n": "Aloo Paratha", "c": "Main Course", "p": 79, "img": "aloo-paratha.svg"}, {"n": "Cheese Paratha", "c": "Main Course", "p": 109, "img": "cheese-paratha.svg"}, {"n": "Plain Paratha", "c": "Main Course", "p": 39, "img": "plain-paratha.svg"}, {"n": "Tawa Roti", "c": "Main Course", "p": 20, "img": "tawa-roti.svg"}, {"n": "Paneer Naan Combo", "c": "Main Course", "p": 299, "img": "paneer-naan-combo.svg"}, {"n": "Dal Makhani Jeera Rice Combo", "c": "Main Course", "p": 299, "img": "dal-makhani-jeera-rice-combo.svg"}, {"n": "Dal Makhani Naan Combo", "c": "Main Course", "p": 299, "img": "dal-makhani-naan-combo.svg"}, {"n": "Paneer Jeera Rice Combo", "c": "Main Course", "p": 299, "img": "paneer-jeera-rice-combo.svg"}, {"n": "Student Thali", "c": "Main Course", "p": 222, "img": "student-thali.svg"}, {"n": "Vrindavan Special Thali", "c": "Main Course", "p": 432, "img": "vrindavan-special-thali.svg"}, {"n": "Jain Thali", "c": "Main Course", "p": 330, "img": "jain-thali.svg"}, {"n": "Special Dal Bati Churma", "c": "Main Course", "p": 350, "img": "special-dal-bati-churma.svg"}, {"n": "Matar Kulcha", "c": "Main Course", "p": 264, "img": "matar-kulcha.svg"}, {"n": "Chole Bhature", "c": "Main Course", "p": null, "img": "chole-bhature.svg"}, {"n": "Poha", "c": "Main Course", "p": null, "img": "poha.svg"}, {"n": "Dal Kachori", "c": "Main Course", "p": null, "img": "dal-kachori.svg"}, {"n": "Dal Pakwan", "c": "Main Course", "p": null, "img": "dal-pakwan.svg"}, {"n": "Green Salad", "c": "Salad", "p": 95, "img": "green-salad.svg"}, {"n": "Russian Salad", "c": "Salad", "p": 169, "img": "russian-salad.svg"}, {"n": "Cold Coffee", "c": "Shakes / Drinks", "p": 135, "img": "cold-coffee.svg"}, {"n": "Cold Coffee with Choco Chips", "c": "Shakes / Drinks", "p": 175, "img": "cold-coffee-with-choco-chips.svg"}, {"n": "Cold Coffee with Chocolate Ice Cream", "c": "Shakes / Drinks", "p": 139, "img": "cold-coffee-with-chocolate-ice-cream.svg"}, {"n": "Alphonso Mango Milkshake", "c": "Shakes / Drinks", "p": 190, "img": "alphonso-mango-milkshake.svg"}, {"n": "Mango Shake", "c": "Shakes / Drinks", "p": 129, "img": "mango-shake.svg"}, {"n": "Chocolate Shake", "c": "Shakes / Drinks", "p": 160, "img": "chocolate-shake.svg"}, {"n": "Oreo Shake", "c": "Shakes / Drinks", "p": 200, "img": "oreo-shake.svg"}, {"n": "Butterscotch Shake", "c": "Shakes / Drinks", "p": 135, "img": "butterscotch-shake.svg"}, {"n": "Pan Shake", "c": "Shakes / Drinks", "p": 135, "img": "pan-shake.svg"}, {"n": "Vanilla Shake", "c": "Shakes / Drinks", "p": 110, "img": "vanilla-shake.svg"}, {"n": "Strawberry Shake", "c": "Shakes / Drinks", "p": 129, "img": "strawberry-shake.svg"}, {"n": "Pineapple Shake", "c": "Shakes / Drinks", "p": 135, "img": "pineapple-shake.svg"}, {"n": "Ice Cream Soda", "c": "Shakes / Drinks", "p": 110, "img": "ice-cream-soda.svg"}, {"n": "Fresh Lime Soda", "c": "Shakes / Drinks", "p": 79, "img": "fresh-lime-soda.svg"}, {"n": "Fresh Lime Water", "c": "Shakes / Drinks", "p": 40, "img": "fresh-lime-water.svg"}, {"n": "Soft Drink", "c": "Shakes / Drinks", "p": 40, "img": "soft-drink.svg"}, {"n": "Masala Soda", "c": "Shakes / Drinks", "p": 89, "img": "masala-soda.svg"}, {"n": "Masala Chhachh", "c": "Shakes / Drinks", "p": 55, "img": "masala-chhachh.svg"}, {"n": "Dekchi Special Lassi", "c": "Shakes / Drinks", "p": 149, "img": "dekchi-special-lassi.svg"}, {"n": "Sweet Lassi", "c": "Shakes / Drinks", "p": 85, "img": "sweet-lassi.svg"}, {"n": "Plain Dahi", "c": "Shakes / Drinks", "p": 69, "img": "plain-dahi.svg"}, {"n": "Hot Coffee", "c": "Shakes / Drinks", "p": 50, "img": "hot-coffee.svg"}, {"n": "Mineral Water", "c": "Shakes / Drinks", "p": 25, "img": "mineral-water.svg"}, {"n": "Extra Bhatura", "c": "Shakes / Drinks", "p": 45, "img": "extra-bhatura.svg"}, {"n": "Vanilla Ice Cream", "c": "Ice Cream / Dessert", "p": 50, "img": "vanilla-ice-cream.svg"}, {"n": "Pink Rose Ice Cream", "c": "Ice Cream / Dessert", "p": 50, "img": "pink-rose-ice-cream.svg"}, {"n": "Strawberry Ice Cream", "c": "Ice Cream / Dessert", "p": 60, "img": "strawberry-ice-cream.svg"}, {"n": "Butterscotch Ice Cream", "c": "Ice Cream / Dessert", "p": 65, "img": "butterscotch-ice-cream.svg"}, {"n": "Mango Ice Cream", "c": "Ice Cream / Dessert", "p": 65, "img": "mango-ice-cream.svg"}, {"n": "Chocolate Ice Cream", "c": "Ice Cream / Dessert", "p": 65, "img": "chocolate-ice-cream.svg"}, {"n": "Hot Gulab Jamun with Vanilla Ice Cream", "c": "Ice Cream / Dessert", "p": 169, "img": "hot-gulab-jamun-with-vanilla-ice-cream.svg"}, {"n": "Chocolate Pastry", "c": "Ice Cream / Dessert", "p": 75, "img": "chocolate-pastry.svg"}, {"n": "Eggless Chocolate Cake (450g)", "c": "Ice Cream / Dessert", "p": 489, "img": "eggless-chocolate-cake.svg"}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const params=new URLSearchParams(location.search);
+window.tableNo=params.get('table')||'5'; window.TABLE=window.tableNo;
+$('#tableNote').textContent='You are ordering for Table '+window.tableNo+' — picked up automatically from the QR.';
+$('#qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=8&data='+encodeURIComponent(location.origin+location.pathname+'?table='+window.tableNo);
+let cat='All',query='',saved=new Set(JSON.parse(localStorage.getItem('p1saved')||'[]'));
+window.cart={}; window.ITEMS={}; MENU.forEach((it,i)=>{it.id='i'+i;window.ITEMS[it.id]=it});
+const cats=['All','Saved',...new Set(MENU.map(i=>i.c))];
+$('#cats').innerHTML=cats.map(c=>'<button class="chip'+(c==='All'?' on':'')+'" data-cat="'+c+'">'+c+'</button>').join('');
+$('#menuCount').textContent=MENU.length+' items with photos · search or pick a category';
+function money(p){return p==null?'Price on request':'₹'+p}
+function render(){
+ const list=MENU.filter(it=>(cat==='All'||(cat==='Saved'?saved.has(it.id):it.c===cat))&&it.n.toLowerCase().includes(query));
+ $('#empty').style.display=list.length?'none':'block';
+ $('#grid').innerHTML=list.map(it=>{const q=window.cart[it.id]||0;return '<article class="card"><img loading="lazy" decoding="async" src="../menu-photos/'+it.img+'" alt="'+it.n+'"><div class="cardBody"><h3><span class="veg"></span>'+it.n+'</h3><div class="price">'+money(it.p)+'</div><div class="row"><button class="heart'+(saved.has(it.id)?' on':'')+'" data-save="'+it.id+'" aria-label="Save '+it.n+'">♥</button>'+
+ (q?'<div class="step"><button data-dec="'+it.id+'">−</button><strong>'+q+'</strong><button data-inc="'+it.id+'">+</button></div>':'<button class="add" data-inc="'+it.id+'">ADD</button>')+'</div></div></article>'}).join('');
+ updateCart();
+}
+function totals(){let n=0,t=0;for(const id in window.cart){n+=window.cart[id];const p=window.ITEMS[id].p;if(p)t+=p*window.cart[id]}return{n,t}}
+function updateCart(){const{n,t}=totals();$('#cartBar').classList.toggle('show',n>0);$('#badge').style.display=n?'grid':'none';$('#badge').textContent=n;
+ $('#cartInfo').textContent=n+' item'+(n===1?'':'s');$('#cartTotal').textContent='₹'+t;$('#drawerTotal').textContent=n?'Total ₹'+t:'';
+ $('#splitOut').textContent='Each person pays ₹'+Math.ceil(t/Math.max(1,+$('#splitN').value||1))+' of ₹'+t;
+ $('#cartLines').innerHTML=n?Object.keys(window.cart).map(id=>{const it=window.ITEMS[id];return '<div class="row" style="padding:10px 0;border-bottom:1px solid #ffffff1c"><span>'+it.n+' × '+window.cart[id]+'</span><span>'+money(it.p==null?null:it.p*window.cart[id])+'</span><span class="step"><button data-dec="'+id+'">−</button><button data-inc="'+id+'">+</button></span></div>'}).join(''):'<p style="color:#cfcbe0">Bag khaali hai. Menu se kuch add karo.</p>'}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function mascot(msg,mood){$('#bubble').textContent=msg;const m=$('#mascot');m.className=mood||'';$('#mouth').setAttribute('d',mood==='sad'?'M45 86 Q60 74 75 86':'M45 78 Q60 90 75 78');setTimeout(()=>{m.className='';$('#mouth').setAttribute('d','M45 78 Q60 90 75 78')},2600)}
+function fly(from){const r=from.getBoundingClientRect(),d=$('#dockCart').getBoundingClientRect(),dot=document.createElement('div');dot.className='fly';dot.style.left=r.left+r.width/2+'px';dot.style.top=r.top+'px';document.body.appendChild(dot);
+ dot.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+(d.left-r.left)+'px,'+((d.top-r.top)/2-90)+'px) scale(1.3)'},{transform:'translate('+(d.left-r.left)+'px,'+(d.top-r.top)+'px) scale(.4)'}],{duration:650,easing:'cubic-bezier(.34,1.4,.4,1)'}).onfinish=()=>dot.remove()}
+document.addEventListener('click',e=>{
+ const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),sv=e.target.closest('[data-save]'),ch=e.target.closest('[data-cat]'),go=e.target.closest('[data-go]');
+ if(inc){window.cart[inc.dataset.inc]=(window.cart[inc.dataset.inc]||0)+1;fly(inc);mascot('Yum! Bag mein gaya 😋');render()}
+ if(dec){const id=dec.dataset.dec;window.cart[id]--;if(window.cart[id]<=0)delete window.cart[id];render()}
+ if(sv){const id=sv.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem('p1saved',JSON.stringify([...saved]));render()}
+ if(ch){cat=ch.dataset.cat;$$('.chip').forEach(c=>c.classList.toggle('on',c===ch));render()}
+ if(go){document.querySelector(go.dataset.go).scrollIntoView({behavior:'smooth'});
+  if(go.classList.contains('tab')){$$('.tab').forEach(t=>t.classList.toggle('on',t===go));movePill()}}
+});
+function movePill(){const on=$('.tab.on'),p=$('#tabPill');p.style.left=on.offsetLeft+'px';p.style.width=on.offsetWidth+'px'}
+addEventListener('resize',movePill);movePill();
+$('#search').addEventListener('input',e=>{query=e.target.value.toLowerCase();render();if(query&&!MENU.some(i=>i.n.toLowerCase().includes(query)))mascot('Ye nahi mila, kuch aur try karo','sad')});
+const SERVICES=[['🍽️','Order food'],['🧺','Fresh towels'],['💧','Drinking water'],['🛎️','Call staff'],['📶','WiFi help']];
+$('#services').innerHTML=SERVICES.map(s=>'<button class="glass service" data-service="'+s[1]+'"><span class="ic">'+s[0]+'</span>'+s[1]+'</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-service]');if(s){toast(s.dataset.service+' request staff screen par bhej di gayi hai.');mascot('Staff ko bata diya!','celebrate')}});
+function waiter(){toast('Waiter ko Table '+window.tableNo+' par bula liya gaya hai.');mascot('Waiter aa raha hai 🛎️','celebrate')}
+$('#dockWaiter').onclick=waiter;
+function openDrawer(o){$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('on',o);updateCart()}
+$('#openCart').onclick=()=>openDrawer(true);$('#dockCart').onclick=()=>openDrawer(true);
+$('#closeCart').onclick=()=>openDrawer(false);$('#scrim').onclick=()=>openDrawer(false);
+$('#splitN').addEventListener('input',updateCart);
+$('#placeOrder').addEventListener('click',()=>{
+ const{n,t}=totals();
+ if(!n){mascot('Bag khaali hai, pehle kuch add karo','sad');toast('Bag khaali hai — menu se kuch add karo.');return}
+ const lines=Object.keys(window.cart).map(id=>window.ITEMS[id].n+' × '+window.cart[id]).join('<br>');
+ $('#kotBody').innerHTML='Table '+window.tableNo+'<br>'+lines+'<hr>Total ₹'+t+'<br>'+new Date().toLocaleTimeString('en-IN');
+ $('#posOrders').textContent=+$('#posOrders').textContent+1;
+ $('#orderMsg').textContent='Order placed! Your order will arrive in 15 minutes.';
+ mascot('Order kitchen mein gaya! 🎉','celebrate');toast('Order placed! Kitchen screen par live dikh raha hai.');
+ setTimeout(()=>{window.cart={};render();$('#orderMsg').textContent=''},4000);
+});
+const labels=['','Poor','Okay','Good','Very good','Loved it!'];
+$('#stars').innerHTML=[1,2,3,4,5].map(i=>'<button class="star" data-star="'+i+'" aria-label="'+i+' star">★</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-star]');if(!s)return;const v=+s.dataset.star;
+ $$('.star').forEach(x=>x.classList.toggle('on',+x.dataset.star<=v));$('#rateLabel').textContent=labels[v]+(v>=4?' — Google par review karne ke liye dhanyavaad!':' — owner ko private mein bata diya, hum sudharenge.');
+ mascot(v>=4?'Thank you! 🤍':'Sorry, hum theek karenge',v>=4?'celebrate':'sad')});
+// Top Cafe/Hotel switcher
+function moveSwitch(){const on=$('#topSwitch button.on'),p=$('#switchPill');if(on&&p){p.style.left=on.offsetLeft+'px';p.style.width=on.offsetWidth+'px'}}
+$('#hotelQr').src='https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=8&data='+encodeURIComponent(location.origin+location.pathname+'?mode=hotel&room=204');
+function setMode(mode){$$('#topSwitch button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+ $('#mode-cafe').classList.toggle('on',mode==='cafe');$('#mode-hotel').classList.toggle('on',mode==='hotel');
+ $('#dock').style.display=mode==='cafe'?'flex':'none';$('#cartBar').style.display=mode==='cafe'?'flex':'none';
+ moveSwitch();mascot(mode==='hotel'?'Hotel mode on! 🏨':'Cafe mode on! 🍽️','celebrate');scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{const b=e.target.closest('#topSwitch button');if(b)setMode(b.dataset.mode)});
+addEventListener('resize',moveSwitch);moveSwitch();
+if(params.get('mode')==='hotel')setMode('hotel');
+const HSERVICES=[['🍽️','Order food'],['🧺','Fresh towels'],['💧','Drinking water'],['🛎️','Call staff'],['📶','WiFi help']];
+$('#hotelServices').innerHTML=HSERVICES.map(s=>'<button class="glass service" data-hservice="'+s[1]+'"><span class="ic">'+s[0]+'</span>'+s[1]+'</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-hservice]');if(!s)return;
+ const room=params.get('room')||'204';
+ $('#staffList').insertAdjacentHTML('afterbegin','<div class="staffRow"><span>Room '+room+' — '+s.dataset.hservice+'</span><strong style="color:#fcd34d">Just now</strong></div>');
+ $('#dashOpen').textContent=+$('#dashOpen').textContent+1;
+ toast(s.dataset.hservice+' request staff screen par bhej di gayi hai.');mascot('Staff ko bata diya!','celebrate')});
+$('#checkinBtn').onclick=()=>{const n=$('#guestName').value.trim();
+ if(!n){mascot('Naam to likho pehle','sad');toast('Guest ka naam likho, phir check-in hoga.');return}
+ $('#checkinMsg').textContent='Check-in ho gaya, '+n+'! Room 204 ready hai, key reception se le lena.';
+ mascot('Welcome! Check-in ho gaya 🎉','celebrate')};
+$('#invoiceBtn').onclick=()=>{$('#invoiceMsg').textContent='GST invoice WhatsApp par bhej diya gaya hai.';toast('GST invoice WhatsApp par gaya.');mascot('Invoice bhej diya!','celebrate')};
+$('#hotelStars').innerHTML=[1,2,3,4,5].map(i=>'<button class="star" data-hstar="'+i+'" aria-label="'+i+' star">★</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-hstar]');if(!s)return;const v=+s.dataset.hstar;
+ $$('#hotelStars .star').forEach(x=>x.classList.toggle('on',+x.dataset.hstar<=v));
+ $('#hotelRateLabel').textContent=v>=4?'Dhanyavaad! Google par review karne ke liye aage badho.':'Sorry — complaint owner ko private mein bhej di, hum sudharenge.';
+ mascot(v>=4?'Thank you! 🤍':'Sorry, hum theek karenge',v>=4?'celebrate':'sad')});
+render();
+</script></body></html>
