@@ -1,0 +1,2577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Buddy MenuKart Solution, JJN — QR Table Menu &amp; Cafe Websites</title>
+<meta name="description" content="Premium QR table-menu, live kitchen ordering and cafe websites with basic Google SEO. 15 live designs by Buddy MenuKart Solution, JJN." />
+<style>
+  :root{
+    --bg:#f5f5f7; --bg2:#ffffff; --ink:#1d1d1f; --muted:#6e6e73;
+    --card:#ffffff; --line:rgba(0,0,0,.09); --glass:rgba(245,245,247,.78);
+    --shadow:0 20px 50px rgba(0,0,0,.10);
+    --grad:linear-gradient(92deg,#ff7a18 0%,#ff3d77 48%,#7c4dff 100%);
+    --accent:#ff3d77; --wa:#25d366;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#000000; --bg2:#0a0a0c; --ink:#f5f5f7; --muted:#a1a1a6;
+      --card:#161617; --line:rgba(255,255,255,.11); --glass:rgba(10,10,12,.72);
+      --shadow:0 24px 60px rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  section{scroll-margin-top:84px}
+  a{color:inherit}
+  button{font:inherit; cursor:pointer}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 22px}
+  .grad-text{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed; inset:0 0 auto 0; z-index:60;
+    background:var(--glass); backdrop-filter:saturate(180%) blur(20px); -webkit-backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid transparent; transition:border-color .3s;
+  }
+  nav.scrolled{border-bottom-color:var(--line)}
+  .nav-in{max-width:1180px; margin:0 auto; padding:0 22px; height:58px; display:flex; align-items:center; gap:28px}
+  .brand{font-weight:800; letter-spacing:-.02em; font-size:17px; text-decoration:none; white-space:nowrap}
+  .brand span{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .nav-links{display:flex; gap:26px; margin-left:auto}
+  .nav-links a{font-size:13.5px; color:var(--muted); text-decoration:none; padding:10px 2px; transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    margin-left:6px; background:var(--ink); color:var(--bg); border:0; border-radius:999px;
+    padding:9px 18px; font-size:13.5px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:7px;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .nav-cta:hover{transform:scale(1.05)}
+  @media(max-width:720px){ .nav-links{display:none} .nav-cta{margin-left:auto} }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; padding:138px 0 70px; overflow:hidden}
+  .orb{position:absolute; border-radius:50%; filter:blur(70px); pointer-events:none; will-change:transform}
+  .orb1{width:520px;height:520px; background:radial-gradient(circle,#ff7a18,transparent 65%); opacity:.20; top:-160px; left:-120px}
+  .orb2{width:560px;height:560px; background:radial-gradient(circle,#ff3d77,transparent 65%); opacity:.18; top:-80px; right:-160px}
+  .orb3{width:480px;height:480px; background:radial-gradient(circle,#7c4dff,transparent 65%); opacity:.15; bottom:-220px; left:38%}
+  .hero-grid{position:relative; display:grid; grid-template-columns:1.08fr .92fr; gap:40px; align-items:center}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px; background:var(--glass);
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--wa);display:block;box-shadow:0 0 0 0 rgba(37,211,102,.5);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  h1{font-size:clamp(52px,8.4vw,104px); line-height:.98; letter-spacing:-.035em; font-weight:800; margin:22px 0 0}
+  h1 .line{display:block; overflow:hidden}
+  h1 .line>span{display:inline-block; will-change:transform}
+  .hero-sub{font-size:clamp(17px,2.2vw,21px); line-height:1.5; color:var(--muted); max-width:520px; margin:24px 0 0; font-weight:500}
+  .hero-sub b{color:var(--ink)}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:14px; margin-top:34px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; border-radius:999px; padding:15px 28px;
+    font-size:16px; font-weight:600; text-decoration:none; border:0; min-height:52px;
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn-grad{background:var(--grad); color:#fff; box-shadow:0 14px 34px rgba(255,61,119,.35)}
+  .btn-grad:hover{transform:scale(1.045); box-shadow:0 18px 44px rgba(255,61,119,.45)}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line)}
+  .btn-ghost:hover{transform:scale(1.045)}
+  .btn-wa{background:var(--wa); color:#fff; box-shadow:0 14px 34px rgba(37,211,102,.32)}
+  .btn-wa:hover{transform:scale(1.045)}
+  .hero-note{margin-top:20px; font-size:14px; color:var(--muted); display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .hero-note b{color:var(--ink); font-size:16px}
+
+  /* Phone mockup */
+  .phone-stage{position:relative; display:flex; justify-content:center; perspective:1200px}
+  .phone{
+    width:min(320px,82vw); aspect-ratio:320/650; background:#0b0b0f; border-radius:48px; position:relative;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 50px 100px rgba(0,0,0,.45), inset 0 0 0 3px #1c1c22, inset 0 0 0 5px rgba(255,255,255,.06);
+    transform-style:preserve-3d; will-change:transform; color:#f5f5f7; overflow:hidden; flex:none;
+  }
+  .phone::before{content:""; position:absolute; top:11px; left:50%; transform:translateX(-50%); width:96px; height:27px; background:#000; border-radius:999px; z-index:5}
+  .screen{position:absolute; inset:0; padding:52px 18px 18px; display:flex; flex-direction:column}
+  .scr-head{display:flex; align-items:center; justify-content:space-between}
+  .scr-cafe{font-weight:800; font-size:19px; letter-spacing:-.02em}
+  .scr-cafe small{display:block; font-size:11px; color:#a1a1a6; font-weight:500; letter-spacing:0; margin-top:2px}
+  .table-pill{background:rgba(37,211,102,.16); color:#4be07f; font-size:11.5px; font-weight:700; padding:6px 11px; border-radius:999px; display:flex; gap:6px; align-items:center}
+  .table-pill i{width:6px;height:6px;border-radius:50%;background:#4be07f;display:block}
+  .offer{
+    margin-top:16px; border-radius:20px; padding:16px; background:var(--grad); color:#fff; position:relative; overflow:hidden;
+  }
+  .offer::after{content:""; position:absolute; width:150px;height:150px;border-radius:50%; background:rgba(255,255,255,.18); right:-50px; top:-70px}
+  .offer small{font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.9}
+  .offer div{font-size:21px; font-weight:800; letter-spacing:-.02em; margin-top:3px; position:relative; z-index:1}
+  .scr-cats{display:flex; gap:8px; margin-top:16px}
+  .scr-cats span{font-size:12px; font-weight:600; padding:7px 13px; border-radius:999px; background:#1c1c22; color:#a1a1a6}
+  .scr-cats span.on{background:#f5f5f7; color:#0b0b0f}
+  .menu-list{margin-top:14px; display:flex; flex-direction:column; gap:10px}
+  .mi{display:flex; align-items:center; gap:12px; background:#16161c; border:1px solid rgba(255,255,255,.06); border-radius:18px; padding:10px 12px}
+  .mi-thumb{width:46px;height:46px;border-radius:13px; flex:none; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; color:#fff}
+  .mi-info{flex:1; min-width:0}
+  .mi-name{font-size:14px; font-weight:700; display:flex; align-items:center; gap:7px}
+  .veg{width:13px;height:13px;border:1.6px solid #2fbf5a; border-radius:3.5px; display:inline-flex; align-items:center; justify-content:center; flex:none}
+  .veg::after{content:""; width:6px;height:6px;border-radius:50%;background:#2fbf5a}
+  .mi-price{font-size:13px; color:#a1a1a6; margin-top:2px; font-weight:600}
+  .add-btn{
+    width:38px;height:38px;border-radius:12px;border:0;background:#f5f5f7;color:#0b0b0f;
+    font-size:20px; font-weight:700; line-height:1; display:flex;align-items:center;justify-content:center;
+    transition:transform .2s cubic-bezier(.34,1.8,.64,1);
+  }
+  .add-btn:active{transform:scale(.82)}
+  .qty{font-size:12px; font-weight:800; color:#4be07f; min-width:16px; text-align:center}
+  .cart-bar{
+    margin-top:auto; background:#f5f5f7; color:#0b0b0f; border-radius:20px; padding:14px 18px;
+    display:flex; align-items:center; justify-content:space-between; border:0; width:100%; text-align:left;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .cart-bar:active{transform:scale(.97)}
+  .cart-bar small{display:block; font-size:11.5px; color:#6e6e73; font-weight:600}
+  .cart-bar b{font-size:17px; letter-spacing:-.01em}
+  .cart-go{background:var(--grad); color:#fff; font-weight:700; font-size:14px; padding:10px 16px; border-radius:999px}
+  .order-done{
+    position:absolute; inset:0; background:rgba(8,8,12,.92); backdrop-filter:blur(6px); z-index:8;
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:30px;
+  }
+  .order-done.show{display:flex; animation:fadeIn .45s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .done-ring{width:84px;height:84px;border-radius:50%;background:rgba(37,211,102,.15);display:flex;align-items:center;justify-content:center;animation:pop .6s cubic-bezier(.34,1.8,.64,1)}
+  @keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+  .order-done h4{margin:0; font-size:22px; letter-spacing:-.02em}
+  .order-done p{margin:0; color:#a1a1a6; font-size:14px; line-height:1.55}
+  .order-done button{background:#f5f5f7;color:#0b0b0f;border:0;border-radius:999px;padding:11px 22px;font-weight:700;font-size:14px;margin-top:6px;min-height:44px}
+
+  .float-chip{
+    position:absolute; z-index:6; display:flex; align-items:center; gap:11px;
+    background:var(--glass); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%);
+    border:1px solid var(--line); border-radius:18px; padding:12px 16px; box-shadow:var(--shadow);
+    font-size:13px; font-weight:700; line-height:1.3; will-change:transform;
+  }
+  .float-chip small{display:block; font-weight:500; color:var(--muted); font-size:12px}
+  .chip-qr{left:-56px; top:7%}
+  .chip-kitchen{right:-34px; bottom:2.5%}
+  .chip-ic{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+  @media(max-width:960px){
+    .hero{padding-top:112px}
+    .hero-grid{grid-template-columns:1fr; gap:56px}
+    .hero-sub{max-width:640px}
+    .chip-qr{left:0; top:-24px} .chip-kitchen{right:0; bottom:-20px}
+  }
+  @media(max-width:420px){
+    .float-chip{padding:10px 13px; font-size:12px}
+    .chip-ic{width:32px;height:32px}
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee{overflow:hidden; border-block:1px solid var(--line); padding:20px 0; background:var(--bg2)}
+  .mq-track{display:flex; gap:0; width:max-content; animation:mq 26s linear infinite}
+  .mq-track span{
+    font-size:clamp(19px,2.6vw,27px); font-weight:800; letter-spacing:-.02em; white-space:nowrap; padding-right:18px;
+    display:flex; align-items:center; gap:18px;
+  }
+  .mq-track span::after{content:""; width:9px;height:9px;border-radius:50%;background:var(--grad)}
+  .mq-track span.outline{color:transparent; -webkit-text-stroke:1.4px var(--muted)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- Sections common ---------- */
+  .sec{padding:110px 0}
+  .sec-head{max-width:760px}
+  .kicker{font-size:14px; font-weight:700; letter-spacing:.14em; text-transform:uppercase}
+  h2{font-size:clamp(38px,5.6vw,64px); line-height:1.04; letter-spacing:-.03em; font-weight:800; margin:14px 0 0}
+  .sec-sub{font-size:clamp(16px,2vw,19px); color:var(--muted); line-height:1.55; margin:18px 0 0; font-weight:500}
+
+  /* Stats */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:56px}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:26px; padding:30px 24px}
+  .stat b{font-size:clamp(34px,4.4vw,52px); letter-spacing:-.03em; font-weight:800; display:block}
+  .stat span{color:var(--muted); font-size:14.5px; font-weight:500; display:block; margin-top:6px; line-height:1.45}
+  @media(max-width:820px){ .stats{grid-template-columns:1fr 1fr} .sec{padding:76px 0} }
+
+  /* ---------- How it works ---------- */
+  .how{background:var(--bg2); border-block:1px solid var(--line); overflow:hidden; position:relative}
+  .how-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:56px; margin-top:20px; align-items:start}
+  .how-phone-wrap{position:sticky; top:96px; display:flex; justify-content:center}
+  .how-phone{width:min(300px,80vw)}
+  .how-screens{position:absolute; inset:0}
+  .hscreen{position:absolute; inset:0; padding:56px 20px 22px; display:flex; flex-direction:column; opacity:0; transform:translateY(26px) scale(.98); transition:opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1); pointer-events:none}
+  .hscreen.on{opacity:1; transform:none; pointer-events:auto}
+  .hscreen h4{margin:0; font-size:21px; letter-spacing:-.02em}
+  .hscreen p{color:#a1a1a6; font-size:13.5px; line-height:1.55; margin:8px 0 0}
+  .qr-box{margin:26px auto 0; background:#fff; border-radius:24px; padding:20px; width:196px; height:196px; display:flex; align-items:center; justify-content:center}
+  .qr-box svg{width:100%; height:100%}
+  .scan-line{height:3px; border-radius:99px; background:var(--grad); margin:22px 14px 0; animation:scan 2.2s ease-in-out infinite}
+  @keyframes scan{0%,100%{transform:translateY(0); opacity:.35}50%{transform:translateY(-8px); opacity:1}}
+  .ticket{background:#16161c; border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:18px; margin-top:22px}
+  .ticket-row{display:flex; justify-content:space-between; font-size:14px; padding:7px 0; color:#d6d6da; font-weight:500}
+  .ticket-row.total{border-top:1px dashed rgba(255,255,255,.18); margin-top:8px; padding-top:13px; font-weight:800; color:#fff; font-size:16px}
+  .new-badge{display:inline-flex; align-items:center; gap:7px; background:rgba(255,61,119,.16); color:#ff7ba3; font-size:12px; font-weight:800; padding:6px 12px; border-radius:999px; letter-spacing:.06em}
+  .new-badge i{width:7px;height:7px;border-radius:50%;background:#ff3d77;animation:pulse 1.6s infinite}
+  .steps{display:flex; flex-direction:column}
+  .step{min-height:62vh; display:flex; flex-direction:column; justify-content:center; padding:36px 0; opacity:.28; transition:opacity .5s}
+  .step.on{opacity:1}
+  .step-num{font-size:15px; font-weight:800; letter-spacing:.1em}
+  .step h3{font-size:clamp(30px,4.4vw,46px); letter-spacing:-.03em; line-height:1.08; margin:12px 0 0; font-weight:800}
+  .step p{color:var(--muted); font-size:17px; line-height:1.6; margin:16px 0 0; max-width:480px; font-weight:500}
+  @media(max-width:900px){
+    .how-grid{grid-template-columns:1fr; gap:10px}
+    .how-phone-wrap{top:74px; z-index:2}
+    .how-phone{width:min(248px,68vw)}
+    .step{min-height:52vh; padding:26px 4px; text-align:left}
+    .steps{margin-top:-8px}
+  }
+
+  /* ---------- Designs ---------- */
+  .design-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:54px}
+  .design{
+    background:var(--card); border:1px solid var(--line); border-radius:28px; overflow:hidden;
+    transition:transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s; will-change:transform;
+  }
+  .design:hover{transform:translateY(-8px); box-shadow:var(--shadow)}
+  .thumb{aspect-ratio:16/10.5; position:relative; overflow:hidden; display:block; text-decoration:none}
+  .thumb-ui{position:absolute; inset:16px 16px auto 16px; background:rgba(10,10,14,.42); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:13px 15px; color:#fff}
+  .thumb-ui b{font-size:14.5px; letter-spacing:-.01em}
+  .thumb-ui small{display:block; font-size:11px; opacity:.82; margin-top:2px; font-weight:500}
+  .thumb-bars{position:absolute; left:16px; right:16px; bottom:16px; display:flex; gap:8px}
+  .thumb-bars i{height:34px; flex:1; border-radius:11px; background:rgba(255,255,255,.30); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(6px)}
+  .thumb-num{position:absolute; right:14px; top:64px; font-size:44px; font-weight:800; color:rgba(255,255,255,.9); letter-spacing:-.04em; text-shadow:0 4px 22px rgba(0,0,0,.35)}
+  .design-body{padding:20px 22px 22px}
+  .design-body h3{margin:0; font-size:19px; letter-spacing:-.02em}
+  .design-meta{display:flex; align-items:baseline; gap:9px; margin-top:7px}
+  .design-price{font-size:17px; font-weight:800}
+  .design-meta span{color:var(--muted); font-size:13px; font-weight:500}
+  .design-actions{display:flex; gap:10px; margin-top:17px}
+  .d-btn{
+    flex:1; display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:46px;
+    border-radius:999px; font-size:14px; font-weight:700; text-decoration:none; padding:11px 14px;
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .d-btn:active{transform:scale(.95)}
+  .d-demo{background:var(--ink); color:var(--bg)}
+  .d-order{border:1.5px solid var(--line); color:var(--ink)}
+  .d-order svg{color:var(--wa)}
+  @media(max-width:960px){ .design-grid{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){ .design-grid{grid-template-columns:1fr} .thumb{aspect-ratio:16/9.5} }
+
+  /* ---------- Bento features ---------- */
+  .bento{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:54px}
+  .tile{
+    background:var(--card); border:1px solid var(--line); border-radius:28px; padding:30px;
+    position:relative; overflow:hidden; transition:transform .45s cubic-bezier(.22,1,.36,1);
+  }
+  .tile:hover{transform:translateY(-5px)}
+  .tile.wide{grid-column:span 2}
+  .tile-ic{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:20px}
+  .tile h3{margin:0; font-size:21px; letter-spacing:-.02em; line-height:1.2}
+  .tile p{color:var(--muted); font-size:15px; line-height:1.6; margin:10px 0 0; font-weight:500}
+  .kitchen-mini{margin-top:22px; background:#0b0b0f; color:#f5f5f7; border-radius:20px; padding:18px; border:1px solid rgba(255,255,255,.08)}
+  .kitchen-mini .ticket{margin-top:14px; background:#16161c}
+  @media(max-width:960px){ .bento{grid-template-columns:1fr 1fr} .tile.wide{grid-column:span 2} }
+  @media(max-width:600px){ .bento{grid-template-columns:1fr} .tile.wide{grid-column:span 1} }
+
+  /* ---------- Pricing ---------- */
+  .pricing{background:var(--bg2); border-block:1px solid var(--line); position:relative; overflow:hidden}
+  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:56px; align-items:stretch}
+  .plan{background:var(--card); border:1px solid var(--line); border-radius:30px; padding:36px 32px; display:flex; flex-direction:column; position:relative; transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .plan:hover{transform:translateY(-7px)}
+  .plan.hot{background:#0b0b0f; color:#f5f5f7; border-color:rgba(255,255,255,.14); box-shadow:0 34px 70px rgba(0,0,0,.35)}
+  .plan.hot .plan-sub,.plan.hot li{color:#a1a1a6}
+  .hot-badge{position:absolute; top:-15px; left:50%; transform:translateX(-50%); background:var(--grad); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:.05em; padding:8px 18px; border-radius:999px; white-space:nowrap}
+  .plan-name{font-size:15px; font-weight:800; letter-spacing:.1em; text-transform:uppercase}
+  .plan-price{font-size:clamp(40px,4.6vw,54px); font-weight:800; letter-spacing:-.035em; margin-top:16px}
+  .plan-price small{font-size:15px; color:var(--muted); font-weight:600; letter-spacing:0}
+  .plan-sub{color:var(--muted); font-size:15px; line-height:1.55; margin:10px 0 0; font-weight:500}
+  .plan ul{list-style:none; margin:26px 0 32px; padding:0; display:flex; flex-direction:column; gap:13px}
+  .plan li{display:flex; gap:11px; font-size:15px; font-weight:500; color:var(--muted); line-height:1.45}
+  .plan li svg{flex:none; margin-top:2px; color:#2fbf5a}
+  .plan .btn{margin-top:auto; justify-content:center; width:100%}
+  .price-note{margin-top:34px; text-align:center; color:var(--muted); font-size:15px; line-height:1.7; font-weight:500}
+  .price-note b{color:var(--ink)}
+  @media(max-width:960px){ .price-grid{grid-template-columns:1fr; max-width:520px; margin-inline:auto} .plan.hot{order:-1} }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{margin-top:48px; border-top:1px solid var(--line)}
+  .faq{border-bottom:1px solid var(--line)}
+  .faq button{
+    width:100%; background:none; border:0; color:var(--ink); text-align:left; padding:26px 4px;
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+    font-size:clamp(17px,2.2vw,20px); font-weight:700; letter-spacing:-.015em; min-height:56px;
+  }
+  .faq .plus{flex:none; width:34px;height:34px;border-radius:50%; border:1.5px solid var(--line); display:flex;align-items:center;justify-content:center; transition:transform .4s cubic-bezier(.34,1.56,.64,1), background .3s, color .3s}
+  .faq.open .plus{transform:rotate(45deg); background:var(--ink); color:var(--bg)}
+  .faq-body{max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.22,1,.36,1)}
+  .faq-body p{margin:0; padding:0 4px 28px; color:var(--muted); font-size:16px; line-height:1.65; max-width:720px; font-weight:500}
+
+  /* ---------- CTA / footer ---------- */
+  .cta{position:relative; text-align:center; padding:130px 0 110px; overflow:hidden}
+  .cta h2{font-size:clamp(46px,8vw,92px)}
+  .cta .sec-sub{max-width:560px; margin-inline:auto}
+  .cta-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:40px; position:relative; z-index:2}
+  .contact-line{margin-top:44px; font-size:16px; color:var(--muted); font-weight:500; position:relative; z-index:2}
+  .contact-line a{color:var(--ink); font-weight:800; text-decoration:none; font-size:19px; letter-spacing:-.01em; padding:8px 4px; display:inline-block}
+  footer{border-top:1px solid var(--line); padding:38px 0 46px; background:var(--bg2)}
+  .foot-in{display:flex; flex-wrap:wrap; gap:18px 40px; align-items:center; justify-content:space-between}
+  .foot-brand{font-weight:800; letter-spacing:-.02em}
+  .foot-brand small{display:block; color:var(--muted); font-weight:500; margin-top:4px; font-size:13.5px}
+  .foot-links{display:flex; gap:8px; flex-wrap:wrap}
+  .foot-links a{color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; padding:10px 12px; border-radius:999px}
+  .foot-links a:hover{color:var(--ink)}
+
+  /* ============================================================
+     Motion system — 10 animation principles, applied on purpose
+     1 Squash & Stretch · 2 Anticipation · 3 Staging the Focus
+     4 Pose to Pose · 5 Follow Through · 6 Slow In / Slow Out
+     7 Moving in Arcs · 8 Secondary Action · 9 Snappy Timing
+     10 Exaggerated Feedback
+     ============================================================ */
+  :root{
+    --ease-io:cubic-bezier(.65,.02,.22,1);        /* 6: slow in, slow out */
+    --ease-snap:cubic-bezier(.22,1.36,.36,1);     /* 9+10: fast, overshoots, settles */
+    --ease-wind:cubic-bezier(.55,-.28,.68,.05);   /* 2: pulls back before it goes */
+  }
+
+  /* --- 1+9+10: buttons squash on press, snap back with overshoot --- */
+  .btn,.nav-cta,.d-btn{
+    transition:transform .16s var(--ease-snap), box-shadow .3s var(--ease-io), background .25s;
+    transform-origin:center 78%;
+  }
+  .btn:hover,.nav-cta:hover{transform:translateY(-2px) scale(1.035)}
+  .btn:active,.nav-cta:active,.d-btn:active{
+    transform:translateY(2px) scaleX(1.07) scaleY(.88);   /* squash */
+    transition-duration:.07s;
+  }
+  /* 8: the arrow is a secondary actor — it winds up, then darts (2+7) */
+  .btn svg{transition:transform .28s var(--ease-io)}
+  .btn:hover svg{transform:translate(4px,-1px) rotate(6deg)}
+  .btn:active svg{transform:translate(-2px,1px) scale(.9)}
+
+  .add-btn{
+    transition:transform .18s var(--ease-snap), background .2s;
+    transform-origin:center 82%; position:relative;
+  }
+  .add-btn:hover{transform:scale(1.14) rotate(90deg)}       /* + becomes ×-ish spin */
+  .add-btn:active{transform:scaleX(1.28) scaleY(.72) rotate(90deg); transition-duration:.06s}
+  .qty{display:inline-block}
+  .qty.pop{animation:qtyPop .42s var(--ease-snap)}
+  @keyframes qtyPop{
+    0%{transform:scale(.4) rotate(-14deg)} 55%{transform:scale(1.65) rotate(6deg)}
+    78%{transform:scaleX(1.15) scaleY(.82)} 100%{transform:scale(1)}
+  }
+  /* 7: the dot that flies in an arc from + to the cart */
+  .fly-dot{
+    position:absolute; z-index:9; width:18px; height:18px; border-radius:50%;
+    pointer-events:none; box-shadow:0 8px 20px rgba(0,0,0,.35);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:11px; font-weight:800;
+  }
+  .cart-bar{transition:transform .16s var(--ease-snap); transform-origin:center 85%}
+  .cart-bar:active{transform:scaleX(1.03) scaleY(.93)}
+  #cartTotal{display:inline-block; transform-origin:left center}
+  #cartTotal.bump{animation:totalBump .5s var(--ease-snap)}
+  @keyframes totalBump{
+    0%{transform:scale(1)} 35%{transform:scale(1.32) rotate(-2deg)}
+    62%{transform:scaleX(1.1) scaleY(.85)} 100%{transform:scale(1)}
+  }
+  /* 8+10: kitchen chip reacts a beat later, bigger than it needs to */
+  .chip-kitchen.alert{animation:chipAlert .8s var(--ease-snap)}
+  @keyframes chipAlert{
+    0%{transform:scale(1)} 22%{transform:scale(.9) rotate(-3deg)}
+    48%{transform:scale(1.14) rotate(2.5deg)} 72%{transform:scaleX(1.05) scaleY(.94)}
+    100%{transform:scale(1)}
+  }
+
+  /* --- 3: Staging the Focus — hovered card owns the stage, siblings step back --- */
+  .design,.tile,.plan{transition:transform .38s var(--ease-io), box-shadow .38s var(--ease-io), opacity .38s var(--ease-io), filter .38s var(--ease-io)}
+  @media (hover:hover){
+    .design-grid:has(.design:hover) .design:not(:hover),
+    .bento:has(.tile:hover) .tile:not(:hover),
+    .price-grid:has(.plan:hover) .plan:not(:hover){
+      opacity:.52; filter:saturate(.55); transform:scale(.982);
+    }
+    .design:hover{transform:translateY(-10px) scale(1.015); box-shadow:var(--shadow); z-index:2}
+    .tile:hover{transform:translateY(-7px) scale(1.012)}
+    .plan:hover{transform:translateY(-9px) scale(1.012)}
+    .marquee:hover .mq-track{animation-play-state:paused}
+  }
+  .design:active{transform:scaleX(1.012) scaleY(.985); transition-duration:.08s}
+
+  /* --- 5+7+8: inside a design card, parts follow through at their own pace --- */
+  .thumb-ui{transition:transform .5s var(--ease-io) .05s}            /* lags behind the card */
+  .thumb-num{transition:transform .55s var(--ease-snap); transform-origin:bottom right}
+  .thumb-bars i{transition:transform .42s var(--ease-snap), background .3s}
+  .thumb-bars i:nth-child(2){transition-delay:.06s}
+  .thumb-bars i:nth-child(3){transition-delay:.12s}
+  @media (hover:hover){
+    .design:hover .thumb-ui{transform:translateY(-5px)}
+    .design:hover .thumb-num{transform:translate(-4px,-9px) rotate(-5deg) scale(1.14)}  /* arcs up */
+    .design:hover .thumb-bars i{transform:translateY(-7px) scaleY(1.12); background:rgba(255,255,255,.5)}
+  }
+  /* tile icons do a little secondary wiggle, delayed after the tile lifts */
+  .tile-ic{transition:transform .45s var(--ease-snap) .07s; transform-origin:center 80%}
+  @media (hover:hover){ .tile:hover .tile-ic{transform:translateY(-4px) rotate(-7deg) scale(1.12)} }
+
+  /* --- Nav: underline grows slow-in/slow-out from the centre (6) --- */
+  .nav-links a{position:relative}
+  .nav-links a::after{
+    content:""; position:absolute; left:50%; right:50%; bottom:4px; height:2px;
+    border-radius:99px; background:var(--grad);
+    transition:left .34s var(--ease-io), right .34s var(--ease-io);
+  }
+  .nav-links a:hover::after{left:2px; right:2px}
+
+  /* --- 4: Pose to Pose — how-it-works screens strike poses, then hold --- */
+  .hscreen{transition:opacity .3s var(--ease-io), transform .42s var(--ease-snap)}
+  .hscreen:not(.on){transform:translateY(34px) scale(.965) rotate(1.6deg)}
+  .hscreen.on > *{animation:poseIn .55s var(--ease-snap) both}
+  .hscreen.on > *:nth-child(2){animation-delay:.07s}
+  .hscreen.on > *:nth-child(3){animation-delay:.14s}
+  .hscreen.on > *:nth-child(4){animation-delay:.21s}
+  .hscreen.on > *:nth-child(5){animation-delay:.28s}
+  @keyframes poseIn{
+    0%{opacity:0; transform:translateY(26px) scale(.94)}
+    62%{opacity:1; transform:translateY(-5px) scale(1.015)}
+    82%{transform:translateY(2px) scaleX(1.012) scaleY(.985)}
+    100%{opacity:1; transform:none}
+  }
+  /* steps: the active one is staged, the rest wait in the wings (3) */
+  .step{transition:opacity .45s var(--ease-io), transform .55s var(--ease-io), filter .45s}
+  .step:not(.on){transform:translateX(14px) scale(.985); filter:blur(1.5px)}
+  .step .step-num{display:inline-block; transition:transform .5s var(--ease-snap) .08s}
+  .step.on .step-num{transform:translateX(6px) scale(1.12)}
+
+  /* --- FAQ: plus winds up the wrong way, then snaps round (2+9) --- */
+  .faq .plus{transition:transform .42s var(--ease-snap), background .25s, color .25s}
+  .faq button:active .plus{transform:rotate(-24deg) scale(.88)}
+  .faq.open .plus{transform:rotate(135deg) scale(1.08)}
+  .faq-body{transition:max-height .46s var(--ease-io)}
+  .faq.open .faq-body p{animation:poseIn .5s var(--ease-snap) both}
+
+  /* --- 8+10: order success — ring squashes in, tick draws, dots burst in arcs --- */
+  .order-done.show .done-ring{animation:ringPop .72s var(--ease-snap) both}
+  @keyframes ringPop{
+    0%{transform:scale(.3) rotate(-16deg)} 52%{transform:scale(1.22) rotate(5deg)}
+    74%{transform:scaleX(1.14) scaleY(.84)} 100%{transform:scale(1)}
+  }
+  .done-ring svg path{stroke-dasharray:26; stroke-dashoffset:26}
+  .order-done.show .done-ring svg path{animation:tickDraw .45s var(--ease-io) .28s forwards}
+  @keyframes tickDraw{to{stroke-dashoffset:0}}
+  .order-done.show h4{animation:poseIn .55s var(--ease-snap) .16s both}
+  .order-done.show p{animation:poseIn .55s var(--ease-snap) .26s both}
+  .order-done.show button{animation:poseIn .55s var(--ease-snap) .36s both}
+  .burst-dot{position:absolute; width:9px; height:9px; border-radius:50%; pointer-events:none; z-index:9}
+
+  /* stat numbers land with a squash (1) once counting finishes */
+  .stat b{display:inline-block; transform-origin:left bottom}
+  .stat b.landed{animation:statLand .55s var(--ease-snap)}
+  @keyframes statLand{
+    0%{transform:scaleY(1.14) scaleX(.94)} 45%{transform:scaleX(1.09) scaleY(.86)}
+    100%{transform:scale(1)}
+  }
+  /* plan ticks pop in one by one as secondary action (8) */
+  .plan li svg{transition:transform .4s var(--ease-snap)}
+  @media (hover:hover){ .plan:hover li svg{transform:scale(1.35) rotate(-8deg)} }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .mq-track,.scan-line,.eyebrow i,.new-badge i{animation:none}
+    .hscreen.on > *,.order-done.show h4,.order-done.show p,.order-done.show button{animation:none}
+    .done-ring svg path{stroke-dashoffset:0}
+    .step:not(.on){filter:none; transform:none}
+    *{transition-duration:.01ms !important}
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     Glassmorphism layer — frosted panels over a living colour mesh,
+     editorial type (Bricolage + Playfair italic accent + Manrope),
+     floating glass nav, cursor spotlight, specular edges.
+     ============================================================ */
+  :root{
+    --bg:#eef0f7; --bg2:transparent; --ink:#16161d; --muted:#55565f;
+    --card:rgba(255,255,255,.52); --line:rgba(22,22,45,.10);
+    --glass:rgba(255,255,255,.55);
+    --glass-card:rgba(255,255,255,.50);
+    --glass-strong:rgba(255,255,255,.72);
+    --glass-border:rgba(255,255,255,.75);
+    --specular:inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25);
+    --shadow:0 24px 55px rgba(35,30,80,.16);
+    --kicker:#c2255c;
+    --mesh:
+      radial-gradient(58vw 58vw at 8% -6%, rgba(255,122,24,.34), transparent 62%),
+      radial-gradient(52vw 52vw at 96% 4%, rgba(255,61,119,.30), transparent 62%),
+      radial-gradient(60vw 60vw at 78% 58%, rgba(124,77,255,.26), transparent 64%),
+      radial-gradient(48vw 48vw at 6% 82%, rgba(0,180,219,.24), transparent 62%),
+      radial-gradient(44vw 44vw at 46% 112%, rgba(37,211,102,.18), transparent 62%),
+      linear-gradient(180deg,#f4f2fb 0%,#eef0f7 42%,#f7f0f4 100%);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#08080f; --bg2:transparent; --ink:#f5f5f7; --muted:#b6b6c2;
+      --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.13);
+      --glass:rgba(18,18,28,.55);
+      --glass-card:rgba(255,255,255,.055);
+      --glass-strong:rgba(255,255,255,.10);
+      --glass-border:rgba(255,255,255,.16);
+      --specular:inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(255,255,255,.04);
+      --shadow:0 28px 65px rgba(0,0,0,.55);
+      --kicker:#ff8fb3;
+      --mesh:
+        radial-gradient(58vw 58vw at 8% -6%, rgba(255,122,24,.30), transparent 62%),
+        radial-gradient(52vw 52vw at 96% 4%, rgba(255,61,119,.30), transparent 62%),
+        radial-gradient(60vw 60vw at 78% 58%, rgba(124,77,255,.34), transparent 64%),
+        radial-gradient(48vw 48vw at 6% 82%, rgba(0,140,219,.24), transparent 62%),
+        radial-gradient(44vw 44vw at 46% 112%, rgba(37,211,102,.14), transparent 62%),
+        linear-gradient(180deg,#0a0a14 0%,#08080f 45%,#0d0a16 100%);
+    }
+  }
+  body{font-family:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--bg)}
+  body::before{
+    content:""; position:fixed; inset:-12%; z-index:-2; background:var(--mesh);
+    animation:meshDrift 26s ease-in-out infinite alternate; will-change:transform;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+    background:
+      linear-gradient(rgba(127,127,160,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(127,127,160,.055) 1px, transparent 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(90% 70% at 50% 0%, #000 30%, transparent 100%);
+            mask-image:radial-gradient(90% 70% at 50% 0%, #000 30%, transparent 100%);
+  }
+  @keyframes meshDrift{
+    from{transform:translate3d(-1.4%,-1%,0) scale(1)}
+    to{transform:translate3d(1.6%,1.4%,0) scale(1.06)}
+  }
+  ::selection{background:#ff3d77; color:#fff}
+  :focus-visible{outline:2.5px solid #ff3d77; outline-offset:3px; border-radius:6px}
+
+  h1,h2,h3,.brand,.plan-price,.stat b,.design-price,.scr-cafe,.step h3,.tile h3,.foot-brand{
+    font-family:"Bricolage Grotesque","Manrope",sans-serif;
+  }
+  h1{letter-spacing:-.028em}
+  h1 .line:nth-child(2)>span{
+    font-family:"Playfair Display",serif; font-style:italic; font-weight:700;
+    letter-spacing:-.015em; padding-right:.1em; margin-left:.02em;
+  }
+  h2{letter-spacing:-.026em}
+  .grad-text{background-size:220% 100%; animation:gradShift 7s ease-in-out infinite alternate}
+  @keyframes gradShift{from{background-position:0% 50%}to{background-position:100% 50%}}
+  .hero-sub,.sec-sub,.step p,.tile p{font-weight:600}
+
+  /* Scroll progress */
+  #scrollProgress{
+    position:fixed; top:0; left:0; right:0; height:3px; z-index:80; transform-origin:0 50%;
+    transform:scaleX(0); background:var(--grad); background-size:220% 100%;
+    animation:gradShift 5s ease-in-out infinite alternate;
+  }
+
+  /* ---------- Floating glass nav ---------- */
+  nav{
+    inset:14px 16px auto 16px; max-width:1180px; margin:0 auto; border-radius:22px;
+    background:var(--glass); border:1px solid var(--glass-border);
+    box-shadow:var(--specular), 0 18px 44px rgba(25,20,70,.14);
+    backdrop-filter:blur(22px) saturate(190%); -webkit-backdrop-filter:blur(22px) saturate(190%);
+    transition:box-shadow .35s, background .35s;
+  }
+  nav.scrolled{border-bottom-color:var(--glass-border); box-shadow:var(--specular), 0 24px 54px rgba(25,20,70,.22)}
+  .nav-in{height:60px; padding:0 12px 0 18px; transition:height .35s cubic-bezier(.22,1,.36,1)}
+  nav.scrolled .nav-in{height:53px}
+  .brand{display:inline-flex; align-items:center; gap:11px; font-size:18px}
+  .brand::before{
+    content:"B"; width:32px; height:32px; border-radius:10px; flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--grad); color:#fff; font-size:17px; font-weight:800;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 8px 18px rgba(255,61,119,.35);
+  }
+  .nav-links a{font-weight:700; color:var(--muted)}
+  .nav-cta{
+    position:relative; overflow:hidden;
+    background:var(--grad); background-size:200% 100%; color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 10px 24px rgba(255,61,119,.35);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:168px 0 88px}
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(520px 520px at var(--hx,72%) var(--hy,32%), rgba(255,61,119,.13), transparent 65%);
+    transition:background .25s linear;
+  }
+  .orb{opacity:.5 !important; filter:blur(90px)}
+  .eyebrow{
+    background:var(--glass-card); border:1px solid var(--glass-border);
+    backdrop-filter:blur(16px) saturate(170%); -webkit-backdrop-filter:blur(16px) saturate(170%);
+    box-shadow:var(--specular), 0 12px 30px rgba(25,20,70,.10);
+    color:var(--ink); font-weight:800; padding:9px 16px;
+  }
+  .btn{position:relative; overflow:hidden; isolation:isolate}
+  .btn-grad,.btn-wa{box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 16px 38px rgba(255,61,119,.34)}
+  .btn-wa{box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 16px 38px rgba(37,211,102,.32)}
+  .btn-grad::after,.btn-wa::after,.nav-cta::after{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(105deg, transparent 32%, rgba(255,255,255,.5) 50%, transparent 68%);
+    transform:translateX(-130%) skewX(-12deg); transition:transform .8s cubic-bezier(.22,1,.36,1);
+  }
+  .btn-grad:hover::after,.btn-wa:hover::after,.nav-cta:hover::after{transform:translateX(130%) skewX(-12deg)}
+  .btn-ghost{
+    background:var(--glass-card); border:1px solid var(--glass-border);
+    backdrop-filter:blur(16px) saturate(170%); -webkit-backdrop-filter:blur(16px) saturate(170%);
+    box-shadow:var(--specular);
+  }
+  .hero-note{
+    display:inline-flex; background:var(--glass-card); border:1px solid var(--glass-border);
+    border-radius:999px; padding:10px 18px; backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px); box-shadow:var(--specular);
+  }
+
+  /* Phone: glass screen + reflection sweep */
+  .phone{box-shadow:0 60px 120px rgba(20,12,60,.5), inset 0 0 0 3px #1c1c22, inset 0 1px 0 rgba(255,255,255,.35)}
+  .screen{background:linear-gradient(165deg, rgba(255,255,255,.09), rgba(255,255,255,0) 42%), #0b0b12}
+  .phone::after{
+    content:""; position:absolute; inset:0; z-index:7; pointer-events:none; border-radius:inherit;
+    background:linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,.03) 26%, transparent 42%);
+  }
+  .mi{
+    background:rgba(255,255,255,.065); border:1px solid rgba(255,255,255,.11);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .scr-cats span{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.10); backdrop-filter:blur(8px)}
+  .offer{box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 16px 34px rgba(255,61,119,.35)}
+  .float-chip{
+    background:var(--glass-strong); border:1px solid var(--glass-border); border-radius:20px;
+    backdrop-filter:blur(22px) saturate(190%); -webkit-backdrop-filter:blur(22px) saturate(190%);
+    box-shadow:var(--specular), 0 24px 50px rgba(25,20,70,.20);
+  }
+
+  /* ---------- Marquee glass strip ---------- */
+  .marquee{
+    background:var(--glass-card); border-block:1px solid var(--glass-border);
+    backdrop-filter:blur(18px) saturate(170%); -webkit-backdrop-filter:blur(18px) saturate(170%);
+    box-shadow:var(--specular);
+  }
+  .mq-track span{font-family:"Bricolage Grotesque",sans-serif}
+
+  /* ---------- Section heads ---------- */
+  .kicker{
+    display:inline-flex; align-items:center; gap:9px; padding:8px 16px; border-radius:999px;
+    background:var(--glass-card); border:1px solid var(--glass-border);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:var(--specular);
+    color:var(--kicker); -webkit-background-clip:border-box; background-clip:border-box;
+    font-size:12.5px;
+  }
+  .kicker::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--grad); flex:none}
+
+  /* ---------- Glass cards everywhere ---------- */
+  .stat,.design,.tile,.plan{
+    background:var(--glass-card); border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px) saturate(175%); -webkit-backdrop-filter:blur(20px) saturate(175%);
+    box-shadow:var(--specular), 0 20px 46px rgba(25,20,70,.11);
+  }
+  .stat,.design,.tile,.plan{position:relative}
+  .stat::before,.design::before,.tile::before,.plan::before{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:0;
+    background:radial-gradient(340px 340px at var(--mx,50%) var(--my,50%), rgba(255,61,119,.16), transparent 62%);
+    opacity:0; transition:opacity .4s;
+  }
+  .stat:hover::before,.design:hover::before,.tile:hover::before,.plan:hover::before{opacity:1}
+  .stat>* ,.tile>* ,.plan>*:not(.hot-badge){position:relative; z-index:1}
+  .design-body{position:relative; z-index:1}
+  .stat b{background:var(--grad); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent}
+
+  /* How it works: steps become glass panels */
+  .how,.pricing{background:transparent; border-block:0}
+  .step{
+    background:var(--glass-card); border:1px solid var(--glass-border); border-radius:32px;
+    backdrop-filter:blur(20px) saturate(175%); -webkit-backdrop-filter:blur(20px) saturate(175%);
+    box-shadow:var(--specular), 0 20px 46px rgba(25,20,70,.10);
+    padding:44px 42px; margin-bottom:22px; min-height:58vh;
+  }
+  .ticket{background:rgba(255,255,255,.065); border:1px solid rgba(255,255,255,.12); backdrop-filter:blur(10px)}
+  .kitchen-mini{background:rgba(10,10,18,.88); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.14)}
+
+  /* Designs: inset glass thumb, tilt toward cursor */
+  .design{padding:12px 12px 6px; border-radius:32px}
+  .thumb{border-radius:22px; box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 14px 30px rgba(20,15,60,.22)}
+  .thumb-ui{
+    background:rgba(255,255,255,.20); border:1px solid rgba(255,255,255,.45);
+    backdrop-filter:blur(16px) saturate(180%); -webkit-backdrop-filter:blur(16px) saturate(180%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .thumb-bars i{background:rgba(255,255,255,.34); border-color:rgba(255,255,255,.5)}
+  .design-body{padding:18px 12px 16px}
+  .d-demo{background:var(--grad); background-size:200% 100%; color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 10px 24px rgba(255,61,119,.30)}
+  .d-order{background:var(--glass-strong); border:1px solid var(--glass-border); backdrop-filter:blur(12px); box-shadow:var(--specular)}
+  @media (hover:hover){
+    .design:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px) scale(1.012)}
+    .tile:hover,.stat:hover{transform:translateY(-6px)}
+  }
+  .stat{transition:transform .38s var(--ease-io), box-shadow .38s var(--ease-io)}
+
+  /* Pricing */
+  .plan{border-radius:34px}
+  .plan.hot{
+    background:linear-gradient(165deg, rgba(30,22,48,.96), rgba(12,10,22,.97)) padding-box,
+               var(--grad) border-box;
+    border:1.5px solid transparent;
+    box-shadow:0 40px 84px rgba(60,20,90,.42), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .plan .btn-ghost{color:var(--ink)}
+  .price-note{
+    background:var(--glass-card); border:1px solid var(--glass-border); border-radius:26px;
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    box-shadow:var(--specular); padding:26px 30px; max-width:880px; margin-inline:auto;
+  }
+
+  /* FAQ: floating glass rows */
+  .faq-list{border-top:0; display:flex; flex-direction:column; gap:14px}
+  .faq{
+    background:var(--glass-card); border:1px solid var(--glass-border); border-radius:24px;
+    backdrop-filter:blur(18px) saturate(170%); -webkit-backdrop-filter:blur(18px) saturate(170%);
+    box-shadow:var(--specular), 0 14px 34px rgba(25,20,70,.08);
+    padding:0 26px; transition:box-shadow .35s;
+  }
+  .faq.open{box-shadow:var(--specular), 0 24px 50px rgba(25,20,70,.16)}
+  .faq button{padding:24px 0; font-family:"Bricolage Grotesque",sans-serif; font-weight:700}
+  .faq .plus{background:var(--glass-strong); border-color:var(--glass-border); box-shadow:var(--specular)}
+  .faq-body p{padding:0 0 26px}
+
+  /* CTA glass panel + footer */
+  .cta .wrap>div{
+    background:var(--glass-card); border:1px solid var(--glass-border); border-radius:40px;
+    backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:var(--specular), 0 34px 80px rgba(25,20,70,.18);
+    padding:76px 34px 64px;
+  }
+  footer{
+    background:var(--glass); border-top:1px solid var(--glass-border);
+    backdrop-filter:blur(20px) saturate(175%); -webkit-backdrop-filter:blur(20px) saturate(175%);
+  }
+  .foot-links a{background:var(--glass-card); border:1px solid var(--glass-border); box-shadow:var(--specular); margin:2px}
+
+  @media(max-width:960px){ .hero{padding-top:146px} }
+  @media(max-width:720px){
+    nav{inset:10px 10px auto 10px; border-radius:19px}
+    .nav-in{padding:0 8px 0 13px}
+    .brand{font-size:16px}
+    .step{padding:32px 26px; border-radius:27px}
+    .cta{padding:84px 0 76px}
+    .cta .wrap>div{padding:52px 22px 46px; border-radius:32px}
+    .faq{padding:0 20px; border-radius:20px}
+    .price-note{padding:22px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    body::before,.grad-text,#scrollProgress{animation:none}
+    .btn-grad::after,.btn-wa::after{display:none}
+  }
+</style>
+<style>
+  /* ============================================================
+     Screenshot style, whole site: deep dark glass over an
+     orange → pink → purple living mesh, everywhere, always.
+     ============================================================ */
+  :root{
+    --bg:#07070f; --bg2:transparent; --ink:#f7f7fa; --muted:#b9b9c9;
+    --card:rgba(255,255,255,.055); --line:rgba(255,255,255,.13);
+    --glass:rgba(16,15,30,.62);
+    --glass-card:rgba(255,255,255,.055);
+    --glass-strong:rgba(42,36,78,.66);
+    --glass-border:rgba(255,255,255,.15);
+    --specular:inset 0 1px 0 rgba(255,255,255,.20), inset 0 -1px 0 rgba(255,255,255,.04);
+    --shadow:0 30px 70px rgba(0,0,0,.6);
+    --kicker:#ff8fb3;
+    --mesh:
+      radial-gradient(56vw 56vw at 6% -8%, rgba(255,122,24,.34), transparent 62%),
+      radial-gradient(54vw 54vw at 98% 2%, rgba(255,61,119,.34), transparent 62%),
+      radial-gradient(62vw 62vw at 82% 56%, rgba(124,77,255,.38), transparent 64%),
+      radial-gradient(46vw 46vw at 2% 84%, rgba(0,150,219,.22), transparent 62%),
+      radial-gradient(48vw 48vw at 48% 114%, rgba(255,61,119,.20), transparent 62%),
+      linear-gradient(180deg,#0a0918 0%,#07070f 45%,#0d0819 100%);
+  }
+  html{background:#07070f; color-scheme:dark}
+  body{background:#07070f; color:var(--ink)}
+  body::after{
+    background:
+      linear-gradient(rgba(160,160,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(160,160,220,.05) 1px, transparent 1px);
+    background-size:72px 72px;
+  }
+
+  /* Ambient colour glows drifting behind every section */
+  .sec,.cta{position:relative}
+  .sec>.wrap,.cta>.wrap{position:relative; z-index:1}
+  .sec::before,.cta::before{
+    content:""; position:absolute; width:min(620px,86vw); height:min(620px,86vw);
+    border-radius:50%; filter:blur(90px); pointer-events:none; opacity:.5;
+    animation:glowDrift 14s ease-in-out infinite alternate; will-change:transform;
+  }
+  .sec:nth-of-type(odd)::before{
+    top:-160px; right:0;
+    background:radial-gradient(circle at 78% 50%, rgba(255,61,119,.5), rgba(124,77,255,.22) 55%, transparent 70%);
+  }
+  .sec:nth-of-type(even)::before{
+    bottom:-200px; left:0;
+    background:radial-gradient(circle at 22% 50%, rgba(255,122,24,.42), rgba(255,61,119,.2) 55%, transparent 70%);
+    animation-delay:-7s;
+  }
+  @keyframes glowDrift{
+    from{transform:translate3d(0,0,0) scale(.94)}
+    to{transform:translate3d(0,54px,0) scale(1)}
+  }
+
+  /* Nav: dark glass pill with a pink under-glow, like the screenshot */
+  nav{
+    background:rgba(15,14,29,.66); border-color:rgba(255,255,255,.15);
+    box-shadow:var(--specular), 0 22px 50px rgba(0,0,0,.55), 0 10px 34px rgba(255,61,119,.16);
+  }
+  nav.scrolled{box-shadow:var(--specular), 0 26px 58px rgba(0,0,0,.62), 0 12px 40px rgba(255,61,119,.22)}
+  .brand{color:#fff}
+  .nav-links a{color:#c6c6d4}
+  .nav-links a:hover{color:#fff}
+
+  /* Hero */
+  .eyebrow,.hero-note{color:#e9e9f2}
+  .hero-sub b,.sec-sub b{color:#fff}
+  .btn-ghost{color:#fff}
+  .phone{
+    box-shadow:0 60px 130px rgba(0,0,0,.72), 0 34px 90px rgba(255,61,119,.30),
+               0 18px 60px rgba(124,77,255,.34),
+               inset 0 0 0 3px #1c1c26, inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .offer{background:var(--grad); background-size:220% 100%; animation:gradShift 6s ease-in-out infinite alternate}
+  .offer::before{
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(105deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+    transform:translateX(-140%) skewX(-14deg);
+    animation:offerShine 4.6s cubic-bezier(.22,1,.36,1) infinite;
+  }
+  @keyframes offerShine{0%,55%{transform:translateX(-140%) skewX(-14deg)}88%,100%{transform:translateX(150%) skewX(-14deg)}}
+  .float-chip{
+    background:rgba(40,34,76,.68); border-color:rgba(255,255,255,.18); color:#fff;
+    box-shadow:var(--specular), 0 26px 54px rgba(0,0,0,.55), 0 12px 36px rgba(124,77,255,.28);
+  }
+  .float-chip small{color:#c9c4e8}
+  .chip-kitchen{animation:chipGlow 3.4s ease-in-out infinite}
+  @keyframes chipGlow{
+    0%,100%{box-shadow:var(--specular), 0 26px 54px rgba(0,0,0,.55), 0 10px 30px rgba(124,77,255,.24)}
+    50%{box-shadow:var(--specular), 0 26px 54px rgba(0,0,0,.55), 0 14px 44px rgba(255,61,119,.42)}
+  }
+
+  /* Marquee */
+  .marquee{background:rgba(16,15,30,.55); border-block-color:rgba(255,255,255,.12)}
+  .mq-track span{color:#f7f7fa}
+  .mq-track span.outline{color:transparent; -webkit-text-stroke:1.4px rgba(255,255,255,.48)}
+
+  /* Glass cards: deeper, with a shine sweep on hover */
+  .stat,.design,.tile,.plan,.step,.faq,.price-note,.cta .wrap>div{
+    background:linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
+    border-color:rgba(255,255,255,.15);
+    box-shadow:var(--specular), 0 26px 58px rgba(0,0,0,.48);
+  }
+  .stat{overflow:hidden}
+  .design::after,.tile::after,.stat::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; z-index:2; pointer-events:none;
+    background:linear-gradient(105deg, transparent 32%, rgba(255,255,255,.16) 50%, transparent 68%);
+    transform:translateX(-140%) skewX(-12deg);
+    transition:transform .9s cubic-bezier(.22,1,.36,1);
+  }
+  .design:hover::after,.tile:hover::after,.stat:hover::after{transform:translateX(140%) skewX(-12deg)}
+  @media (hover:hover){
+    .design:hover,.tile:hover,.stat:hover{
+      box-shadow:var(--specular), 0 36px 76px rgba(0,0,0,.58), 0 18px 52px rgba(255,61,119,.22);
+    }
+  }
+  /* Counter number inherits the big gradient size (was shrunk by .stat span) */
+  .stat b span{
+    display:inline; margin:0; font-size:inherit; font-weight:inherit; line-height:inherit;
+    color:transparent; background:var(--grad); background-size:220% 100%;
+    -webkit-background-clip:text; background-clip:text;
+    animation:gradShift 7s ease-in-out infinite alternate;
+  }
+  .stat>span{color:var(--muted)}
+
+  /* Steps */
+  .step:not(.on){opacity:.34}
+  .step.on{border-color:rgba(255,143,179,.35); box-shadow:var(--specular), 0 30px 66px rgba(0,0,0,.52), 0 16px 48px rgba(255,61,119,.18)}
+
+  /* Designs 13–15: premium app-style, gradient ring + floating badge + glow */
+  .design-premium{
+    overflow:visible;
+    background:linear-gradient(165deg, rgba(30,24,56,.94), rgba(13,11,26,.96)) padding-box,
+               var(--grad) border-box;
+    border:1.5px solid transparent;
+    animation:premiumGlow 3.8s ease-in-out infinite;
+  }
+  @keyframes premiumGlow{
+    0%,100%{box-shadow:0 28px 62px rgba(0,0,0,.55), 0 14px 42px rgba(255,61,119,.26)}
+    50%{box-shadow:0 32px 70px rgba(0,0,0,.6), 0 20px 58px rgba(124,77,255,.44)}
+  }
+  .premium-badge{
+    position:absolute; top:-14px; left:24px; z-index:5;
+    background:var(--grad); background-size:220% 100%; color:#fff;
+    font-size:11.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase;
+    padding:8px 15px; border-radius:999px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 12px 28px rgba(255,61,119,.42);
+    animation:badgeFloat 3.2s ease-in-out infinite alternate, gradShift 6s ease-in-out infinite alternate;
+  }
+  @keyframes badgeFloat{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-5px) rotate(1.2deg)}}
+  .d-order{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.16); color:#fff}
+  .design-meta span{color:var(--muted)}
+  .design-price{color:#fff}
+
+  /* Pricing + FAQ + CTA + footer */
+  .plan-name,.plan-price{color:#fff}
+  .plan.hot .plan-name{color:transparent}
+  .plan-sub,.plan li{color:var(--muted)}
+  .plan.hot .plan-sub,.plan.hot li{color:#c2c2d2}
+  .price-note{color:var(--muted)}
+  .price-note b,.price-note a{color:#fff !important}
+  .faq button{color:#fff}
+  .faq.open{border-color:rgba(255,143,179,.38)}
+  .faq .plus{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.18); color:#fff}
+  .faq.open .plus{background:var(--grad); color:#fff; border-color:transparent}
+  .cta .wrap>div{
+    background:linear-gradient(160deg, rgba(34,26,64,.82), rgba(14,12,28,.88)) padding-box,
+               linear-gradient(120deg, rgba(255,122,24,.65), rgba(255,61,119,.65), rgba(124,77,255,.65)) border-box;
+    border:1.5px solid transparent;
+    box-shadow:0 44px 100px rgba(0,0,0,.62), 0 24px 70px rgba(255,61,119,.24);
+  }
+  .contact-line{color:var(--muted)}
+  .contact-line a{color:#fff}
+  footer{background:rgba(12,11,24,.72); border-top-color:rgba(255,255,255,.12)}
+  .foot-brand{color:#fff}
+  .foot-brand small{color:var(--muted)}
+  .foot-links a{background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); color:#d8d8e4}
+  .foot-links a:hover{color:#fff}
+
+  @media(max-width:720px){
+    .phone{width:min(340px,88vw)}
+    .premium-badge{left:18px}
+    nav{left:10px; right:10px; width:calc(100vw - 20px); max-width:calc(100vw - 20px)}
+    .nav-in{gap:12px; padding:0 8px 0 12px}
+    .nav-links{display:none}
+    .brand{font-size:15.5px; gap:9px}
+    .nav-cta{margin-left:auto; padding:9px 15px; white-space:nowrap}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sec::before,.cta::before,.offer,.offer::before,.chip-kitchen,
+    .design-premium,.premium-badge,.stat b span{animation:none}
+    .design::after,.tile::after,.stat::after{display:none}
+  }
+</style>
+<style>
+  /* ============================================================
+     Smoked Optical Glass + liquid spring micro-interactions
+     Liquid Tabs · Reaction Dock · Liquid Rating ·
+     Split Confirm · Magnetic Save
+     Motion is transform/opacity only, driven by a rAF spring
+     integrator (stiffness + damping), so it holds 60 FPS.
+     ============================================================ */
+  :root{
+    --smoke:linear-gradient(158deg, rgba(34,33,48,.74), rgba(13,13,22,.66) 58%, rgba(20,17,34,.72));
+    --smoke-soft:linear-gradient(158deg, rgba(40,39,56,.58), rgba(15,15,25,.52));
+    --smoke-edge:rgba(255,255,255,.16);
+    --optical:
+      inset 0 1px 0 rgba(255,255,255,.30),
+      inset 0 -1px 0 rgba(255,255,255,.07),
+      inset 1px 0 0 rgba(255,120,180,.09),
+      inset -1px 0 0 rgba(120,165,255,.09);
+    --mesh:
+      radial-gradient(54vw 54vw at 6% -8%, rgba(255,122,24,.27), transparent 62%),
+      radial-gradient(52vw 52vw at 98% 2%, rgba(255,61,119,.27), transparent 62%),
+      radial-gradient(60vw 60vw at 82% 56%, rgba(124,77,255,.30), transparent 64%),
+      radial-gradient(44vw 44vw at 2% 84%, rgba(0,150,219,.17), transparent 62%),
+      radial-gradient(46vw 46vw at 48% 114%, rgba(255,61,119,.15), transparent 62%),
+      linear-gradient(180deg,#080812 0%,#050509 45%,#0a0714 100%);
+  }
+  html{background:#050509}
+  body{
+    background:#050509;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 108px);
+  }
+
+  /* Smoked glass on every panel that used to be plain frosted */
+  nav,.float-chip,.stat,.design,.tile,.plan,.step,.faq,.price-note,
+  .eyebrow,.hero-note,.btn-ghost,.d-order,.marquee,.kicker,.foot-links a{
+    background:var(--smoke);
+    border:1px solid var(--smoke-edge);
+    backdrop-filter:blur(20px) saturate(165%);
+    -webkit-backdrop-filter:blur(20px) saturate(165%);
+    box-shadow:var(--optical), 0 26px 58px rgba(0,0,0,.50);
+  }
+  .design-premium,.plan.hot,.cta .wrap>div{
+    backdrop-filter:blur(20px) saturate(165%);
+    -webkit-backdrop-filter:blur(20px) saturate(165%);
+  }
+  .btn-ghost:hover,.d-order:hover{border-color:rgba(255,255,255,.34)}
+  .screen{background:linear-gradient(165deg, rgba(255,255,255,.10), rgba(255,255,255,0) 40%), linear-gradient(180deg,#10101a,#08080f)}
+  .mi,.ticket,.kitchen-mini{
+    background:linear-gradient(158deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:var(--optical);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+  }
+  .mi{animation:miIn .5s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes miIn{from{opacity:0; transform:translateY(14px) scale(.96)}to{opacity:1; transform:none}}
+  .thumb-ui{
+    background:linear-gradient(158deg, rgba(24,23,38,.58), rgba(10,10,18,.46));
+    border:1px solid rgba(255,255,255,.34);
+    box-shadow:var(--optical);
+  }
+  .thumb-num{top:80px}
+  .cart-bar{
+    background:linear-gradient(158deg, rgba(255,255,255,.96), rgba(226,226,238,.92));
+    box-shadow:inset 0 1px 0 #fff, 0 18px 38px rgba(0,0,0,.42);
+  }
+  .order-done{background:rgba(7,7,13,.88); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%)}
+
+  /* ---------- Liquid Tabs (phone categories + design filters) ---------- */
+  .liquid-tabs{
+    position:relative; display:inline-flex; flex-wrap:wrap; gap:2px; padding:4px;
+    border-radius:999px; background:var(--smoke-soft);
+    border:1px solid var(--smoke-edge);
+    backdrop-filter:blur(18px) saturate(165%); -webkit-backdrop-filter:blur(18px) saturate(165%);
+    box-shadow:var(--optical), 0 18px 40px rgba(0,0,0,.42);
+    isolation:isolate;
+  }
+  .liquid-tabs .lt-indicator{
+    position:absolute; left:0; top:0; width:10px; height:10px; z-index:0; padding:0;
+    border-radius:999px; pointer-events:none; transform-origin:left center;
+    background:linear-gradient(120deg,#ff7a18,#ff3d77 52%,#7c4dff);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), inset 0 -8px 16px rgba(90,10,60,.35),
+               0 10px 26px rgba(255,61,119,.42);
+    will-change:transform,width;
+  }
+  .lt-tab{
+    position:relative; z-index:1; border:0; background:transparent; color:#c9c9d8;
+    font:inherit; font-size:14px; font-weight:700; letter-spacing:-.01em;
+    padding:10px 18px; min-height:44px; border-radius:999px; white-space:nowrap;
+    transition:color .25s;
+  }
+  .lt-tab:hover{color:#fff}
+  .lt-tab.on{color:#fff}
+  .scr-cats{margin-top:16px; display:inline-flex}
+  .phone-tabs .lt-tab{font-size:12px; padding:8px 13px; min-height:38px}
+  .design-tabs{margin-top:44px}
+  .design.filter-hide{display:none}
+  .design-empty{
+    display:none; margin-top:26px; padding:22px 26px; border-radius:24px; max-width:560px;
+    background:var(--smoke); border:1px solid var(--smoke-edge); box-shadow:var(--optical);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    color:var(--muted); font-weight:600; line-height:1.55;
+  }
+  .design-empty.show{display:block}
+
+  /* Nav liquid pill */
+  .nav-links{position:relative; padding:4px}
+  .nav-pill{
+    position:absolute; left:0; top:50%; height:36px; width:10px; margin-top:-18px;
+    border-radius:999px; pointer-events:none; opacity:0;
+    background:linear-gradient(158deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.20);
+    box-shadow:var(--optical);
+    transition:opacity .3s; will-change:transform,width;
+  }
+  .nav-links a{position:relative; z-index:1; padding:10px 14px}
+  .nav-links a::after{display:none}
+
+  /* ---------- Magnetic Save (heart on every design card) ---------- */
+  .save-btn{
+    position:absolute; top:22px; right:22px; z-index:6;
+    width:44px; height:44px; border-radius:50%; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(158deg, rgba(30,29,46,.72), rgba(11,11,20,.62));
+    border:1px solid rgba(255,255,255,.30);
+    backdrop-filter:blur(14px) saturate(170%); -webkit-backdrop-filter:blur(14px) saturate(170%);
+    box-shadow:var(--optical), 0 14px 30px rgba(0,0,0,.45);
+    color:#fff; will-change:transform;
+  }
+  .save-btn svg{width:20px; height:20px; fill:transparent; stroke:currentColor; stroke-width:2.1; transition:fill .25s, stroke .25s}
+  .save-btn.saved{color:#ff5c8f}
+  .save-btn.saved svg{fill:#ff3d77; stroke:#ff8fb3}
+  .save-ring{
+    position:absolute; inset:-1px; border-radius:50%; pointer-events:none;
+    border:2px solid rgba(255,92,143,.85); opacity:0;
+  }
+
+  /* ---------- Split Confirm (in the hero phone) ---------- */
+  .split-confirm{display:none; margin-top:auto; gap:10px; width:100%}
+  .split-confirm.show{display:flex}
+  .split-half{
+    flex:1; min-height:58px; border-radius:20px; border:1px solid rgba(255,255,255,.20);
+    font:inherit; font-weight:800; font-size:14.5px; letter-spacing:-.01em;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    will-change:transform; padding:10px 8px;
+  }
+  .split-half small{font-size:11px; font-weight:600; opacity:.75}
+  .split-cancel{
+    background:linear-gradient(158deg, rgba(52,51,72,.82), rgba(20,20,32,.78));
+    color:#e9e9f2; box-shadow:var(--optical);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .split-yes{
+    background:linear-gradient(120deg,#ff7a18,#ff3d77 52%,#7c4dff); color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 16px 34px rgba(255,61,119,.42);
+  }
+
+  /* ---------- Liquid Rating ---------- */
+  .liquid-rating{display:flex; flex-direction:column; align-items:center; gap:9px}
+  .lr-stars{
+    --star:34px; --gap:7px; position:relative; display:flex; gap:var(--gap);
+    width:calc(5 * var(--star) + 4 * var(--gap)); touch-action:pan-y; cursor:pointer;
+  }
+  .liquid-rating.small .lr-stars{--star:28px; --gap:6px}
+  .lr-btn,.order-done .lr-btn{
+    position:relative; z-index:2; width:var(--star); height:var(--star); flex:none;
+    border:0; background:transparent; padding:0; margin:0; min-height:0; border-radius:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lr-btn svg{display:block; width:100%; height:100%; fill:rgba(255,255,255,.06); stroke:rgba(255,255,255,.55); stroke-width:1.6; stroke-linejoin:round}
+  .lr-fill{
+    position:absolute; left:0; top:0; bottom:0; width:0%; overflow:hidden; z-index:1;
+    pointer-events:none; will-change:width;
+  }
+  .lr-fill::after{ /* liquid meniscus at the leading edge */
+    content:""; position:absolute; right:0; top:6%; bottom:6%; width:10px; border-radius:99px;
+    background:linear-gradient(180deg, rgba(255,255,255,.0), rgba(255,255,255,.75), rgba(255,255,255,0));
+    filter:blur(1px);
+  }
+  .lr-fill-row{display:flex; gap:var(--gap); width:calc(5 * var(--star) + 4 * var(--gap))}
+  .lr-fill-row svg{
+    width:var(--star); height:var(--star); flex:none;
+    fill:#ffb020; stroke:#ffd97a; stroke-width:1.4; stroke-linejoin:round;
+    filter:drop-shadow(0 2px 6px rgba(255,176,32,.35));
+  }
+  .lr-label{font-size:13.5px; font-weight:700; color:var(--muted); min-height:19px}
+  .cta-rating{margin-top:34px; position:relative; z-index:2}
+  .order-done .liquid-rating{margin-top:4px}
+  .order-done .lr-label{color:#a1a1a6}
+
+  /* ---------- Reaction Dock (floating smoked-glass dock) ---------- */
+  .dock{
+    position:fixed; left:50%; right:auto; top:auto; z-index:70;
+    width:max-content; max-width:calc(100vw - 16px); margin:0;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);
+    transform:translateX(-50%);
+    display:flex; align-items:flex-end; gap:6px; padding:9px 10px;
+    border-radius:28px;
+    background:linear-gradient(158deg, rgba(38,37,58,.78), rgba(12,12,21,.72));
+    border:1px solid rgba(255,255,255,.20);
+    backdrop-filter:blur(24px) saturate(180%); -webkit-backdrop-filter:blur(24px) saturate(180%);
+    box-shadow:var(--optical), 0 30px 64px rgba(0,0,0,.62), 0 14px 40px rgba(255,61,119,.18);
+  }
+  .dock-item{
+    position:relative; width:52px; height:52px; flex:none; border-radius:17px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(158deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:var(--optical);
+    color:#e9e9f2; text-decoration:none; font:inherit; padding:0;
+    transform-origin:center bottom; will-change:transform;
+  }
+  .dock-item svg{width:23px; height:23px}
+  .dock-item.hot{
+    background:linear-gradient(135deg,#25d366,#128c4b); color:#fff; border-color:rgba(255,255,255,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 14px 30px rgba(37,211,102,.40);
+  }
+  .dock-label{
+    position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%) translateY(4px);
+    padding:6px 12px; border-radius:999px; white-space:nowrap; pointer-events:none;
+    background:rgba(16,15,28,.92); border:1px solid rgba(255,255,255,.20);
+    color:#fff; font-size:12px; font-weight:700; opacity:0; transition:opacity .22s, transform .22s;
+  }
+  .dock-item:hover .dock-label,.dock-item:focus-visible .dock-label{opacity:1; transform:translateX(-50%) translateY(0)}
+  .dock-badge{
+    position:absolute; top:-6px; right:-6px; min-width:21px; height:21px; padding:0 6px;
+    border-radius:999px; display:none; align-items:center; justify-content:center;
+    background:linear-gradient(120deg,#ff7a18,#ff3d77); color:#fff;
+    font-size:11.5px; font-weight:800; border:1.5px solid rgba(255,255,255,.65);
+    box-shadow:0 8px 18px rgba(255,61,119,.5);
+  }
+  .dock-badge.show{display:inline-flex}
+  @media(max-width:520px){
+    .dock{gap:4px; padding:8px; border-radius:24px; max-width:calc(100vw - 16px)}
+    .dock-item{width:46px; height:46px; border-radius:15px}
+    .dock-item svg{width:21px; height:21px}
+    .lt-tab{font-size:13px; padding:9px 13px}
+    .design-tabs{max-width:100%}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .mi{animation:none}
+    .dock-label{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Buddy <span>MenuKart</span></a>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+      <a href="#how">How it works</a>
+      <a href="#designs">Designs</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/917073902309?text=Hi%2C%20I%20want%20a%20QR%20menu%20website%20for%20my%20cafe" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" data-hero><i></i> Buddy MenuKart Solution, JJN</span>
+      <h1>
+        <span class="line"><span>Scan.</span></span>
+        <span class="line"><span class="grad-text">Order.</span></span>
+        <span class="line"><span>Smile.</span></span>
+      </h1>
+      <p class="hero-sub" data-hero>Your cafe's own <b>QR table menu + website</b> — customers scan, browse a beautiful menu and order from their table. Orders land <b>live in your kitchen</b>, with the table number. No app. No waiting. No shouting across the counter.</p>
+      <div class="hero-ctas" data-hero>
+        <a class="btn btn-grad" href="#designs">See 15 live designs
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://wa.me/917073902309?text=Hi%2C%20I%20want%20a%20QR%20menu%20website%20for%20my%20cafe" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <p class="hero-note" data-hero><b>Basic Google SEO included</b> · Try the phone — tap <b style="font-size:14px">+</b> to order</p>
+    </div>
+
+    <div class="phone-stage" id="phoneStage">
+      <div class="float-chip chip-qr" data-chip>
+        <span class="chip-ic" style="background:linear-gradient(135deg,#ff7a18,#ff3d77)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+        </span>
+        <span>QR scanned<small>Table 5 connected</small></span>
+      </div>
+      <div class="phone" id="heroPhone">
+        <div class="screen">
+          <div class="scr-head">
+            <div class="scr-cafe">Buddies Cafe<small>Fresh · Fast · Yours</small></div>
+            <span class="table-pill"><i></i>Table 5</span>
+          </div>
+          <div class="offer">
+            <small>Today's Specials</small>
+            <div>Buy 1 Get 1 Free Shakes</div>
+          </div>
+          <div class="scr-cats liquid-tabs phone-tabs" id="phoneTabs" role="tablist" aria-label="Menu categories">
+            <span class="lt-indicator" aria-hidden="true"></span>
+            <button class="lt-tab on" type="button" role="tab" aria-selected="true" data-cat="Fast Food">Fast Food</button>
+            <button class="lt-tab" type="button" role="tab" aria-selected="false" data-cat="Main Course">Main Course</button>
+            <button class="lt-tab" type="button" role="tab" aria-selected="false" data-cat="Shakes">Shakes</button>
+          </div>
+          <div class="menu-list" id="menuList"></div>
+          <button class="cart-bar" id="cartBar" type="button">
+            <span><small id="cartCount">0 items</small><b id="cartTotal">₹0</b></span>
+            <span class="cart-go">Place order →</span>
+          </button>
+          <div class="split-confirm" id="splitConfirm" aria-hidden="true">
+            <button class="split-half split-cancel" type="button" id="splitCancel">Cancel<small>keep browsing</small></button>
+            <button class="split-half split-yes" type="button" id="splitYes">Confirm<small id="splitTotal">send to kitchen</small></button>
+          </div>
+        </div>
+        <div class="order-done" id="orderDone">
+          <div class="done-ring">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4be07f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h4>Order placed!</h4>
+          <p id="doneText">Sent to the kitchen — Table 5.<br>Sit back, your food is on its way.</p>
+          <div class="liquid-rating small" data-rating data-default-label="Rate your order">
+            <div class="lr-stars" role="radiogroup" aria-label="Rate your order"></div>
+            <div class="lr-label" aria-live="polite">Rate your order</div>
+          </div>
+          <button type="button" id="orderAgain">Order more</button>
+        </div>
+      </div>
+      <div class="float-chip chip-kitchen" data-chip>
+        <span class="chip-ic" style="background:linear-gradient(135deg,#7c4dff,#ff3d77)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </span>
+        <span id="kitchenChip">Kitchen screen<small>Waiting for orders…</small></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track" id="mqTrack">
+    <span>QR Table Menu</span><span class="outline">Live Kitchen Orders</span><span>No App Download</span><span class="outline">15 Premium Designs</span><span>WhatsApp Ordering</span><span class="outline">Table Booking</span><span>Edit From Your Phone</span><span class="outline">Found on Google</span>
+  </div>
+</div>
+
+<section class="sec" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker grad-text">Why cafes switch</div>
+      <h2>Paper menus are out.<br>Smart menus are in.</h2>
+      <p class="sec-sub">Printed menus get old, prices change, customers wait for the waiter. With Buddy MenuKart, your menu lives on every table — always fresh, always open, ordering in seconds.</p>
+    </div>
+    <div class="stats">
+      <div class="stat" data-reveal><b><span data-count="15">15</span></b><span>Live premium designs to choose from</span></div>
+      <div class="stat" data-reveal><b><span data-count="144">144</span></b><span>Menu items ready — pizza to paneer</span></div>
+      <div class="stat" data-reveal><b>SEO</b><span>Basic Google SEO included, so customers find your cafe in search</span></div>
+      <div class="stat" data-reveal><b><span data-count="0">0</span></b><span>App downloads needed for customers</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec how" id="how">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker grad-text">How it works</div>
+      <h2>From table to kitchen.<br>In seconds.</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-phone-wrap">
+        <div class="phone how-phone">
+          <div class="how-screens">
+            <div class="hscreen on" data-screen="0">
+              <h4>Scan the table QR</h4>
+              <p>Every table has its own QR. Open the camera, point, done.</p>
+              <div class="qr-box"><svg class="qr-gen" viewBox="0 0 21 21" aria-hidden="true"></svg></div>
+              <div class="scan-line"></div>
+              <p style="text-align:center; margin-top:18px; font-weight:700; color:#f5f5f7">Table 5 · Buddies Cafe</p>
+            </div>
+            <div class="hscreen" data-screen="1">
+              <h4>Browse the menu</h4>
+              <p>Photos, prices and offers — everything clean and beautiful.</p>
+              <div class="menu-list" style="margin-top:20px">
+                <div class="mi"><div class="mi-thumb" style="background:linear-gradient(135deg,#ff7a18,#ff3d77)">P</div><div class="mi-info"><div class="mi-name"><span class="veg"></span>Paneer Tikka</div><div class="mi-price">₹249</div></div></div>
+                <div class="mi"><div class="mi-thumb" style="background:linear-gradient(135deg,#7c4dff,#00b4db)">C</div><div class="mi-info"><div class="mi-name"><span class="veg"></span>Cold Coffee</div><div class="mi-price">₹149</div></div></div>
+                <div class="mi"><div class="mi-thumb" style="background:linear-gradient(135deg,#f7971e,#ffd200)">B</div><div class="mi-info"><div class="mi-name"><span class="veg"></span>Veg Burger</div><div class="mi-price">₹129</div></div></div>
+                <div class="mi"><div class="mi-thumb" style="background:linear-gradient(135deg,#11998e,#38ef7d)">D</div><div class="mi-info"><div class="mi-name"><span class="veg"></span>Masala Dosa</div><div class="mi-price">₹179</div></div></div>
+              </div>
+            </div>
+            <div class="hscreen" data-screen="2">
+              <h4>One tap. Ordered.</h4>
+              <p>The table number attaches itself — no room for mistakes.</p>
+              <div class="ticket">
+                <div class="ticket-row"><span>Paneer Tikka × 1</span><span>₹249</span></div>
+                <div class="ticket-row"><span>Cold Coffee × 2</span><span>₹298</span></div>
+                <div class="ticket-row"><span>Veg Burger × 1</span><span>₹129</span></div>
+                <div class="ticket-row total"><span>Table 5 · Total</span><span>₹676</span></div>
+              </div>
+              <div class="cart-bar" style="margin-top:18px; cursor:default">
+                <span><small>4 items</small><b>₹676</b></span>
+                <span class="cart-go">Place order →</span>
+              </div>
+            </div>
+            <div class="hscreen" data-screen="3">
+              <span class="new-badge"><i></i>NEW ORDER</span>
+              <h4 style="margin-top:16px">The kitchen has it!</h4>
+              <p>The order lands straight on the kitchen screen — live, with the table number.</p>
+              <div class="ticket">
+                <div class="ticket-row"><span style="font-weight:800; color:#fff">Table 5</span><span>Just now</span></div>
+                <div class="ticket-row"><span>Paneer Tikka × 1</span><span>₹249</span></div>
+                <div class="ticket-row"><span>Cold Coffee × 2</span><span>₹298</span></div>
+                <div class="ticket-row"><span>Veg Burger × 1</span><span>₹129</span></div>
+                <div class="ticket-row total"><span>Total</span><span>₹676</span></div>
+              </div>
+              <p style="text-align:center; margin-top:20px; color:#4be07f; font-weight:700">No waiter. No confusion. Just food.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step on" data-step="0">
+          <div class="step-num grad-text">STEP 01</div>
+          <h3>Customer scans.<br>Table recognised.</h3>
+          <p>Every table gets its own QR standee. One scan opens the menu and the table number attaches to the order automatically — the customer types nothing.</p>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-num grad-text">STEP 02</div>
+          <h3>A menu that looks<br>as good as it tastes.</h3>
+          <p>144 items, categories, search and "Today's Specials" offers — in your cafe's colours and style. Need to change a price? Edit from your phone, live instantly.</p>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-num grad-text">STEP 03</div>
+          <h3>Order in one tap.</h3>
+          <p>Build the cart, tap order — done. Customers can also send the order on WhatsApp. No waiting for the waiter, faster table turnover.</p>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-num grad-text">STEP 04</div>
+          <h3>Live orders on the<br>kitchen screen.</h3>
+          <p>The kitchen page stays open on the staff phone. Every new order lights up on screen with its table number. Wrong tables and forgotten orders — gone.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="designs">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker grad-text">15 live designs</div>
+      <h2>Every cafe,<br>its own style.</h2>
+      <p class="sec-sub">These are not just pictures — every design is live. Tap <b style="color:#fff">Live demo</b>, try the scan-and-order experience yourself, then get your favourite built with your cafe's name.</p>
+    </div>
+    <div class="liquid-tabs design-tabs" id="designTabs" role="tablist" aria-label="Filter designs">
+      <span class="lt-indicator" aria-hidden="true"></span>
+      <button class="lt-tab on" type="button" role="tab" aria-selected="true" data-filter="all">All 15</button>
+      <button class="lt-tab" type="button" role="tab" aria-selected="false" data-filter="classic">Classic</button>
+      <button class="lt-tab" type="button" role="tab" aria-selected="false" data-filter="premium">Premium</button>
+      <button class="lt-tab" type="button" role="tab" aria-selected="false" data-filter="saved" id="savedTab">Saved</button>
+    </div>
+    <div class="design-grid" id="designGrid" style="margin-top:34px"></div>
+    <p class="design-empty" id="designEmpty">No saved designs yet — tap the heart on any design and it will wait for you here.</p>
+  </div>
+</section>
+
+<section class="sec" id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker grad-text">Everything included</div>
+      <h2>One website.<br>The whole system.</h2>
+      <p class="sec-sub">Menu, gallery, events, table booking, QR ordering, WhatsApp orders, Google Maps location and basic Google SEO — and everything editable from your phone.</p>
+    </div>
+    <div class="bento">
+      <div class="tile wide" data-reveal>
+        <div class="tile-ic" style="background:linear-gradient(135deg,#ff3d77,#7c4dff)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </div>
+        <h3>Live kitchen screen</h3>
+        <p>Every order appears on the kitchen phone with its table number. No extra machine, no app — just keep one page open.</p>
+        <div class="kitchen-mini">
+          <span class="new-badge"><i></i>NEW ORDER · TABLE 3</span>
+          <div class="ticket">
+            <div class="ticket-row"><span>Masala Dosa × 2</span><span>₹358</span></div>
+            <div class="ticket-row"><span>KitKat Shake × 1</span><span>₹199</span></div>
+            <div class="ticket-row total"><span>Total</span><span>₹557</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tile" data-reveal>
+        <div class="tile-ic" style="background:linear-gradient(135deg,#ff7a18,#ff3d77)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg>
+        </div>
+        <h3>Auto table number</h3>
+        <p>The table is recognised the moment the QR is scanned. An order simply cannot land on the wrong table.</p>
+      </div>
+      <div class="tile" data-reveal>
+        <div class="tile-ic" style="background:linear-gradient(135deg,#11998e,#38ef7d)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        </div>
+        <h3>WhatsApp ordering</h3>
+        <p>Customers can send their whole order to your WhatsApp in one tap. Perfect for takeaway.</p>
+      </div>
+      <div class="tile" data-reveal>
+        <div class="tile-ic" style="background:linear-gradient(135deg,#00b4db,#0083b0)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        </div>
+        <h3>Edit from your phone</h3>
+        <p>Price changed? New item added? Running an offer? Update it from your phone — the menu changes instantly.</p>
+      </div>
+      <div class="tile" data-reveal>
+        <div class="tile-ic" style="background:linear-gradient(135deg,#f7971e,#ffd200)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h3>Gallery, events &amp; booking</h3>
+        <p>Cafe photos, birthday and event announcements, and table booking — all on one website.</p>
+      </div>
+      <div class="tile" data-reveal>
+        <div class="tile-ic" style="background:linear-gradient(135deg,#7c4dff,#00b4db)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Straight to you on Google Maps</h3>
+        <p>Location and directions on the website — new customers reach your cafe without calling. Not just cafes: salons, shops, hotels, any business — we build websites for everyone.</p>
+      </div>
+      <div class="tile" data-reveal>
+        <div class="tile-ic" style="background:linear-gradient(135deg,#4285f4,#34a853)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <h3>Basic Google SEO included</h3>
+        <p>Proper page titles, descriptions and location details are set up on your website, so your cafe can show up higher when nearby customers search on Google.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="kicker grad-text">Questions &amp; answers</div>
+      <h2>What everyone asks.</h2>
+    </div>
+    <div class="faq-list" data-reveal>
+      <div class="faq">
+        <button type="button">Will customers have to download an app?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-body"><p>Not at all. The customer scans the table QR and the menu opens straight in the phone browser. No download, no login — scan, order, done.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">What if I want to change the menu or prices?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-body"><p>You can edit the menu, prices and offers right from your phone. Changes go live on the website instantly — no reprinting costs, no hassle.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">How does the kitchen receive orders?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-body"><p>A live kitchen page stays open on the kitchen staff's phone. The moment a customer orders, it appears there with the table number. No separate machine or software needed.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">Will my cafe show up on Google search?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-body"><p>Basic SEO is included with your website — clear page titles, descriptions and your location details, set up so Google understands your cafe and can show it to nearby customers searching for a place to eat.</p></div>
+      </div>
+      <div class="faq">
+        <button type="button">Is it only for cafes, or for my shop too?<span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-body"><p>It is for everyone — cafes, restaurants, hotels, salons, grocery stores, showrooms, any business. Whatever website you need, we build it — and if you want an app for your business, we build that too.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="orb orb1" style="top:auto; bottom:-260px; left:8%"></div>
+  <div class="orb orb2" style="top:-160px; right:4%"></div>
+  <div class="wrap" style="position:relative">
+    <div data-reveal>
+      <h2>Ready?<br><span class="grad-text">Get your tables ready.</span></h2>
+      <p class="sec-sub">Pick a design, message us on WhatsApp — we will build your cafe's website with your name, your menu and basic Google SEO.</p>
+      <div class="liquid-rating cta-rating" data-rating data-default-label="How does this look? Tap a star">
+        <div class="lr-stars" role="radiogroup" aria-label="Rate how this page looks"></div>
+        <div class="lr-label" aria-live="polite">How does this look? Tap a star</div>
+      </div>
+      <div class="cta-btns">
+        <a class="btn btn-wa" href="https://wa.me/917073902309?text=Hi%2C%20I%20want%20a%20website%20for%20my%20business" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#designs">See the designs</a>
+      </div>
+      <p class="contact-line">For further inquiry, contact Aryan Saini<br><a href="tel:+917073902309">+91 7073902309</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">Buddy <span class="grad-text">MenuKart</span> Solution, JJN
+      <small>QR table menu · Cafe websites · Apps — Jhunjhunu, Rajasthan</small>
+    </div>
+    <div class="foot-links">
+      <a href="#designs">Designs</a>
+      <a href="#features">Features</a>
+      <a href="https://aryan112305-collab.github.io/buddies-cafe-demo/kitchen/" target="_blank" rel="noopener">Kitchen demo</a>
+      <a href="https://wa.me/917073902309" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+917073902309">+91 7073902309</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Quick actions">
+  <a class="dock-item" href="#top" aria-label="Home">
+    <span class="dock-label">Home</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/></svg>
+  </a>
+  <a class="dock-item" href="#designs" aria-label="Designs">
+    <span class="dock-label">Designs</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+  </a>
+  <button class="dock-item" type="button" id="dockSaved" aria-label="Saved designs">
+    <span class="dock-label">Saved</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>
+    <span class="dock-badge" id="dockBadge">0</span>
+  </button>
+  <a class="dock-item" href="#features" aria-label="Features">
+    <span class="dock-label">Features</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 9 4.8-9 4.8-9-4.8 9-4.8Z"/><path d="m3 12.3 9 4.8 9-4.8"/><path d="m3 17.1 9 4.8 9-4.8"/></svg>
+  </a>
+  <a class="dock-item" href="#faq" aria-label="Questions and answers">
+    <span class="dock-label">FAQ</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.9 2.3c-.8.3-1.4.9-1.4 1.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+  </a>
+  <a class="dock-item hot" href="https://wa.me/917073902309?text=Hi%2C%20I%20want%20a%20QR%20menu%20website%20for%20my%20cafe" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <span class="dock-label">WhatsApp</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8.5 9.5c.5 3 3 5.5 6 6l1.5-1.5 3 1.5c-.5 2-2 3-4 2.5-5-1.2-8.8-5-10-10C4.5 5.5 5.5 4 7.5 3.5L9 6.5 7.5 8c.3.5.6 1 1 1.5Z" fill="currentColor" stroke="none" transform="translate(1.2 1.2) scale(.88)"/></svg>
+  </a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var WA = "https://wa.me/917073902309?text=";
+
+  /* ---------- Nav shadow ---------- */
+  var nav = document.getElementById("nav");
+  addEventListener("scroll", function(){
+    nav.classList.toggle("scrolled", scrollY > 10);
+  }, {passive:true});
+
+  /* ---------- Marquee: duplicate for seamless loop ---------- */
+  var mq = document.getElementById("mqTrack");
+  mq.innerHTML += mq.innerHTML;
+
+  /* ---------- QR pattern (decorative) ---------- */
+  document.querySelectorAll(".qr-gen").forEach(function(svg){
+    var n = 21, seed = 42, html = "";
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function finder(x, y){
+      return '<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#111"/>'
+           + '<rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#fff"/>'
+           + '<rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#111"/>';
+    }
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++){
+      var inFinder = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+      if (!inFinder && rnd() > 0.52)
+        html += '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#111"/>';
+    }
+    svg.innerHTML = html + finder(0,0) + finder(n-7,0) + finder(0,n-7);
+  });
+
+  /* ---------- Hero phone: working mini menu ---------- */
+  var dishes = [
+    {name:"Veg Burger",       price:129, cat:"Fast Food",   grad:"linear-gradient(135deg,#f7971e,#ffd200)"},
+    {name:"Hakka Noodles",    price:169, cat:"Fast Food",   grad:"linear-gradient(135deg,#ff7a18,#ff3d77)"},
+    {name:"Margherita Pizza", price:299, cat:"Fast Food",   grad:"linear-gradient(135deg,#cb2d3e,#ef473a)"},
+    {name:"Paneer Tikka",     price:249, cat:"Main Course", grad:"linear-gradient(135deg,#ff7a18,#ff3d77)"},
+    {name:"Masala Dosa",      price:179, cat:"Main Course", grad:"linear-gradient(135deg,#11998e,#38ef7d)"},
+    {name:"Dal Makhani",      price:229, cat:"Main Course", grad:"linear-gradient(135deg,#7b1e3b,#d4a017)"},
+    {name:"Cold Coffee",      price:149, cat:"Shakes",      grad:"linear-gradient(135deg,#7c4dff,#00b4db)"},
+    {name:"KitKat Shake",     price:199, cat:"Shakes",      grad:"linear-gradient(135deg,#8e2de2,#ff6a00)"},
+    {name:"Mango Shake",      price:179, cat:"Shakes",      grad:"linear-gradient(135deg,#f9d423,#ff4e50)"}
+  ];
+  var cart = dishes.map(function(){ return 0; });
+  var menuList = document.getElementById("menuList");
+  function renderPhoneMenu(cat){
+    menuList.innerHTML = "";
+    var shown = 0;
+    dishes.forEach(function(d, i){
+      if (d.cat !== cat) return;
+      var row = document.createElement("div");
+      row.className = "mi";
+      row.style.animationDelay = (shown++ * 70) + "ms";
+      row.innerHTML =
+        '<div class="mi-thumb" style="background:'+d.grad+'">'+d.name[0]+'</div>' +
+        '<div class="mi-info"><div class="mi-name"><span class="veg"></span>'+d.name+'</div>' +
+        '<div class="mi-price">₹'+d.price+'</div></div>' +
+        '<span class="qty" id="qty'+i+'">'+(cart[i] ? "×" + cart[i] : "")+'</span>' +
+        '<button class="add-btn" type="button" aria-label="Add '+d.name+'">+</button>';
+      row.querySelector(".add-btn").addEventListener("click", function(ev){
+        cart[i]++;
+        var qty = document.getElementById("qty"+i);
+        qty.textContent = "×" + cart[i];
+        qty.classList.remove("pop"); void qty.offsetWidth; qty.classList.add("pop");
+        flyToCart(ev.currentTarget, d);
+        renderCart(true);
+      });
+      menuList.appendChild(row);
+    });
+  }
+  window.__renderPhoneMenu = renderPhoneMenu;
+  renderPhoneMenu("Fast Food");
+  var cartBar = document.getElementById("cartBar");
+  function cartTotals(){
+    var items = 0, total = 0;
+    cart.forEach(function(q, i){ items += q; total += q * dishes[i].price; });
+    return {items:items, total:total};
+  }
+  /* Moving in Arcs + Anticipation: the dish winds up, arcs over, squashes into the cart */
+  function flyToCart(btn, dish){
+    if (!window.gsap || reduced) return;
+    var phone = document.getElementById("heroPhone");
+    var pr = phone.getBoundingClientRect(), br = btn.getBoundingClientRect(), cr = cartBar.getBoundingClientRect();
+    var dot = document.createElement("div");
+    dot.className = "fly-dot";
+    dot.style.background = dish.grad;
+    dot.textContent = dish.name[0];
+    dot.style.left = (br.left - pr.left + br.width / 2 - 9) + "px";
+    dot.style.top = (br.top - pr.top + br.height / 2 - 9) + "px";
+    phone.appendChild(dot);
+    var dx = (cr.left - pr.left + 34) - (br.left - pr.left + br.width / 2);
+    var dy = (cr.top - pr.top + cr.height / 2) - (br.top - pr.top + br.height / 2);
+    var tl = gsap.timeline({onComplete:function(){ dot.remove(); }});
+    tl.to(dot, {scale:0.72, y:5, duration:0.1, ease:"power2.in"})                 /* anticipation dip */
+      .to(dot, {x:dx, duration:0.52, ease:"power1.inOut"}, "arc")                 /* slow in / slow out */
+      .to(dot, {y:dy - Math.abs(dx) * 0.55 - 46, scale:1.12, rotate:24, duration:0.26, ease:"power2.out"}, "arc")
+      .to(dot, {y:dy, scaleX:1.3, scaleY:0.66, rotate:0, duration:0.26, ease:"power2.in"}, "arc+=0.26") /* stretch down, squash on land */
+      .to(dot, {scale:0.2, opacity:0, duration:0.14, ease:"power2.in"});
+  }
+  function renderCart(bump){
+    var t = cartTotals();
+    document.getElementById("cartCount").textContent = t.items + (t.items === 1 ? " item" : " items");
+    var total = document.getElementById("cartTotal");
+    total.textContent = "₹" + t.total.toLocaleString("en-IN");
+    if (bump && !reduced){
+      /* cart receives the hit a beat after the arc lands: squash, stretch, settle */
+      total.classList.remove("bump"); void total.offsetWidth;
+      setTimeout(function(){ total.classList.add("bump"); }, 380);
+      if (window.gsap)
+        gsap.timeline({delay:0.38})
+          .to(cartBar, {scaleX:1.025, scaleY:0.92, duration:0.09, ease:"power2.in"})
+          .to(cartBar, {scaleX:0.99, scaleY:1.045, duration:0.16, ease:"power2.out"})
+          .to(cartBar, {scaleX:1, scaleY:1, duration:0.5, ease:"elastic.out(1, 0.45)"});
+    }
+  }
+  cartBar.addEventListener("click", function(){
+    var t = cartTotals();
+    if (!t.items){
+      /* Exaggerated Feedback: a proper head-shake "nope", poses held a beat */
+      if (window.gsap && !reduced)
+        gsap.timeline()
+          .to(cartBar, {x:-9, rotate:-1.4, duration:0.07, ease:"power2.out"})
+          .to(cartBar, {x:8, rotate:1.2, duration:0.09, ease:"power1.inOut"})
+          .to(cartBar, {x:-6, rotate:-0.8, duration:0.09, ease:"power1.inOut"})
+          .to(cartBar, {x:0, rotate:0, duration:0.4, ease:"elastic.out(1, 0.4)"});
+      document.getElementById("cartCount").textContent = "Add something first";
+      return;
+    }
+    /* Anticipation: cart crouches, then the success screen springs in */
+    var show = function(){
+      document.getElementById("doneText").innerHTML =
+        (t.items === 1 ? "1 item" : t.items + " items") + " · ₹" + t.total.toLocaleString("en-IN") + " — sent to the kitchen, Table 5.<br>Sit back, your food is on its way.";
+      document.getElementById("orderDone").classList.add("show");
+      burstDots();
+      /* Follow Through: kitchen chip reacts late, like it just heard the bell */
+      setTimeout(function(){
+        document.getElementById("kitchenChip").innerHTML =
+          "Kitchen: new order!<small>Table 5 · " + (t.items === 1 ? "1 item" : t.items + " items") + " · ₹" + t.total.toLocaleString("en-IN") + "</small>";
+        var chip = document.querySelector(".chip-kitchen");
+        chip.classList.remove("alert"); void chip.offsetWidth; chip.classList.add("alert");
+      }, reduced ? 0 : 520);
+    };
+    /* Split Confirm: the bar splits into Cancel / Confirm before anything is sent */
+    if (window.__splitConfirm){ window.__splitConfirm(t, show); return; }
+    if (window.gsap && !reduced){
+      gsap.timeline()
+        .to(cartBar, {scaleX:1.03, scaleY:0.9, y:3, duration:0.12, ease:"power2.in"})
+        .to(cartBar, {scaleX:0.985, scaleY:1.05, y:-4, duration:0.14, ease:"power2.out"})
+        .to(cartBar, {scaleX:1, scaleY:1, y:0, duration:0.3, ease:"elastic.out(1, 0.5)"})
+        .add(show, 0.24);
+    } else show();
+  });
+  /* Secondary Action: coloured dots burst out in arcs behind the tick */
+  function burstDots(){
+    if (!window.gsap || reduced) return;
+    var host = document.getElementById("orderDone");
+    var cols = ["#ff7a18","#ff3d77","#7c4dff","#25d366","#ffd200","#00b4db"];
+    for (var k = 0; k < 14; k++){
+      var d = document.createElement("span");
+      d.className = "burst-dot";
+      d.style.background = cols[k % cols.length];
+      d.style.left = "50%"; d.style.top = "38%";
+      host.appendChild(d);
+      var ang = (k / 14) * Math.PI * 2 + Math.random() * 0.4;
+      var dist = 74 + Math.random() * 66;
+      gsap.timeline({onComplete:(function(el){ return function(){ el.remove(); }; })(d)})
+        .to(d, {x:Math.cos(ang) * dist, duration:0.72, ease:"power2.out"}, 0)
+        .to(d, {y:Math.sin(ang) * dist - 34, duration:0.34, ease:"power2.out"}, 0)   /* arc up… */
+        .to(d, {y:Math.sin(ang) * dist + 46, opacity:0, scale:0.4, duration:0.42, ease:"power2.in"}, 0.34); /* …gravity takes it */
+    }
+  }
+  document.getElementById("orderAgain").addEventListener("click", function(){
+    document.getElementById("orderDone").classList.remove("show");
+    cart = dishes.map(function(){ return 0; });
+    dishes.forEach(function(_, i){
+      var q = document.getElementById("qty"+i);
+      if (q) q.textContent = "";
+    });
+    renderCart(false);
+  });
+  renderCart(false);
+
+  /* ---------- Designs grid ---------- */
+  var designs = [
+    {n:1,  name:"Colourful Street Food", grad:"linear-gradient(135deg,#ff7a18,#ff3d77)"},
+    {n:2,  name:"Dark Premium",          grad:"linear-gradient(135deg,#23232b,#8a6d3b)"},
+    {n:3,  name:"Light Fresh",           grad:"linear-gradient(135deg,#38ef7d,#11998e)"},
+    {n:4,  name:"Rajasthani Royal",      grad:"linear-gradient(135deg,#7b1e3b,#d4a017)"},
+    {n:5,  name:"Minimal Modern",        grad:"linear-gradient(135deg,#8e9eab,#3a3a42)"},
+    {n:6,  name:"Neon Night",            grad:"linear-gradient(135deg,#7c4dff,#00e5ff)"},
+    {n:7,  name:"Sunset Cafe",           grad:"linear-gradient(135deg,#ff9966,#ff5e62)"},
+    {n:8,  name:"Ocean Blue",            grad:"linear-gradient(135deg,#00b4db,#0083b0)"},
+    {n:9,  name:"Candy Pink",            grad:"linear-gradient(135deg,#ff9a9e,#fecfef)"},
+    {n:10, name:"Forest Fresh",          grad:"linear-gradient(135deg,#134e5e,#71b280)"},
+    {n:11, name:"Lavender Dream",        grad:"linear-gradient(135deg,#a18cd1,#fbc2eb)"},
+    {n:12, name:"Retro Diner",           grad:"linear-gradient(135deg,#cb2d3e,#ef473a)"},
+    {n:13, name:"ShopStyle Pink",        grad:"linear-gradient(135deg,#ff2e7e,#ff8fb3)", url:"https://buddymenukart.netlify.app/demo-13/", note:"Premium app-style · QR setup included"},
+    {n:14, name:"ShopStyle Teal",        grad:"linear-gradient(135deg,#00897b,#26c6da)", url:"https://buddymenukart.netlify.app/demo-14/", note:"Premium app-style · QR setup included"},
+    {n:15, name:"ShopStyle Royal",       grad:"linear-gradient(135deg,#3b2a8f,#7c4dff 55%,#d4a017)", url:"https://buddymenukart.netlify.app/demo-15/", note:"Premium app-style · QR setup included"}
+  ];
+  var grid = document.getElementById("designGrid");
+  designs.forEach(function(d){
+    var demo = d.url || ("https://aryan112305-collab.github.io/buddies-cafe-demo/demo-" + d.n + "/");
+    var order = WA + encodeURIComponent("Hi, I want Design " + d.n + " (" + d.name + ") for my cafe");
+    var num = (d.n < 10 ? "0" : "") + d.n;
+    var card = document.createElement("article");
+    card.className = "design" + (d.n >= 13 ? " design-premium" : "");
+    card.setAttribute("data-reveal", "");
+    card.innerHTML =
+      (d.n >= 13 ? '<span class="premium-badge">Premium app-style</span>' : '') +
+      '<a class="thumb" href="'+demo+'" target="_blank" rel="noopener" style="background:'+d.grad+'" aria-label="Open live demo of '+d.name+'">' +
+        '<span class="thumb-ui"><b>Buddies Cafe</b><small>Today’s Specials · QR Menu</small></span>' +
+        '<span class="thumb-num">'+num+'</span>' +
+        '<span class="thumb-bars"><i></i><i></i><i></i></span>' +
+      '</a>' +
+      '<div class="design-body">' +
+        '<h3>Design '+d.n+' · '+d.name+'</h3>' +
+        '<div class="design-meta"><span>'+(d.note || "QR menu setup included")+'</span></div>' +
+        '<div class="design-actions">' +
+          '<a class="d-btn d-demo" href="'+demo+'" target="_blank" rel="noopener">Live demo ↗</a>' +
+          '<a class="d-btn d-order" href="'+order+'" target="_blank" rel="noopener">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>' +
+            'Get this design</a>' +
+        '</div>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+
+  /* ---------- Counters ---------- */
+  var counted = new WeakSet();
+  function runCounter(el){
+    if (counted.has(el)) return;
+    counted.add(el);
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (reduced || target === 0){ el.textContent = target.toLocaleString("en-IN"); return; }
+    /* Snappy Timing + Exaggerated Feedback: races past the number, settles back, lands with a squash */
+    var start = null, dur = 1150;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var c = 1.35, q = p - 1;
+      var eased = 1 + (c + 1) * q * q * q + c * q * q;   /* back.out — overshoots */
+      el.textContent = Math.round(target * eased).toLocaleString("en-IN");
+      if (p < 1) requestAnimationFrame(tick);
+      else {
+        el.textContent = target.toLocaleString("en-IN");
+        var b = el.closest("b");
+        if (b){ b.classList.remove("landed"); void b.offsetWidth; b.classList.add("landed"); }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- How-it-works step switching ---------- */
+  var steps = document.querySelectorAll(".step");
+  var screens = document.querySelectorAll(".hscreen");
+  var curStep = 0;
+  function setStep(i){
+    if (i === curStep && screens[i].classList.contains("on")) return;
+    var dir = i > curStep ? 1 : -1;
+    curStep = i;
+    steps.forEach(function(s, j){ s.classList.toggle("on", j === i); });
+    screens.forEach(function(s, j){ s.classList.toggle("on", j === i); });
+    /* the phone itself reacts: a small squash-and-lean toward the new pose */
+    if (window.gsap && !reduced){
+      gsap.timeline()
+        .to(".how-phone", {scaleX:1.015, scaleY:0.982, rotate:dir * 1.1, duration:0.13, ease:"power2.in"})
+        .to(".how-phone", {scaleX:1, scaleY:1, rotate:0, duration:0.65, ease:"elastic.out(1, 0.5)"});
+    }
+  }
+  var stepIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) setStep(parseInt(e.target.getAttribute("data-step"), 10));
+    });
+  }, {rootMargin:"-42% 0px -42% 0px"});
+  steps.forEach(function(s){ stepIO.observe(s); });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll(".faq").forEach(function(faq){
+    var btn = faq.querySelector("button"), body = faq.querySelector(".faq-body");
+    btn.addEventListener("click", function(){
+      var open = faq.classList.contains("open");
+      document.querySelectorAll(".faq.open").forEach(function(o){
+        o.classList.remove("open");
+        o.querySelector(".faq-body").style.maxHeight = "0px";
+      });
+      if (!open){
+        faq.classList.add("open");
+        body.style.maxHeight = body.scrollHeight + "px";
+      }
+    });
+  });
+
+  /* ---------- Smooth Apple-style motion (GSAP) ---------- */
+  if (window.gsap && !reduced){
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* Hero intro — Pose to Pose with Anticipation:
+       each headline word crouches below its mask, shoots past its pose, squashes, settles */
+    var tl = gsap.timeline();
+    gsap.set("h1 .line > span", {transformOrigin:"left bottom"});
+    tl.from(".eyebrow", {scale:0.6, y:14, opacity:0, duration:0.5, ease:"back.out(2.4)"})
+      .fromTo("h1 .line > span",
+        {yPercent:118, rotate:3.5, scaleY:1.14},
+        {keyframes:[
+          {yPercent:-7, rotate:-0.8, scaleY:1.06, duration:0.52, ease:"power3.out"},   /* overshoot pose */
+          {yPercent:2.5, rotate:0.3, scaleY:0.9, scaleX:1.02, duration:0.13, ease:"power2.in"}, /* squash */
+          {yPercent:0, rotate:0, scaleY:1, scaleX:1, duration:0.55, ease:"elastic.out(1, 0.55)"}
+        ], stagger:0.16}, "-=0.18")
+      .from("[data-hero]:not(.eyebrow)", {
+        keyframes:[
+          {y:-7, opacity:1, duration:0.42, ease:"power3.out"},
+          {y:3, scaleY:0.97, duration:0.11, ease:"power2.in"},
+          {y:0, scaleY:1, duration:0.45, ease:"elastic.out(1, 0.5)"}
+        ],
+        startAt:{y:44, opacity:0}, stagger:0.11
+      }, "-=0.75")
+      /* Phone: winds up low and tilted, arcs up past rest, lands with a squash */
+      .fromTo("#heroPhone",
+        {y:96, rotate:5, scale:0.93, opacity:0},
+        {keyframes:[
+          {y:112, rotate:6.5, scale:0.915, opacity:1, duration:0.2, ease:"power2.in"},   /* anticipation */
+          {y:-16, rotate:-1.6, scale:1.012, duration:0.58, ease:"power3.out"},           /* shoot past */
+          {y:4, rotate:0.4, scaleX:1.018, scaleY:0.968, duration:0.13, ease:"power2.in"},/* squash land */
+          {y:0, rotate:0, scaleX:1, scaleY:1, duration:0.7, ease:"elastic.out(1, 0.5)"}
+        ]}, "-=0.85")
+      /* Chips swing in along arcs, trailing the phone (Follow Through) */
+      .fromTo("[data-chip]",
+        {opacity:0, scale:0.7},
+        {keyframes:[
+          {opacity:1, scale:1.08, x:function(i){ return i ? 26 : -26; }, y:-30, rotate:function(i){ return i ? 5 : -5; }, duration:0.42, ease:"power2.out"},
+          {x:0, y:5, scaleX:1.06, scaleY:0.92, rotate:0, duration:0.14, ease:"power2.in"},
+          {y:0, scaleX:1, scaleY:1, scale:1, duration:0.6, ease:"elastic.out(1, 0.45)"}
+        ], stagger:0.18}, "-=0.55");
+
+    /* Floating chips travel in slow arcs — x and y on different clocks (Moving in Arcs) */
+    gsap.to(".chip-qr", {y:-13, duration:2.6, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.7});
+    gsap.to(".chip-qr", {x:7, duration:3.9, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.7});
+    gsap.to(".chip-kitchen", {y:12, duration:3.1, ease:"sine.inOut", yoyo:true, repeat:-1, delay:2});
+    gsap.to(".chip-kitchen", {x:-8, duration:4.4, ease:"sine.inOut", yoyo:true, repeat:-1, delay:2});
+    /* Offer banner breathes as a quiet secondary action */
+    gsap.to(".offer", {scale:1.018, duration:2.8, ease:"sine.inOut", yoyo:true, repeat:-1, delay:1.4});
+
+    /* Hero orbs: very light parallax on scroll */
+    gsap.utils.toArray(".hero .orb").forEach(function(orb, i){
+      gsap.to(orb, {
+        y: (i + 1) * 55, ease:"none",
+        scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:1.4}
+      });
+    });
+
+    /* Phone strikes poses as you scroll away — lean, straighten, lean back (Pose to Pose) */
+    gsap.timeline({scrollTrigger:{trigger:".hero", start:"top top", end:"bottom top", scrub:1.1}})
+      .to("#phoneStage", {y:-22, rotate:-1.4, ease:"sine.inOut", duration:0.45})
+      .to("#phoneStage", {y:-52, rotate:1.1, ease:"sine.inOut", duration:0.55});
+
+    /* Scroll reveals — Snappy Timing, varied by role, never one fade for everything:
+       heads swing in, cards pop past their pose and squash, plans rise slow-in/slow-out */
+    gsap.utils.toArray("[data-reveal]").forEach(function(el, idx){
+      var isCard = el.classList.contains("design") || el.classList.contains("tile") || el.classList.contains("stat");
+      var isPlan = el.classList.contains("plan");
+      var vars;
+      if (isCard){
+        vars = {keyframes:[
+          {y:-9, opacity:1, rotate:idx % 2 ? 0.7 : -0.7, duration:0.44, ease:"power3.out"},
+          {y:3, rotate:0, scaleX:1.012, scaleY:0.982, duration:0.12, ease:"power2.in"},
+          {y:0, scaleX:1, scaleY:1, duration:0.5, ease:"elastic.out(1, 0.5)"}
+        ], startAt:{y:58, opacity:0, scale:0.96}};
+      } else if (isPlan){
+        vars = {keyframes:[
+          {y:-12, opacity:1, duration:0.62, ease:"power2.inOut"},
+          {y:0, duration:0.55, ease:"elastic.out(1, 0.55)"}
+        ], startAt:{y:72, opacity:0}};
+      } else {
+        vars = {keyframes:[
+          {y:-6, x:0, opacity:1, duration:0.5, ease:"power3.out"},
+          {y:0, duration:0.45, ease:"sine.out"}
+        ], startAt:{y:40, x:-22, opacity:0}};
+      }
+      vars.scrollTrigger = {trigger:el, start:"top 90%", once:true};
+      vars.immediateRender = true;
+      vars.clearProps = "transform,opacity";
+      gsap.to(el, vars);
+    });
+
+    /* Section headings: a touch of parallax */
+    gsap.utils.toArray(".sec-head h2, .cta h2").forEach(function(h){
+      gsap.fromTo(h, {y:26}, {
+        y:-14, ease:"none",
+        scrollTrigger:{trigger:h, start:"top bottom", end:"bottom top", scrub:1.3}
+      });
+    });
+
+    /* Counters fire when stats enter */
+    ScrollTrigger.create({
+      trigger:".stats", start:"top 85%", once:true,
+      onEnter:function(){
+        document.querySelectorAll("[data-count]").forEach(runCounter);
+      }
+    });
+
+    /* Phone tilt with Follow Through: phone leads, chips trail behind on slower springs,
+       orbs drift last — and the stage dims its glow so the phone owns the focus (Staging) */
+    if (matchMedia("(pointer:fine)").matches){
+      var stage = document.getElementById("phoneStage");
+      var phone = document.getElementById("heroPhone");
+      var rx = gsap.quickTo(phone, "rotationX", {duration:0.65, ease:"power3.out"});
+      var ry = gsap.quickTo(phone, "rotationY", {duration:0.65, ease:"power3.out"});
+      var chipLag = gsap.utils.toArray("[data-chip]").map(function(chip, i){
+        return {
+          x: gsap.quickTo(chip, "xPercent", {duration:1.15 + i * 0.35, ease:"elastic.out(1, 0.6)"}),
+          r: gsap.quickTo(chip, "rotation", {duration:1.3 + i * 0.35, ease:"elastic.out(1, 0.55)"})
+        };
+      });
+      stage.addEventListener("mousemove", function(e){
+        var r = stage.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        ry(px * 11); rx(-py * 8);
+        chipLag.forEach(function(c, i){ c.x(px * (i ? -14 : 14)); c.r(px * (i ? 4 : -4)); });
+      });
+      stage.addEventListener("mouseleave", function(){
+        rx(0); ry(0);
+        chipLag.forEach(function(c){ c.x(0); c.r(0); });
+      });
+
+      /* Magnetic pull now runs on the spring engine in the smoked-glass layer below. */
+    }
+  } else {
+    /* No GSAP / reduced motion: everything stays visible, counters still run */
+    var cIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ runCounter(e.target); cIO.unobserve(e.target); }
+      });
+    }, {threshold:0.4});
+    document.querySelectorAll("[data-count]").forEach(function(el){ cIO.observe(el); });
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Scroll progress hairline */
+  var bar = document.createElement("div");
+  bar.id = "scrollProgress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  var ticking = false;
+  function progress(){
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(scrollY / max, 1) : 0) + ")";
+    ticking = false;
+  }
+  addEventListener("scroll", function(){
+    if (!ticking){ ticking = true; requestAnimationFrame(progress); }
+  }, {passive:true});
+  progress();
+
+  if (reduced || !matchMedia("(pointer:fine)").matches) return;
+
+  /* Cursor spotlight on glass cards + gentle 3D tilt on design cards */
+  document.querySelectorAll(".stat,.design,.tile,.plan").forEach(function(card){
+    var tilt = card.classList.contains("design");
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", (px * 100) + "%");
+      card.style.setProperty("--my", (py * 100) + "%");
+      if (tilt){
+        card.style.setProperty("--ry", ((px - 0.5) * 7).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * 6).toFixed(2) + "deg");
+      }
+    });
+    card.addEventListener("pointerleave", function(){
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
+
+  /* Ambient glow follows the cursor across the hero */
+  var hero = document.querySelector(".hero");
+  if (hero){
+    hero.addEventListener("pointermove", function(e){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--hx", ((e.clientX - r.left) / r.width * 100) + "%");
+      hero.style.setProperty("--hy", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer:fine)").matches;
+
+  /* ============================================================
+     Spring engine — stiffness + damping, integrated per frame.
+     Every effect below is a spring chasing a target; velocity
+     carries through, so motion overshoots and settles like a
+     physical object instead of easing on a fixed curve.
+     ============================================================ */
+  var springs = new Set(), rafId = 0, lastT = 0;
+  function loop(t){
+    rafId = 0;
+    var dt = Math.min((t - lastT) / 1000 || 0.016, 1 / 30);
+    lastT = t;
+    springs.forEach(function(s){ s.step(dt / 2); s.step(dt / 2); });
+    if (springs.size) rafId = requestAnimationFrame(loop);
+  }
+  function wake(){
+    if (!rafId){ lastT = performance.now(); rafId = requestAnimationFrame(loop); }
+  }
+  function makeSpring(value, stiffness, damping, onUpdate){
+    var s = { x:value, v:0, t:value, k:stiffness, c:damping };
+    s.to = function(target, kick){
+      if (reduced){ s.jump(target); return; }
+      s.t = target;
+      if (kick) s.v += kick;
+      springs.add(s); wake();
+    };
+    s.jump = function(target){
+      s.x = s.t = target; s.v = 0; springs.delete(s); onUpdate(s.x, 0);
+    };
+    s.step = function(dt){
+      var f = -s.k * (s.x - s.t) - s.c * s.v;
+      s.v += f * dt;
+      s.x += s.v * dt;
+      if (Math.abs(s.v) < 0.02 && Math.abs(s.x - s.t) < 0.02){
+        s.x = s.t; s.v = 0; springs.delete(s);
+      }
+      onUpdate(s.x, s.v);
+    };
+    return s;
+  }
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  /* ============================================================
+     Liquid Tabs — the indicator is four springs (x, y, w, h).
+     Because x and width settle at different rates it stretches
+     and squashes on the way, and velocity adds a liquid skew.
+     ============================================================ */
+  var tabApis = [];
+  function liquidTabs(container, onSelect){
+    if (!container) return null;
+    var indicator = container.querySelector(".lt-indicator");
+    var tabs = Array.prototype.slice.call(container.querySelectorAll(".lt-tab"));
+    var state = { x:0, y:0, w:10, h:10, vx:0 };
+    function paint(){
+      var skew = clamp(state.vx * 0.012, -9, 9);
+      indicator.style.width = state.w + "px";
+      indicator.style.height = state.h + "px";
+      indicator.style.transform =
+        "translate(" + state.x + "px," + state.y + "px) skewX(" + skew + "deg)";
+    }
+    var sx = makeSpring(0, 190, 21, function(v, vel){ state.x = v; state.vx = vel; paint(); });
+    var sy = makeSpring(0, 230, 24, function(v){ state.y = v; paint(); });
+    var sw = makeSpring(10, 150, 19, function(v){ state.w = v; paint(); });
+    var sh = makeSpring(10, 230, 24, function(v){ state.h = v; paint(); });
+    var current = container.querySelector(".lt-tab.on") || tabs[0];
+    function moveTo(btn, instant){
+      if (!btn) return;
+      var x = btn.offsetLeft, y = btn.offsetTop, w = btn.offsetWidth, h = btn.offsetHeight;
+      if (instant){ sx.jump(x); sy.jump(y); sw.jump(w); sh.jump(h); }
+      else { sx.to(x); sy.to(y); sw.to(w); sh.to(h); }
+    }
+    function select(btn, fire){
+      tabs.forEach(function(t){
+        var on = t === btn;
+        t.classList.toggle("on", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      current = btn;
+      moveTo(btn, false);
+      if (fire !== false && onSelect) onSelect(btn);
+    }
+    tabs.forEach(function(btn){
+      btn.addEventListener("click", function(){ select(btn); });
+    });
+    container.addEventListener("keydown", function(e){
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next){ e.preventDefault(); next.focus(); select(next); }
+    });
+    var api = {
+      select: select,
+      reposition: function(){ moveTo(current, true); },
+      current: function(){ return current; }
+    };
+    tabApis.push(api);
+    requestAnimationFrame(function(){ moveTo(current, true); });
+    return api;
+  }
+
+  /* Phone menu categories */
+  liquidTabs(document.getElementById("phoneTabs"), function(btn){
+    if (window.__renderPhoneMenu) window.__renderPhoneMenu(btn.getAttribute("data-cat"));
+  });
+
+  /* ============================================================
+     Magnetic Save — a heart on every design card that leans
+     toward the cursor, pops on save, and feeds the Saved tab.
+     ============================================================ */
+  var saved = new Set();
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".design"));
+  var badge = document.getElementById("dockBadge");
+  var savedTab = document.getElementById("savedTab");
+  var designTabsApi = null;
+  var currentFilter = "all";
+
+  function applyFilter(filter){
+    currentFilter = filter;
+    var visible = 0;
+    cards.forEach(function(card, i){
+      var show =
+        filter === "all" ? true :
+        filter === "classic" ? !card.classList.contains("design-premium") :
+        filter === "premium" ? card.classList.contains("design-premium") :
+        saved.has(i);
+      card.classList.toggle("filter-hide", !show);
+      if (show){
+        visible++;
+        if (!reduced && card.animate){
+          card.animate(
+            [{ opacity:0, transform:"translateY(22px) scale(.95)" },
+             { opacity:1, transform:"translateY(-4px) scale(1.015)", offset:0.62 },
+             { opacity:1, transform:"none" }],
+            { duration:520, delay:Math.min(visible, 9) * 45, easing:"cubic-bezier(.22,1,.36,1)", fill:"backwards" }
+          );
+        }
+      }
+    });
+    document.getElementById("designEmpty").classList.toggle("show", visible === 0);
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+  function refreshSavedUI(){
+    badge.textContent = saved.size;
+    badge.classList.toggle("show", saved.size > 0);
+    savedTab.textContent = saved.size ? "Saved · " + saved.size : "Saved";
+    if (designTabsApi) designTabsApi.reposition();
+    if (currentFilter === "saved") applyFilter("saved");
+  }
+
+  cards.forEach(function(card, i){
+    var title = card.querySelector("h3");
+    var name = title ? title.textContent : "this design";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "save-btn";
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Save " + name);
+    btn.innerHTML =
+      '<span class="save-ring" aria-hidden="true"></span>' +
+      '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>';
+    card.appendChild(btn);
+
+    /* magnetic lean toward a nearby cursor */
+    var mx = 0, my = 0, mScale = 1;
+    function paintSave(){
+      btn.style.transform = "translate(" + mx + "px," + my + "px) scale(" + mScale + ")";
+    }
+    var sMx = makeSpring(0, 210, 15, function(v){ mx = v; paintSave(); });
+    var sMy = makeSpring(0, 210, 15, function(v){ my = v; paintSave(); });
+    var sMs = makeSpring(1, 300, 13, function(v){ mScale = v; paintSave(); });
+    if (finePointer && !reduced){
+      card.addEventListener("pointermove", function(e){
+        var r = btn.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        var dist = Math.hypot(dx, dy);
+        if (dist < 120){
+          var pull = (1 - dist / 120) * 0.34;
+          sMx.to(clamp(dx * pull, -11, 11));
+          sMy.to(clamp(dy * pull, -11, 11));
+          sMs.to(1 + (1 - dist / 120) * 0.16);
+        } else { sMx.to(0); sMy.to(0); sMs.to(1); }
+      });
+      card.addEventListener("pointerleave", function(){ sMx.to(0); sMy.to(0); sMs.to(1); });
+    }
+    btn.addEventListener("click", function(){
+      var on = !saved.has(i);
+      if (on) saved.add(i); else saved.delete(i);
+      btn.classList.toggle("saved", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", (on ? "Remove " : "Save ") + name);
+      sMs.to(1, on ? 7.5 : -3.5); /* velocity kick — the pop is the spring settling */
+      if (on && !reduced && btn.animate){
+        btn.querySelector(".save-ring").animate(
+          [{ opacity:0.9, transform:"scale(1)" }, { opacity:0, transform:"scale(1.85)" }],
+          { duration:560, easing:"cubic-bezier(.22,1,.36,1)" }
+        );
+        if (badge.animate)
+          badge.animate(
+            [{ transform:"scale(.4)" }, { transform:"scale(1.45)", offset:0.55 }, { transform:"scale(1)" }],
+            { duration:480, easing:"cubic-bezier(.34,1.56,.64,1)" }
+          );
+      }
+      refreshSavedUI();
+    });
+  });
+
+  designTabsApi = liquidTabs(document.getElementById("designTabs"), function(btn){
+    applyFilter(btn.getAttribute("data-filter"));
+  });
+  document.getElementById("dockSaved").addEventListener("click", function(){
+    document.getElementById("designs").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    if (designTabsApi) designTabsApi.select(savedTab);
+  });
+
+  /* ============================================================
+     Nav liquid pill — springs between links, skews with speed.
+     ============================================================ */
+  (function(){
+    var wrap = document.getElementById("navLinks");
+    var pill = document.getElementById("navPill");
+    if (!wrap || !pill || !finePointer) return;
+    var px = 0, pw = 10, pvx = 0;
+    function paint(){
+      pill.style.width = pw + "px";
+      pill.style.transform = "translateX(" + px + "px) skewX(" + clamp(pvx * 0.01, -8, 8) + "deg)";
+    }
+    var sPx = makeSpring(0, 210, 20, function(v, vel){ px = v; pvx = vel; paint(); });
+    var sPw = makeSpring(10, 170, 19, function(v){ pw = v; paint(); });
+    wrap.querySelectorAll("a").forEach(function(a){
+      function go(){
+        pill.style.opacity = "1";
+        sPx.to(a.offsetLeft);
+        sPw.to(a.offsetWidth);
+      }
+      a.addEventListener("mouseenter", go);
+      a.addEventListener("focus", go);
+    });
+    wrap.addEventListener("mouseleave", function(){ pill.style.opacity = "0"; });
+    wrap.addEventListener("focusout", function(){ pill.style.opacity = "0"; });
+  })();
+
+  /* ============================================================
+     Magnetic buttons — primary actions lean into the cursor
+     and spring home with a wobble when it leaves.
+     ============================================================ */
+  if (finePointer && !reduced){
+    document.querySelectorAll(".btn, .nav-cta, .d-btn").forEach(function(el){
+      var bx = 0, by = 0, bs = 1;
+      function paint(){
+        el.style.transform = "translate(" + bx + "px," + by + "px) scale(" + bs + ")";
+      }
+      var sBx = makeSpring(0, 190, 14, function(v){ bx = v; paint(); });
+      var sBy = makeSpring(0, 190, 14, function(v){ by = v; paint(); });
+      var sBs = makeSpring(1, 320, 15, function(v){ bs = v; paint(); });
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        sBx.to(clamp((e.clientX - r.left - r.width / 2) * 0.24, -14, 14));
+        sBy.to(clamp((e.clientY - r.top - r.height / 2) * 0.36, -9, 9) - 2);
+        sBs.to(1.035);
+      });
+      el.addEventListener("pointerleave", function(){
+        sBx.to(0); sBy.to(0); sBs.to(1);
+      });
+      el.addEventListener("pointerdown", function(){ sBs.to(0.93, -2.2); });
+      el.addEventListener("pointerup", function(){ sBs.to(1.035, 2.6); });
+    });
+  }
+
+  /* ============================================================
+     Reaction Dock — neighbours magnify by distance from the
+     pointer, each on its own spring, like a dock reacting.
+     ============================================================ */
+  (function(){
+    var dock = document.getElementById("dock");
+    if (!dock) return;
+    var items = Array.prototype.slice.call(dock.querySelectorAll(".dock-item"));
+    var springsByItem = items.map(function(item){
+      var scale = 1;
+      return makeSpring(1, 320, 19, function(v){
+        scale = v;
+        item.style.transform = "translateY(" + (-(scale - 1) * 30) + "px) scale(" + scale + ")";
+        item.style.zIndex = scale > 1.05 ? "2" : "1";
+      });
+    });
+    if (finePointer && !reduced){
+      dock.addEventListener("pointermove", function(e){
+        var dr = dock.getBoundingClientRect();
+        var x = e.clientX - dr.left;
+        items.forEach(function(item, i){
+          var centre = item.offsetLeft + item.offsetWidth / 2;
+          var d = Math.abs(x - centre);
+          var target = 1 + 0.52 * Math.exp(-(d * d) / (2 * 52 * 52));
+          springsByItem[i].to(target);
+        });
+      });
+      dock.addEventListener("pointerleave", function(){
+        springsByItem.forEach(function(s){ s.to(1); });
+      });
+    }
+    items.forEach(function(item, i){
+      item.addEventListener("focus", function(){ springsByItem[i].to(1.28); });
+      item.addEventListener("blur", function(){ springsByItem[i].to(1); });
+      item.addEventListener("pointerdown", function(){ springsByItem[i].to(0.92, -3); });
+      item.addEventListener("pointerup", function(){ springsByItem[i].to(finePointer ? 1.4 : 1, 3.4); });
+    });
+  })();
+
+  /* ============================================================
+     Liquid Rating — a gold fill springs across the stars with
+     a meniscus edge; stars pop in sequence as it passes.
+     ============================================================ */
+  var STAR = "M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.1 6.47L12 17.45l-5.8 3.05 1.1-6.47L2.6 9.45l6.5-.95Z";
+  var RATING_WORDS = ["", "Not for me", "Okay", "Good", "Very good", "Love it!"];
+  document.querySelectorAll("[data-rating]").forEach(function(root){
+    var starsEl = root.querySelector(".lr-stars");
+    var label = root.querySelector(".lr-label");
+    var fallback = root.getAttribute("data-default-label") || "Tap a star";
+    var fill = document.createElement("div");
+    fill.className = "lr-fill";
+    fill.setAttribute("aria-hidden", "true");
+    var row = document.createElement("div");
+    row.className = "lr-fill-row";
+    var buttons = [];
+    for (var i = 1; i <= 5; i++){
+      row.innerHTML += '<svg viewBox="0 0 24 24"><path d="' + STAR + '"/></svg>';
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lr-btn";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      b.setAttribute("aria-label", i + (i === 1 ? " star" : " stars"));
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + STAR + '"/></svg>';
+      starsEl.appendChild(b);
+      buttons.push(b);
+    }
+    fill.appendChild(row);
+    starsEl.appendChild(fill);
+
+    var selected = 0;
+    var sFill = makeSpring(0, 130, 13.5, function(v){
+      fill.style.width = clamp(v, 0, 104) + "%";
+    });
+    function preview(v){
+      sFill.to(v * 20);
+      label.textContent = !v ? fallback :
+        (v === selected ? RATING_WORDS[v] + " — thank you!" : RATING_WORDS[v]);
+    }
+    function select(v){
+      selected = v;
+      buttons.forEach(function(b, j){
+        b.setAttribute("aria-checked", j < v ? "true" : "false");
+      });
+      sFill.to(v * 20, 240); /* liquid surge past the mark, then settle */
+      label.textContent = RATING_WORDS[v] + " — thank you!";
+      if (!reduced){
+        buttons.forEach(function(b, j){
+          if (j >= v || !b.animate) return;
+          b.animate(
+            [{ transform:"scale(1)" },
+             { transform:"scale(1.42) rotate(-9deg)", offset:0.45 },
+             { transform:"scale(.92)", offset:0.72 },
+             { transform:"scale(1)" }],
+            { duration:520, delay:j * 55, easing:"cubic-bezier(.34,1.56,.64,1)" }
+          );
+        });
+      }
+    }
+    function valueFromEvent(e){
+      var r = starsEl.getBoundingClientRect();
+      return clamp(Math.ceil(((e.clientX - r.left) / r.width) * 5), 1, 5);
+    }
+    var lastPointerSelect = 0;
+    buttons.forEach(function(b, j){
+      b.addEventListener("click", function(){
+        if (Date.now() - lastPointerSelect < 400) return; /* pointerup already selected */
+        select(j + 1);
+      });
+      b.addEventListener("focus", function(){ preview(j + 1); });
+      b.addEventListener("keydown", function(e){
+        var next = null;
+        if (e.key === "ArrowRight") next = Math.min(j + 1, 4);
+        if (e.key === "ArrowLeft") next = Math.max(j - 1, 0);
+        if (next !== null){ e.preventDefault(); buttons[next].focus(); select(next + 1); }
+      });
+    });
+    var dragging = false;
+    starsEl.addEventListener("pointerdown", function(e){
+      dragging = true;
+      preview(valueFromEvent(e));
+    });
+    starsEl.addEventListener("pointermove", function(e){
+      if (dragging || finePointer) preview(valueFromEvent(e));
+    });
+    starsEl.addEventListener("pointerup", function(e){
+      if (dragging){ dragging = false; lastPointerSelect = Date.now(); select(valueFromEvent(e)); }
+    });
+    starsEl.addEventListener("pointerleave", function(){
+      dragging = false;
+      preview(selected);
+      if (selected) label.textContent = RATING_WORDS[selected] + " — thank you!";
+    });
+  });
+
+  /* ============================================================
+     Split Confirm — Place order splits the cart bar into two
+     halves that spring apart: Cancel / Confirm. Nothing is
+     sent until the confirm half is tapped.
+     ============================================================ */
+  (function(){
+    var cartBar = document.getElementById("cartBar");
+    var split = document.getElementById("splitConfirm");
+    var cancel = document.getElementById("splitCancel");
+    var yes = document.getElementById("splitYes");
+    var totalEl = document.getElementById("splitTotal");
+    if (!cartBar || !split) return;
+    var lx = 0, rx = 0;
+    function paint(){
+      cancel.style.transform = "translateX(" + lx + "px) rotate(" + (lx * 0.06) + "deg)";
+      yes.style.transform = "translateX(" + rx + "px) rotate(" + (rx * 0.06) + "deg)";
+    }
+    var sL = makeSpring(0, 175, 14.5, function(v){ lx = v; paint(); });
+    var sR = makeSpring(0, 175, 14.5, function(v){ rx = v; paint(); });
+    var confirmFn = null;
+    function close(refocus){
+      split.classList.remove("show");
+      split.setAttribute("aria-hidden", "true");
+      cartBar.style.display = "";
+      sL.jump(0); sR.jump(0);
+      if (refocus) cartBar.focus();
+    }
+    window.__splitConfirm = function(totals, onConfirm){
+      confirmFn = onConfirm;
+      totalEl.textContent = "₹" + totals.total.toLocaleString("en-IN") + " · send to kitchen";
+      cartBar.style.display = "none";
+      split.classList.add("show");
+      split.setAttribute("aria-hidden", "false");
+      /* start fused at the centre, kicked outward — they split apart */
+      sL.jump(30); sR.jump(-30);
+      sL.to(0, -260);
+      sR.to(0, 260);
+      yes.focus({ preventScroll:true });
+    };
+    cancel.addEventListener("click", function(){ close(true); });
+    yes.addEventListener("click", function(){
+      var fn = confirmFn;
+      confirmFn = null;
+      close(false);
+      if (fn) fn();
+    });
+  })();
+
+  /* Keep liquid indicators glued to their tabs through resizes and font swaps */
+  var resizeTimer = 0;
+  addEventListener("resize", function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      tabApis.forEach(function(api){ api.reposition(); });
+    }, 90);
+  }, { passive:true });
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){
+      tabApis.forEach(function(api){ api.reposition(); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

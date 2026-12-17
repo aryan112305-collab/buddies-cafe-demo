@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Buddies Cafe — Live Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+    min-height: 100dvh;
+    background:
+      radial-gradient(560px 420px at 88% 62%, rgba(124,58,237,.34), transparent 65%),
+      radial-gradient(520px 420px at 4% 96%, rgba(37,99,235,.26), transparent 65%),
+      radial-gradient(460px 320px at 50% -6%, rgba(236,72,153,.16), transparent 65%),
+      #05050f;
+    display: flex; align-items: center; justify-content: center;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+  button:focus-visible { outline: 2px solid #f472b6; outline-offset: 2px; }
+
+  /* ---------- Phone ---------- */
+  .phone {
+    position: relative;
+    width: min(430px, 100vw);
+    height: 100dvh;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(340px 260px at 92% 78%, rgba(124,58,237,.28), transparent 70%),
+      radial-gradient(300px 240px at 0% 100%, rgba(37,99,235,.20), transparent 70%),
+      linear-gradient(180deg, #17171f 0%, #0c0c15 42%, #0a0a16 100%);
+  }
+  .notch { display: none; }
+  @media (min-width: 560px) {
+    .phone {
+      height: min(932px, calc(100dvh - 36px));
+      border-radius: 46px;
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 8px rgba(255,255,255,.03), 0 0 80px rgba(168,85,247,.18);
+    }
+    .notch {
+      display: block; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      width: 118px; height: 26px; border-radius: 999px; background: #000; z-index: 70;
+    }
+    .scroll { padding-top: 46px !important; }
+    .qr-screen { padding-top: 54px !important; }
+    .kitchen-chip { transform: translateX(34px); }
+  }
+
+  .scroll {
+    flex: 1; overflow-y: auto; overscroll-behavior: contain;
+    padding: 24px 20px 10px;
+    scrollbar-width: none;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ---------- Header ---------- */
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .head h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.6px; line-height: 1.1; }
+  .head p { margin: 5px 0 0; font-size: 15px; color: #9b9bab; font-weight: 500; }
+  .table-chip {
+    flex: none; display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(21,101,52,.42); color: #4ade80;
+    font-size: 15px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; margin-top: 2px;
+  }
+  .table-chip .dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+
+  /* ---------- Offer ---------- */
+  .offer {
+    position: relative; overflow: hidden;
+    margin-top: 24px; border-radius: 28px;
+    padding: 26px 24px 30px;
+    background: linear-gradient(100deg, #ff7a18 0%, #ff2e7e 48%, #8b5cf6 100%);
+    box-shadow: 0 18px 44px rgba(255,46,126,.32);
+  }
+  .offer::before {
+    content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%;
+    right: -70px; top: -110px; background: rgba(255,255,255,.16);
+  }
+  .offer::after {
+    content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%;
+    right: 26px; bottom: -96px; background: rgba(255,255,255,.10);
+  }
+  .offer small {
+    position: relative; z-index: 1; display: block;
+    font-size: 14px; font-weight: 700; letter-spacing: 2.6px; color: rgba(255,255,255,.92);
+  }
+  .offer h2 {
+    position: relative; z-index: 1; margin: 10px 0 0;
+    font-size: clamp(27px, 7.4vw, 32px); font-weight: 800; letter-spacing: -.5px; line-height: 1.15;
+  }
+
+  /* ---------- Categories ---------- */
+  .pills { display: flex; gap: 10px; margin: 22px 0 18px; }
+  .pill {
+    padding: 12px 17px; border-radius: 999px; white-space: nowrap;
+    font-size: 15px; font-weight: 600; color: #c9c9d4;
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09);
+    transition: background .2s, color .2s, transform .15s;
+    min-height: 44px;
+  }
+  .pill:active { transform: scale(.96); }
+  .pill.active { background: #fff; color: #111; border-color: #fff; font-weight: 700; }
+
+  /* ---------- Items ---------- */
+  .item {
+    display: flex; align-items: center; gap: 9px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.085);
+    border-radius: 26px; padding: 13px; margin-bottom: 14px;
+    animation: rise .35s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .tile {
+    flex: none; width: 52px; height: 52px; border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 24px; font-weight: 800; color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 18px rgba(0,0,0,.35);
+  }
+  .info { flex: 1; min-width: 0; }
+  .name-row { display: flex; align-items: center; gap: 9px; }
+  .veg {
+    flex: none; width: 17px; height: 17px; border: 2px solid #22c55e; border-radius: 5px;
+    display: grid; place-items: center;
+  }
+  .veg::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  .name { font-size: 16px; font-weight: 700; letter-spacing: -.2px; line-height: 1.2; }
+  .price { margin-top: 5px; font-size: 16px; color: #a7a7b5; font-weight: 500; }
+  .price .free-tag { color: #4ade80; font-size: 12.5px; font-weight: 700; margin-left: 6px; }
+  /* Quantity stepper: [ − ] ×2 [ + ] — minus is always visible once added */
+  .stepper {
+    flex: none; display: flex; align-items: center; gap: 2px;
+    padding: 3px; border-radius: 17px;
+    background: transparent; border: 1px solid transparent;
+    transition: background .25s, border-color .25s;
+  }
+  .stepper.has-qty { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.12); }
+  .step-btn {
+    flex: none; width: 40px; height: 40px; border-radius: 13px; padding: 0;
+    display: grid; place-items: center; line-height: 1;
+    transition: transform .12s, width .25s, opacity .2s, background .15s;
+  }
+  .step-btn:active { transform: scale(.88); }
+  .minus {
+    width: 0; opacity: 0; pointer-events: none; overflow: hidden;
+    background: rgba(244,63,94,.16); color: #fb7185;
+    font-size: 26px; font-weight: 700;
+  }
+  .stepper.has-qty .minus { width: 38px; opacity: 1; pointer-events: auto; }
+  .minus:active { background: rgba(244,63,94,.32); }
+  .qty-num {
+    width: 0; opacity: 0; overflow: hidden; text-align: center;
+    font-size: 15px; font-weight: 800; color: #4ade80; white-space: nowrap;
+    transition: width .25s, opacity .2s;
+  }
+  .stepper.has-qty .qty-num { width: 26px; opacity: 1; }
+  .qty-num.pop { animation: pop .28s ease; }
+  @keyframes pop { 40% { transform: scale(1.4); } }
+  .plus {
+    background: #fff; color: #111; font-size: 27px; font-weight: 600;
+    box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  }
+
+  /* Flying item clone: uchhal ke cart bar tak */
+  .fly-clone {
+    position: fixed; z-index: 999; pointer-events: none;
+    display: grid; place-items: center;
+    font-weight: 800; color: #fff;
+    box-shadow: 0 16px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4);
+    will-change: transform, opacity;
+  }
+  .float-label {
+    position: fixed; z-index: 999; pointer-events: none;
+    font-size: 16px; font-weight: 800; color: #fb7185;
+    text-shadow: 0 2px 10px rgba(0,0,0,.6);
+    will-change: transform, opacity;
+  }
+
+  /* ---------- Bottom bar + kitchen chip ---------- */
+  .bottom { padding: 4px 20px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; }
+  .cart-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: #fff; color: #111; border-radius: 28px; padding: 13px 13px 13px 15px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  }
+  .cart-icon {
+    position: relative; flex: none; width: 50px; height: 50px; border-radius: 17px;
+    display: grid; place-items: center; color: #fff;
+    background: linear-gradient(140deg, #ff7a18, #ff2e7e 55%, #8b5cf6);
+    box-shadow: 0 10px 22px rgba(255,46,126,.35);
+  }
+  .cart-icon svg { width: 25px; height: 25px; }
+  .cart-icon.wiggle { animation: cartWiggle .5s ease; }
+  @keyframes cartWiggle {
+    20% { transform: rotate(-9deg) scale(1.08); }
+    45% { transform: rotate(8deg) scale(1.1); }
+    70% { transform: rotate(-5deg) scale(1.05); }
+    100% { transform: rotate(0) scale(1); }
+  }
+  .cart-badge {
+    position: absolute; top: -7px; right: -7px;
+    min-width: 23px; height: 23px; padding: 0 6px; border-radius: 999px;
+    background: #111; color: #fff; font-size: 13px; font-weight: 800;
+    display: grid; place-items: center; border: 2px solid #fff;
+  }
+  .cart-badge.pop { animation: pop .35s ease; }
+  .cart-info { flex: 1; min-width: 0; }
+  .cart-bar { transform-origin: center bottom; }
+  .cart-bar.bump { animation: bump .3s ease; }
+  @keyframes bump { 35% { transform: scale(1.018); } }
+  /* Item land hote hi cart uchhalta hai */
+  .cart-bar.bounce { animation: cartBounce .55s cubic-bezier(.28,.84,.42,1); }
+  @keyframes cartBounce {
+    0% { transform: scale(1, 1) translateY(0); }
+    28% { transform: scale(1.045, .9) translateY(4px); }
+    52% { transform: scale(.985, 1.035) translateY(-6px); }
+    74% { transform: scale(1.018, .985) translateY(1px); }
+    100% { transform: scale(1, 1) translateY(0); }
+  }
+  .cart-total.pop { animation: pop .35s ease; }
+  .cart-count.pop { animation: pop .35s ease; }
+  .cart-count { font-size: 14px; color: #7a7a86; font-weight: 600; }
+  .cart-total { font-size: 24px; font-weight: 800; letter-spacing: -.5px; line-height: 1.15; }
+  .cart-save { font-size: 12.5px; font-weight: 700; color: #16a34a; display: none; }
+  .place-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(100deg, #ff7a18, #ff2e7e 52%, #8b5cf6);
+    color: #fff; font-size: 16.5px; font-weight: 700;
+    padding: 16px 19px; border-radius: 999px; min-height: 56px;
+    box-shadow: 0 12px 26px rgba(255,46,126,.35);
+    transition: transform .12s, opacity .2s, filter .2s;
+  }
+  .place-btn:active { transform: scale(.94); }
+  .place-btn:disabled { filter: grayscale(.85); opacity: .45; box-shadow: none; cursor: default; }
+  .place-btn .arrow { font-weight: 800; }
+  .place-spinner {
+    display: none; flex: none; width: 19px; height: 19px; border-radius: 50%;
+    border: 3px solid rgba(255,255,255,.35); border-top-color: #fff;
+  }
+  /* Place order dabate hi: button pulse + gradient sweep + spinner, cart uchhalta hai */
+  .place-btn.placing {
+    filter: none; opacity: 1; cursor: default;
+    background: linear-gradient(100deg, #ff7a18, #ff2e7e 35%, #8b5cf6 65%, #ff2e7e 100%);
+    background-size: 220% 100%;
+    animation: placeSweep .85s linear infinite, placePulse .55s ease-in-out infinite;
+  }
+  .place-btn.placing .place-spinner { display: block; animation: spin .65s linear infinite; }
+  .place-btn.placing .arrow { display: none; }
+  @keyframes placeSweep { from { background-position: 0% 0; } to { background-position: 220% 0; } }
+  @keyframes placePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cart-bar.placing { animation: cartLaunch 1.05s cubic-bezier(.28,.84,.42,1); }
+  @keyframes cartLaunch {
+    0% { transform: scale(1,1) translateY(0); }
+    22% { transform: scale(1.04,.9) translateY(5px); }
+    48% { transform: scale(.99,1.04) translateY(-11px); }
+    70% { transform: scale(1.02,.97) translateY(2px); }
+    100% { transform: scale(1,1) translateY(0); }
+  }
+
+  .kitchen-chip {
+    position: relative; z-index: 5;
+    align-self: flex-end; margin: -13px 2px 0 0;
+    display: flex; align-items: center; gap: 13px; text-align: left;
+    padding: 11px 20px 11px 11px; border-radius: 24px; min-height: 68px;
+    background: linear-gradient(135deg, rgba(99,72,199,.88), rgba(43,38,92,.94));
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 18px 38px rgba(76,29,149,.5);
+    backdrop-filter: blur(10px);
+    transition: transform .15s;
+  }
+  .kitchen-chip:active { scale: .97; }
+  .bell-tile {
+    flex: none; width: 48px; height: 48px; border-radius: 16px;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, #c026d3, #7c3aed);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+  }
+  .bell-tile svg { width: 24px; height: 24px; }
+  .bell-tile.ring { animation: ring .7s ease; }
+  @keyframes ring { 15% { transform: rotate(14deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(8deg); } 75% { transform: rotate(-5deg); } }
+  .kitchen-title { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .kitchen-sub { font-size: 14px; color: #d6d2f2; line-height: 1.3; }
+  .kitchen-badge {
+    position: absolute; top: -7px; right: -5px;
+    min-width: 23px; height: 23px; padding: 0 6px; border-radius: 999px;
+    background: #ff2e63; color: #fff; font-size: 13px; font-weight: 800;
+    display: none; place-items: center; border: 2px solid #17142e;
+  }
+
+  /* ---------- Step 1: QR scan screen ---------- */
+  .qr-screen {
+    position: absolute; inset: 0; z-index: 40; border-radius: inherit;
+    display: flex; flex-direction: column;
+    padding: 26px 22px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:
+      radial-gradient(340px 260px at 92% 78%, rgba(124,58,237,.30), transparent 70%),
+      radial-gradient(300px 240px at 0% 100%, rgba(37,99,235,.22), transparent 70%),
+      radial-gradient(300px 220px at 50% 0%, rgba(236,72,153,.14), transparent 70%),
+      linear-gradient(180deg, #17171f 0%, #0c0c15 42%, #0a0a16 100%);
+    transition: opacity .45s ease, transform .45s ease, visibility 0s;
+  }
+  .qr-screen.done {
+    opacity: 0; transform: translateY(-30px) scale(.985);
+    pointer-events: none; visibility: hidden;
+    transition: opacity .45s ease, transform .45s ease, visibility 0s .45s;
+  }
+  .qr-brand { font-size: 30px; font-weight: 800; letter-spacing: -.6px; line-height: 1.1; }
+  .qr-tagline { margin-top: 5px; font-size: 15px; color: #9b9bab; font-weight: 500; }
+  .qr-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px 0 8px; }
+  .qr-main h2 { margin: 0; font-size: clamp(30px, 8.4vw, 36px); font-weight: 800; letter-spacing: -.6px; line-height: 1.12; }
+  .qr-main > p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.45; color: #b9b9c7; font-weight: 500; max-width: 320px; }
+  .qr-frame { position: relative; margin-top: 26px; padding: 14px; }
+  .qr-frame .corner { position: absolute; width: 34px; height: 34px; border: 4px solid #f472b6; }
+  .corner.tl { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 18px; }
+  .corner.tr { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 18px; }
+  .corner.bl { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 18px; }
+  .corner.br { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 18px; }
+  .qr-card {
+    position: relative; overflow: hidden;
+    width: min(272px, 68vw); aspect-ratio: 1;
+    background: #fff; border-radius: 24px; padding: 18px;
+    box-shadow: 0 24px 54px rgba(0,0,0,.5), 0 0 60px rgba(168,85,247,.25);
+  }
+  .qr-grid { display: grid; grid-template-columns: repeat(25, 1fr); grid-template-rows: repeat(25, 1fr); width: 100%; height: 100%; }
+  .qr-grid span { background: transparent; }
+  .qr-grid span.on { background: #111118; }
+  .scan-line {
+    position: absolute; left: 10px; right: 10px; top: 12px; height: 3px; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #ff2e7e, #8b5cf6, transparent);
+    box-shadow: 0 0 16px rgba(255,46,126,.85);
+    animation: scan 2.6s ease-in-out infinite;
+  }
+  @keyframes scan { 0%,100% { transform: translateY(0); } 50% { transform: translateY(calc(min(272px, 68vw) - 30px)); } }
+  .qr-caption { margin-top: 14px; font-size: 13.5px; font-weight: 700; letter-spacing: 1.6px; color: #9b9bab; }
+  .steps { display: flex; gap: 8px; width: 100%; margin-top: 16px; }
+  .step {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    padding: 13px 4px 11px; border-radius: 18px; text-align: center;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.085);
+    font-size: 12.5px; font-weight: 700; color: #d6d6e2; line-height: 1.25;
+  }
+  .step b {
+    width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(120deg, #ff7a18, #ff2e7e 52%, #8b5cf6);
+    color: #fff; font-size: 13.5px; font-weight: 800;
+  }
+  .scanned-btn {
+    width: min(344px, 100%); min-height: 60px; margin-top: 20px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    background: linear-gradient(100deg, #ff7a18, #ff2e7e 52%, #8b5cf6);
+    color: #fff; font-size: 17.5px; font-weight: 800; border-radius: 999px;
+    box-shadow: 0 14px 30px rgba(255,46,126,.38);
+    transition: transform .12s;
+  }
+  .scanned-btn:active { transform: scale(.97); }
+  .qr-hint { margin: 11px 0 0; text-align: center; font-size: 13.5px; color: #9b9bab; font-weight: 500; }
+  #menuTitle:focus { outline: none; }
+  #bottomBar[inert] { visibility: hidden; }
+
+  /* ---------- Order placed confirmation (customer ke saamne) ---------- */
+  .confirm-screen {
+    position: absolute; inset: 0; z-index: 45; border-radius: inherit;
+    display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none;
+    padding: 26px 22px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:
+      radial-gradient(340px 260px at 92% 78%, rgba(124,58,237,.30), transparent 70%),
+      radial-gradient(300px 240px at 0% 100%, rgba(37,99,235,.22), transparent 70%),
+      radial-gradient(320px 240px at 50% 6%, rgba(34,197,94,.16), transparent 70%),
+      linear-gradient(180deg, #17171f 0%, #0c0c15 42%, #0a0a16 100%);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translateY(26px) scale(.985);
+    transition: opacity .4s ease, transform .4s ease, visibility 0s .4s;
+  }
+  .confirm-screen::-webkit-scrollbar { display: none; }
+  .confirm-screen.show {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+    transition: opacity .4s ease, transform .4s cubic-bezier(.2,.9,.3,1), visibility 0s;
+  }
+  @media (min-width: 560px) { .confirm-screen { padding-top: 54px; } }
+  .confirm-main {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; padding: 20px 0 6px; width: 100%;
+  }
+  .confirm-check {
+    position: relative; width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(140deg, #22c55e, #16a34a);
+    display: grid; place-items: center;
+    box-shadow: 0 22px 48px rgba(34,197,94,.42);
+  }
+  .confirm-screen.show .confirm-check { animation: checkPop .55s cubic-bezier(.2,.9,.3,1.45) both; }
+  @keyframes checkPop { 0% { transform: scale(.4); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  .confirm-check::before, .confirm-check::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid rgba(74,222,128,.55);
+  }
+  .confirm-screen.show .confirm-check::before { animation: ringPulse 1.8s ease-out .25s infinite; }
+  .confirm-screen.show .confirm-check::after { animation: ringPulse 1.8s ease-out .85s infinite; }
+  @keyframes ringPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.75); opacity: 0; } }
+  .confirm-check svg { width: 46px; height: 46px; }
+  .confirm-main h2 { margin: 24px 0 0; font-size: clamp(32px, 8.6vw, 38px); font-weight: 800; letter-spacing: -.6px; line-height: 1.1; }
+  .confirm-eta { margin: 10px 0 0; font-size: 17px; font-weight: 600; color: #b9e7c9; line-height: 1.4; }
+  .confirm-eta b { color: #4ade80; font-weight: 800; }
+  .confirm-card {
+    width: min(344px, 100%); margin-top: 24px; text-align: left;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
+    border-radius: 24px; padding: 16px 18px;
+  }
+  .confirm-card .k-order-title { font-size: 16px; }
+  .kitchen-live-btn {
+    width: min(344px, 100%); min-height: 60px; margin-top: 22px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    background: linear-gradient(100deg, #ff7a18, #ff2e7e 52%, #8b5cf6);
+    color: #fff; font-size: 17.5px; font-weight: 800; border-radius: 999px;
+    box-shadow: 0 14px 30px rgba(255,46,126,.38);
+    transition: transform .12s;
+  }
+  .kitchen-live-btn:active { transform: scale(.97); }
+  .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.7); animation: livePulse 1.6s infinite; }
+  @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.65); } 100% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } }
+  .back-menu-btn {
+    width: min(344px, 100%); min-height: 54px; margin-top: 12px;
+    font-size: 16px; font-weight: 700; color: #d6d6e2; border-radius: 999px;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    transition: transform .12s;
+  }
+  .back-menu-btn:active { transform: scale(.97); }
+  .confetti-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+  .confetti { position: absolute; width: 9px; height: 13px; border-radius: 3px; will-change: transform, opacity; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: absolute; top: 18px; left: 50%; z-index: 60;
+    transform: translate(-50%, -80px); opacity: 0;
+    background: rgba(24,24,36,.94); border: 1px solid rgba(255,255,255,.16);
+    color: #fff; font-size: 14.5px; font-weight: 600;
+    padding: 12px 18px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 14px 34px rgba(0,0,0,.5);
+    transition: transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .3s;
+    pointer-events: none; max-width: calc(100% - 32px); overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  /* ---------- Kitchen sheet (slides up from below) ---------- */
+  .overlay {
+    position: absolute; inset: 0; z-index: 50; border-radius: inherit;
+    background: rgba(3,3,10,.62); backdrop-filter: blur(4px);
+    display: none; align-items: flex-end;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s;
+  }
+  .overlay.open { display: flex; }
+  .overlay.shown { opacity: 1; pointer-events: auto; }
+  .sheet {
+    width: 100%; max-height: 88%; overflow-y: auto; scrollbar-width: none;
+    background: linear-gradient(180deg, #1d1d2b, #12121e);
+    border-top: 1px solid rgba(255,255,255,.14);
+    border-radius: 32px 32px 0 0;
+    padding: 14px 22px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    transform: translateY(46px); transition: transform .32s cubic-bezier(.2,.9,.3,1);
+  }
+  .sheet::-webkit-scrollbar { display: none; }
+  .overlay.shown .sheet { transform: none; }
+  .grab { width: 44px; height: 5px; border-radius: 999px; background: rgba(255,255,255,.22); margin: 0 auto 18px; }
+  .sheet h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
+  .sheet .sub { margin: 5px 0 0; color: #9b9bab; font-size: 14.5px; font-weight: 500; }
+
+  /* Kitchen orders */
+  .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .close-btn {
+    flex: none; width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(255,255,255,.08); color: #fff; font-size: 17px;
+    display: grid; place-items: center;
+  }
+  .empty-kitchen { text-align: center; padding: 34px 10px 22px; color: #9b9bab; }
+  .empty-kitchen .bell-tile { margin: 0 auto 14px; width: 58px; height: 58px; border-radius: 19px; }
+  .empty-kitchen p { margin: 0; font-size: 15.5px; font-weight: 600; }
+  .k-order {
+    margin-top: 16px; background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.09); border-radius: 22px; padding: 16px;
+    animation: rise .35s ease both;
+  }
+  .k-order-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .k-order-title { font-size: 16.5px; font-weight: 800; }
+  .k-order-time { font-size: 13px; color: #9b9bab; font-weight: 600; margin-top: 2px; }
+  .status-pill { flex: none; font-size: 12.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px; }
+  .status-new { background: rgba(255,46,99,.18); color: #fb7185; }
+  .status-preparing { background: rgba(245,158,11,.18); color: #fbbf24; }
+  .status-ready { background: rgba(34,197,94,.18); color: #4ade80; }
+  .status-served { background: rgba(255,255,255,.1); color: #b9b9c7; }
+  .k-lines { margin-top: 10px; }
+  .k-line { display: flex; justify-content: space-between; font-size: 14.5px; padding: 4px 0; color: #e4e4ee; }
+  .k-line .l-qty { color: #4ade80; font-weight: 800; margin-right: 7px; }
+  .k-total { display: flex; justify-content: space-between; margin-top: 9px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,.12); font-weight: 800; font-size: 15.5px; }
+  .k-action {
+    width: 100%; margin-top: 14px; min-height: 50px; border-radius: 999px;
+    background: #fff; color: #111; font-size: 15.5px; font-weight: 800;
+    transition: transform .12s;
+  }
+  .k-action:active { transform: scale(.97); }
+  .k-action.done { background: rgba(255,255,255,.08); color: #9b9bab; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="notch" aria-hidden="true"></div>
+
+  <div class="scroll" id="scrollArea" inert>
+    <header class="head">
+      <div>
+        <h1 id="menuTitle" tabindex="-1">Buddies Cafe</h1>
+        <p>Fresh &middot; Fast &middot; Yours</p>
+      </div>
+      <span class="table-chip"><span class="dot"></span>Table 5</span>
+    </header>
+
+    <section class="offer" aria-label="Today's offer">
+      <small>TODAY&rsquo;S SPECIAL</small>
+      <h2>Buy 1 Get 1 Free Shakes</h2>
+    </section>
+
+    <nav class="pills" id="pills" aria-label="Menu categories"></nav>
+
+    <main id="menu" aria-label="Menu items"></main>
+  </div>
+
+  <div class="bottom" id="bottomBar" inert>
+    <div class="cart-bar" id="cartBar">
+      <div class="cart-icon" id="cartIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-badge" id="cartBadge">4</span>
+      </div>
+      <div class="cart-info">
+        <div class="cart-count" id="cartCount">4 items</div>
+        <div class="cart-total" id="cartTotal">&#8377;706</div>
+        <div class="cart-save" id="cartSave"></div>
+      </div>
+      <button class="place-btn" id="placeBtn" type="button">
+        <span class="place-spinner" aria-hidden="true"></span>
+        <span id="placeLabel">Place order</span><span class="arrow">&rarr;</span>
+      </button>
+    </div>
+
+    <button class="kitchen-chip" id="kitchenChip" type="button" aria-label="Open kitchen screen">
+      <span class="bell-tile" id="bellTile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </span>
+      <span>
+        <span class="kitchen-title">Kitchen screen</span><br>
+        <span class="kitchen-sub" id="kitchenSub" aria-live="polite">Waiting for orders&hellip;</span>
+      </span>
+      <span class="kitchen-badge" id="kitchenBadge">0</span>
+    </button>
+  </div>
+
+  <!-- Step 1: scan the table QR code -->
+  <section class="qr-screen" id="qrScreen" aria-label="Scan the QR code">
+    <header class="head">
+      <div>
+        <div class="qr-brand">Buddies Cafe</div>
+        <div class="qr-tagline">Fresh &middot; Fast &middot; Yours</div>
+      </div>
+      <span class="table-chip"><span class="dot"></span>Table 5</span>
+    </header>
+
+    <div class="qr-main">
+      <h2>Scan the QR code</h2>
+      <p>Point your phone camera at the QR code on your table. The menu opens right here &mdash; no app, no waiting for a waiter.</p>
+
+      <div class="qr-frame" aria-hidden="true">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="qr-card">
+          <div class="qr-grid" id="qrGrid"></div>
+          <div class="scan-line"></div>
+        </div>
+      </div>
+      <div class="qr-caption">TABLE 5 &middot; BUDDIES CAFE</div>
+
+      <button class="scanned-btn" id="scannedBtn" type="button">
+        <span>QR code scanned</span><span aria-hidden="true">&rarr;</span>
+      </button>
+      <p class="qr-hint">Tap this after scanning &mdash; the Table 5 menu will open.</p>
+    </div>
+
+    <div class="steps" aria-label="How it works">
+      <div class="step"><b>1</b>Scan the QR code</div>
+      <div class="step"><b>2</b>Order from the menu</div>
+      <div class="step"><b>3</b>Kitchen gets your order</div>
+    </div>
+  </section>
+
+  <!-- Order placed: confirmation first, kitchen opens only from the button -->
+  <section class="confirm-screen" id="confirmScreen" aria-label="Order placed confirmation" aria-hidden="true">
+    <div class="confetti-box" id="confettiBox" aria-hidden="true"></div>
+    <header class="head">
+      <div>
+        <div class="qr-brand">Buddies Cafe</div>
+        <div class="qr-tagline">Fresh &middot; Fast &middot; Yours</div>
+      </div>
+      <span class="table-chip"><span class="dot"></span>Table 5</span>
+    </header>
+
+    <div class="confirm-main">
+      <div class="confirm-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <h2>Order placed!</h2>
+      <p class="confirm-eta">Your order will arrive in <b>15 minutes</b>.</p>
+
+      <div class="confirm-card">
+        <div class="k-order-title" id="confirmTitle">Order #101 &middot; Table 5</div>
+        <div class="k-lines" id="confirmLines"></div>
+        <div class="k-total"><span>Total</span><span id="confirmTotal">&#8377;0</span></div>
+      </div>
+
+      <button class="kitchen-live-btn" id="confirmKitchenBtn" type="button">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Kitchen Live Screen</span><span aria-hidden="true">&rarr;</span>
+      </button>
+      <button class="back-menu-btn" id="confirmBackBtn" type="button">Back to menu</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Kitchen screen — opens from the Kitchen Live Screen button / kitchen chip -->
+  <div class="overlay" id="kitchenOverlay" role="dialog" aria-modal="true" aria-label="Kitchen screen">
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="sheet-head">
+        <div>
+          <h3>Kitchen screen</h3>
+          <p class="sub" id="kitchenSheetSub">Live orders from the tables</p>
+        </div>
+        <button class="close-btn" id="kitchenClose" type="button" aria-label="Close kitchen screen">&#10005;</button>
+      </div>
+      <div id="kitchenOrders"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var MENU = [
+    // Fast Food — exactly as in the screenshot, one of each already added
+    { id: "paneer-tikka", name: "Paneer Tikka", price: 249, cat: "fast", letter: "P", grad: "linear-gradient(140deg,#ff8a3d,#ff3d68)" },
+    { id: "cold-coffee",  name: "Cold Coffee",  price: 149, cat: "fast", letter: "C", grad: "linear-gradient(140deg,#7c5cff,#0ea5e9)" },
+    { id: "veg-burger",   name: "Veg Burger",   price: 129, cat: "fast", letter: "V", grad: "linear-gradient(140deg,#f59e0b,#facc15)" },
+    { id: "masala-dosa",  name: "Masala Dosa",  price: 179, cat: "fast", letter: "M", grad: "linear-gradient(140deg,#10b981,#2dd4bf)" },
+    { id: "french-fries", name: "French Fries", price: 99,  cat: "fast", letter: "F", grad: "linear-gradient(140deg,#f59e0b,#ef4444)" },
+    { id: "cheese-maggi", name: "Cheese Maggi", price: 119, cat: "fast", letter: "C", grad: "linear-gradient(140deg,#fb923c,#facc15)" },
+    { id: "veg-momos",    name: "Veg Momos",    price: 139, cat: "fast", letter: "V", grad: "linear-gradient(140deg,#06b6d4,#3b82f6)" },
+    { id: "hakka-noodles",name: "Hakka Noodles",price: 169, cat: "fast", letter: "H", grad: "linear-gradient(140deg,#a855f7,#ec4899)" },
+    // Main Course
+    { id: "paneer-butter", name: "Paneer Butter Masala", price: 279, cat: "main", letter: "P", grad: "linear-gradient(140deg,#ff8a3d,#ff3d68)" },
+    { id: "dal-tadka",     name: "Dal Tadka",            price: 219, cat: "main", letter: "D", grad: "linear-gradient(140deg,#f59e0b,#f97316)" },
+    { id: "veg-biryani",   name: "Veg Biryani",          price: 229, cat: "main", letter: "V", grad: "linear-gradient(140deg,#10b981,#84cc16)" },
+    { id: "butter-naan",   name: "Butter Naan",          price: 49,  cat: "main", letter: "B", grad: "linear-gradient(140deg,#facc15,#fb923c)" },
+    { id: "kadhai-paneer", name: "Kadhai Paneer",        price: 269, cat: "main", letter: "K", grad: "linear-gradient(140deg,#ef4444,#f97316)" },
+    { id: "mix-veg",       name: "Mix Veg",              price: 209, cat: "main", letter: "M", grad: "linear-gradient(140deg,#22c55e,#eab308)" },
+    { id: "jeera-rice",    name: "Jeera Rice",           price: 169, cat: "main", letter: "J", grad: "linear-gradient(140deg,#eab308,#84cc16)" },
+    { id: "aloo-gobi",     name: "Aloo Gobi",            price: 199, cat: "main", letter: "A", grad: "linear-gradient(140deg,#f97316,#a16207)" },
+    // Shakes — Buy 1 Get 1 Free
+    { id: "mango-shake",      name: "Mango Shake",      price: 169, cat: "shakes", letter: "M", grad: "linear-gradient(140deg,#f59e0b,#facc15)", shake: true },
+    { id: "kitkat-shake",     name: "KitKat Shake",     price: 199, cat: "shakes", letter: "K", grad: "linear-gradient(140deg,#b45309,#78350f)", shake: true },
+    { id: "oreo-shake",       name: "Oreo Shake",       price: 189, cat: "shakes", letter: "O", grad: "linear-gradient(140deg,#6366f1,#312e81)", shake: true },
+    { id: "strawberry-shake", name: "Strawberry Shake", price: 179, cat: "shakes", letter: "S", grad: "linear-gradient(140deg,#ec4899,#f43f5e)", shake: true },
+    { id: "chocolate-shake",  name: "Chocolate Shake",  price: 189, cat: "shakes", letter: "C", grad: "linear-gradient(140deg,#92400e,#451a03)", shake: true },
+    { id: "banana-shake",     name: "Banana Shake",     price: 149, cat: "shakes", letter: "B", grad: "linear-gradient(140deg,#fde047,#f59e0b)", shake: true },
+    { id: "vanilla-shake",    name: "Vanilla Shake",    price: 159, cat: "shakes", letter: "V", grad: "linear-gradient(140deg,#38bdf8,#818cf8)", shake: true }
+  ];
+
+  var CATEGORIES = [
+    { id: "fast",   label: "Fast Food" },
+    { id: "main",   label: "Main Course" },
+    { id: "shakes", label: "Shakes" }
+  ];
+
+  var cart = { "paneer-tikka": 1, "cold-coffee": 1, "veg-burger": 1, "masala-dosa": 1 };
+  var activeCat = "fast";
+  var orders = [];
+  var nextOrderNo = 101;
+  var placing = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var menuEl = $("menu"), pillsEl = $("pills");
+
+  function itemById(id) {
+    for (var i = 0; i < MENU.length; i++) if (MENU[i].id === id) return MENU[i];
+    return null;
+  }
+  function rupee(n) { return "\u20B9" + n.toLocaleString("en-IN"); }
+
+  function cartTotals() {
+    var count = 0, subtotal = 0, shakePrices = [];
+    Object.keys(cart).forEach(function (id) {
+      var q = cart[id]; if (!q) return;
+      var it = itemById(id);
+      count += q; subtotal += it.price * q;
+      if (it.shake) for (var i = 0; i < q; i++) shakePrices.push(it.price);
+    });
+    // Buy 1 Get 1 Free on shakes: in every pair, the cheaper one is free.
+    shakePrices.sort(function (a, b) { return b - a; });
+    var savings = 0;
+    for (var i = 1; i < shakePrices.length; i += 2) savings += shakePrices[i];
+    return { count: count, subtotal: subtotal, savings: savings, total: subtotal - savings };
+  }
+
+  /* ---------- Step 1: QR scan screen ---------- */
+  function drawQr() {
+    var N = 25, seed = 112305;
+    function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function finder(x, y, fx, fy) {
+      var dx = x - fx, dy = y - fy;
+      if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return -1;
+      var edge = dx === 0 || dy === 0 || dx === 6 || dy === 6;
+      var core = dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4;
+      return edge || core ? 1 : 0;
+    }
+    var grid = $("qrGrid"), frag = document.createDocumentFragment();
+    for (var y = 0; y < N; y++) {
+      for (var x = 0; x < N; x++) {
+        var on;
+        var f = Math.max(finder(x, y, 0, 0), finder(x, y, N - 7, 0), finder(x, y, 0, N - 7));
+        if (f >= 0) on = f === 1;
+        else if ((x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8)) on = false; // quiet separators
+        else if (x === 6 || y === 6) on = (x + y) % 2 === 0; // timing pattern
+        else if (Math.abs(x - 18) <= 2 && Math.abs(y - 18) <= 2) {
+          var d = Math.max(Math.abs(x - 18), Math.abs(y - 18));
+          on = d === 2 || d === 0; // alignment pattern
+        } else on = rand() < 0.46;
+        var cell = document.createElement("span");
+        if (on) cell.className = "on";
+        frag.appendChild(cell);
+      }
+    }
+    grid.appendChild(frag);
+  }
+
+  $("scannedBtn").addEventListener("click", function () {
+    var screen = $("qrScreen");
+    if (screen.classList.contains("done")) return;
+    screen.classList.add("done");
+    screen.setAttribute("aria-hidden", "true");
+    $("scrollArea").removeAttribute("inert");
+    $("bottomBar").removeAttribute("inert");
+    ding();
+    if (navigator.vibrate) navigator.vibrate(40);
+    $("menuTitle").focus({ preventScroll: true });
+  });
+
+  /* ---------- Render: categories ---------- */
+  function renderPills() {
+    pillsEl.innerHTML = "";
+    CATEGORIES.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (c.id === activeCat ? " active" : "");
+      b.textContent = c.label;
+      b.setAttribute("aria-pressed", c.id === activeCat ? "true" : "false");
+      b.addEventListener("click", function () {
+        if (activeCat === c.id) return;
+        activeCat = c.id;
+        renderPills(); renderMenu();
+      });
+      pillsEl.appendChild(b);
+    });
+  }
+
+  /* ---------- Render: menu ---------- */
+  function renderMenu() {
+    menuEl.innerHTML = "";
+    MENU.filter(function (it) { return it.cat === activeCat; }).forEach(function (it, idx) {
+      var q = cart[it.id] || 0;
+      var card = document.createElement("article");
+      card.className = "item";
+      card.style.animationDelay = (idx * 45) + "ms";
+
+      var tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.background = it.grad;
+      tile.textContent = it.letter;
+      tile.setAttribute("aria-hidden", "true");
+
+      var info = document.createElement("div");
+      info.className = "info";
+      var nameRow = document.createElement("div");
+      nameRow.className = "name-row";
+      var veg = document.createElement("span");
+      veg.className = "veg"; veg.title = "Veg"; veg.setAttribute("aria-label", "Veg");
+      var name = document.createElement("span");
+      name.className = "name"; name.textContent = it.name;
+      nameRow.appendChild(veg); nameRow.appendChild(name);
+      var price = document.createElement("div");
+      price.className = "price";
+      price.textContent = rupee(it.price);
+      if (it.shake) {
+        var tag = document.createElement("span");
+        tag.className = "free-tag"; tag.textContent = "Buy 1 Get 1 Free";
+        price.appendChild(tag);
+      }
+      info.appendChild(nameRow); info.appendChild(price);
+
+      var stepper = document.createElement("div");
+      stepper.className = "stepper" + (q ? " has-qty" : "");
+
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "step-btn minus";
+      minus.textContent = "\u2212";
+      minus.setAttribute("aria-label", "Remove one " + it.name);
+      minus.setAttribute("aria-hidden", q ? "false" : "true");
+      minus.tabIndex = q ? 0 : -1;
+
+      var qtyNum = document.createElement("span");
+      qtyNum.className = "qty-num";
+      qtyNum.textContent = "\u00D7" + q;
+      qtyNum.setAttribute("aria-label", q + " " + it.name + " in order");
+      qtyNum.setAttribute("aria-hidden", q ? "false" : "true");
+
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "step-btn plus";
+      plus.textContent = "+";
+      plus.setAttribute("aria-label", "Add one " + it.name);
+
+      var els = { stepper: stepper, minus: minus, qtyNum: qtyNum, tile: tile };
+      minus.addEventListener("click", function () { changeQty(it.id, -1, els); });
+      plus.addEventListener("click", function () { changeQty(it.id, 1, els); });
+
+      stepper.appendChild(minus); stepper.appendChild(qtyNum); stepper.appendChild(plus);
+      card.appendChild(tile); card.appendChild(info);
+      card.appendChild(stepper);
+      menuEl.appendChild(card);
+    });
+  }
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* Item ki tile uchhal ke neeche cart bar me jaati hai, phir cart bounce karta hai */
+  function flyToCart(tile, item, onLand) {
+    if (reducedMotion.matches || !tile || !tile.animate) { onLand(); return; }
+    var from = tile.getBoundingClientRect();
+    var bar = $("cartIcon").getBoundingClientRect();
+    var clone = document.createElement("div");
+    clone.className = "fly-clone";
+    clone.textContent = item.letter;
+    clone.style.background = item.grad;
+    clone.style.left = from.left + "px";
+    clone.style.top = from.top + "px";
+    clone.style.width = from.width + "px";
+    clone.style.height = from.height + "px";
+    clone.style.borderRadius = "16px";
+    clone.style.fontSize = "24px";
+    document.body.appendChild(clone);
+
+    // Land seedha neeche wale cart icon ke andar
+    var targetX = bar.left + bar.width / 2, targetY = bar.top + bar.height / 2;
+    var dx = targetX - (from.left + from.width / 2);
+    var dy = targetY - (from.top + from.height / 2);
+
+    var anim = clone.animate([
+      { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1, offset: 0 },
+      { transform: "translate(" + (dx * 0.22) + "px," + (dy * 0.05 - 96) + "px) scale(1.12) rotate(-9deg)", opacity: 1, offset: 0.32 },
+      { transform: "translate(" + (dx * 0.62) + "px," + (dy * 0.45 - 58) + "px) scale(0.82) rotate(7deg)", opacity: 1, offset: 0.62 },
+      { transform: "translate(" + (dx * 0.92) + "px," + (dy * 0.92 - 10) + "px) scale(0.5) rotate(2deg)", opacity: 0.95, offset: 0.88 },
+      { transform: "translate(" + dx + "px," + dy + "px) scale(0.28) rotate(0deg)", opacity: 0.55, offset: 1 }
+    ], { duration: 720, easing: "cubic-bezier(.3,.7,.4,1)", fill: "forwards" });
+
+    var landed = false;
+    function land() {
+      if (landed) return;
+      landed = true;
+      clone.remove();
+      onLand();
+    }
+    anim.onfinish = land;
+    setTimeout(land, 900); // safety: cart kabhi atke nahi
+  }
+
+  /* Minus dabane par chhota sa "\u22121" upar udta hai */
+  function floatMinus(fromEl) {
+    if (reducedMotion.matches || !fromEl || !fromEl.animate) return;
+    var r = fromEl.getBoundingClientRect();
+    var label = document.createElement("div");
+    label.className = "float-label";
+    label.textContent = "\u22121";
+    label.style.left = (r.left + r.width / 2 - 10) + "px";
+    label.style.top = (r.top - 6) + "px";
+    document.body.appendChild(label);
+    var anim = label.animate([
+      { transform: "translateY(0) scale(1)", opacity: 1 },
+      { transform: "translateY(-34px) scale(1.15)", opacity: 0 }
+    ], { duration: 560, easing: "ease-out", fill: "forwards" });
+    anim.onfinish = function () { label.remove(); };
+    setTimeout(function () { label.remove(); }, 800);
+  }
+
+  function changeQty(id, delta, els) {
+    var q = Math.max(0, (cart[id] || 0) + delta);
+    cart[id] = q;
+    var it = itemById(id);
+    if (els) {
+      els.qtyNum.textContent = "\u00D7" + q;
+      els.qtyNum.setAttribute("aria-label", q + " " + it.name + " in order");
+      els.qtyNum.setAttribute("aria-hidden", q ? "false" : "true");
+      els.stepper.classList.toggle("has-qty", q > 0);
+      els.minus.setAttribute("aria-hidden", q ? "false" : "true");
+      els.minus.tabIndex = q ? 0 : -1;
+      els.qtyNum.classList.remove("pop"); void els.qtyNum.offsetWidth; els.qtyNum.classList.add("pop");
+    }
+    if (delta > 0) {
+      // Pehle item uchhal ke cart tak, land hote hi total badlega + cart bounce karega
+      flyToCart(els && els.tile, it, function () { updateCartBar("bounce"); });
+      if (navigator.vibrate) navigator.vibrate(25);
+    } else {
+      floatMinus(els && els.minus);
+      updateCartBar("bump");
+    }
+  }
+
+  /* ---------- Render: bottom bar ---------- */
+  function updateCartBar(bump) {
+    var t = cartTotals();
+    $("cartCount").textContent = t.count + (t.count === 1 ? " item" : " items");
+    $("cartTotal").textContent = rupee(t.total);
+    $("cartBadge").textContent = t.count;
+    var save = $("cartSave");
+    if (t.savings > 0) {
+      save.style.display = "block";
+      save.textContent = "You save " + rupee(t.savings) + " (BOGO shakes)";
+    } else {
+      save.style.display = "none";
+    }
+    $("placeBtn").disabled = t.count === 0 || placing;
+    if (bump) {
+      var bar = $("cartBar");
+      var cls = bump === "bounce" ? "bounce" : "bump";
+      bar.classList.remove("bump", "bounce"); void bar.offsetWidth; bar.classList.add(cls);
+      if (cls === "bounce") {
+        ["cartTotal", "cartCount", "cartBadge"].forEach(function (cid) {
+          var el = $(cid);
+          el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+        });
+        var icon = $("cartIcon");
+        icon.classList.remove("wiggle"); void icon.offsetWidth; icon.classList.add("wiggle");
+      }
+    }
+  }
+
+  /* ---------- Toast ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------- Kitchen chip ---------- */
+  var STATUS_LABEL = { "new": "New order", "preparing": "Preparing", "ready": "Ready to serve", "served": "Served" };
+  function updateKitchenChip(ring) {
+    var active = orders.filter(function (o) { return o.status !== "served"; });
+    var sub = $("kitchenSub"), badge = $("kitchenBadge");
+    if (!active.length) {
+      sub.textContent = "Waiting for orders\u2026";
+      badge.style.display = "none";
+    } else {
+      var latest = active[active.length - 1];
+      if (latest.status === "new") sub.textContent = "New order \u00B7 Table 5 \u00B7 " + rupee(latest.total);
+      else if (latest.status === "preparing") sub.textContent = "Preparing \u00B7 Order #" + latest.no;
+      else if (latest.status === "ready") sub.textContent = "Ready to serve \u00B7 Order #" + latest.no;
+      badge.textContent = active.length;
+      badge.style.display = "grid";
+    }
+    if (ring) {
+      var bell = $("bellTile");
+      bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring");
+    }
+  }
+
+  /* ---------- Kitchen sheet ---------- */
+  var NEXT_ACTION = { "new": "Start preparing", "preparing": "Mark ready", "ready": "Mark served", "served": null };
+  function renderKitchen() {
+    var wrap = $("kitchenOrders");
+    wrap.innerHTML = "";
+    if (!orders.length) {
+      var empty = document.createElement("div");
+      empty.className = "empty-kitchen";
+      empty.innerHTML =
+        '<div class="bell-tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>' +
+        "<p>Waiting for orders\u2026</p>";
+      wrap.appendChild(empty);
+      return;
+    }
+    orders.slice().reverse().forEach(function (o) {
+      var card = document.createElement("div");
+      card.className = "k-order";
+
+      var top = document.createElement("div"); top.className = "k-order-top";
+      var left = document.createElement("div");
+      var title = document.createElement("div"); title.className = "k-order-title";
+      title.textContent = "Order #" + o.no + " \u00B7 Table 5";
+      var time = document.createElement("div"); time.className = "k-order-time";
+      time.textContent = o.time + " \u00B7 " + o.count + (o.count === 1 ? " item" : " items");
+      left.appendChild(title); left.appendChild(time);
+      var pill = document.createElement("span");
+      pill.className = "status-pill status-" + o.status;
+      pill.textContent = STATUS_LABEL[o.status];
+      top.appendChild(left); top.appendChild(pill);
+      card.appendChild(top);
+
+      var lines = document.createElement("div"); lines.className = "k-lines";
+      o.lines.forEach(function (l) {
+        var row = document.createElement("div"); row.className = "k-line";
+        var a = document.createElement("span");
+        a.innerHTML = '<span class="l-qty">\u00D7' + l.qty + "</span>";
+        a.appendChild(document.createTextNode(l.name));
+        var b = document.createElement("span"); b.textContent = rupee(l.price * l.qty);
+        row.appendChild(a); row.appendChild(b);
+        lines.appendChild(row);
+      });
+      if (o.savings > 0) {
+        var srow = document.createElement("div"); srow.className = "k-line";
+        srow.style.color = "#4ade80"; srow.style.fontWeight = "700";
+        srow.innerHTML = "<span>Buy 1 Get 1 Free shakes</span><span>\u2212" + rupee(o.savings) + "</span>";
+        lines.appendChild(srow);
+      }
+      card.appendChild(lines);
+
+      var total = document.createElement("div"); total.className = "k-total";
+      total.innerHTML = "<span>Total</span><span>" + rupee(o.total) + "</span>";
+      card.appendChild(total);
+
+      var next = NEXT_ACTION[o.status];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "k-action" + (next ? "" : " done");
+      btn.textContent = next || "Served \u2713";
+      btn.disabled = !next;
+      btn.addEventListener("click", function () { advanceOrder(o); });
+      card.appendChild(btn);
+
+      wrap.appendChild(card);
+    });
+  }
+
+  function advanceOrder(o) {
+    if (o.status === "new") o.status = "preparing";
+    else if (o.status === "preparing") {
+      o.status = "ready";
+      toast("Order #" + o.no + " is ready! \uD83C\uDF89");
+    } else if (o.status === "ready") o.status = "served";
+    renderKitchen();
+    updateKitchenChip(o.status === "ready");
+  }
+
+  /* ---------- Place order ---------- */
+  function ding() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = ding.ctx || (ding.ctx = new Ctx());
+      if (ctx.state === "suspended") ctx.resume();
+      [880, 1318].forEach(function (freq, i) {
+        var osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = freq;
+        var t = ctx.currentTime + i * 0.14;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + 0.55);
+      });
+    } catch (e) { /* sound is a bonus, never block the order */ }
+  }
+
+  $("placeBtn").addEventListener("click", function () {
+    var t = cartTotals();
+    if (!t.count || placing) return;
+    placing = true;
+    $("placeLabel").textContent = "Placing order\u2026";
+    // Maza wala animation: button pulse/sweep + spinner, poora cart bar uchhalta hai
+    $("placeBtn").classList.add("placing");
+    var bar = $("cartBar");
+    bar.classList.remove("placing", "bounce", "bump"); void bar.offsetWidth; bar.classList.add("placing");
+    var icon = $("cartIcon");
+    icon.classList.remove("wiggle"); void icon.offsetWidth; icon.classList.add("wiggle");
+    if (navigator.vibrate) navigator.vibrate([35, 40, 35]);
+    updateCartBar(false);
+
+    setTimeout(function () {
+      var lines = Object.keys(cart).filter(function (id) { return cart[id] > 0; }).map(function (id) {
+        var it = itemById(id);
+        return { name: it.name, price: it.price, qty: cart[id] };
+      });
+      var now = new Date();
+      var order = {
+        no: nextOrderNo++,
+        lines: lines, count: t.count,
+        subtotal: t.subtotal, savings: t.savings, total: t.total,
+        status: "new",
+        time: now.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })
+      };
+      orders.push(order);
+
+      cart = {};
+      placing = false;
+      $("placeLabel").textContent = "Place order";
+      $("placeBtn").classList.remove("placing");
+      $("cartBar").classList.remove("placing");
+      renderMenu();
+      updateCartBar(false);
+      updateKitchenChip(true);
+      renderKitchen();
+      ding();
+      if (navigator.vibrate) navigator.vibrate(70);
+
+      // Pehle customer ko confirmation dikhega; kitchen auto nahi khulegi —
+      // "Kitchen Live Screen" button dabane par hi kitchen screen aayegi.
+      showConfirmation(order);
+
+      // Kitchen starts preparing on its own if nobody taps first.
+      setTimeout(function () {
+        if (order.status === "new") {
+          order.status = "preparing";
+          updateKitchenChip(false);
+          renderKitchen();
+          toast("Kitchen is preparing Order #" + order.no);
+        }
+      }, 4000);
+    }, 1150);
+  });
+
+  /* ---------- Kitchen sheet open / close ---------- */
+  function openKitchen() {
+    var o = $("kitchenOverlay");
+    o.classList.add("open");
+    void o.offsetWidth; // let it paint below, then slide up
+    o.classList.add("shown");
+  }
+  function closeKitchen() {
+    var o = $("kitchenOverlay");
+    o.classList.remove("shown");
+    setTimeout(function () {
+      if (!o.classList.contains("shown")) o.classList.remove("open");
+    }, 330);
+  }
+  $("kitchenChip").addEventListener("click", function () {
+    renderKitchen();
+    openKitchen();
+  });
+
+  /* ---------- Order placed confirmation ---------- */
+  function confettiBurst() {
+    if (reducedMotion.matches) return;
+    var box = $("confettiBox");
+    box.innerHTML = "";
+    var colors = ["#ff7a18", "#ff2e7e", "#8b5cf6", "#4ade80", "#facc15", "#38bdf8"];
+    for (var i = 0; i < 38; i++) {
+      var piece = document.createElement("span");
+      piece.className = "confetti";
+      piece.style.background = colors[i % colors.length];
+      piece.style.left = "50%";
+      piece.style.top = "30%";
+      if (i % 3 === 0) piece.style.borderRadius = "50%";
+      box.appendChild(piece);
+      var angle = Math.random() * Math.PI * 2;
+      var dist = 90 + Math.random() * 190;
+      var dx = Math.cos(angle) * dist;
+      var dy = Math.sin(angle) * dist * 0.72 + 150;
+      var rot = (Math.random() * 620 - 310) + "deg";
+      var anim = piece.animate([
+        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+        { transform: "translate(" + dx + "px," + dy + "px) rotate(" + rot + ")", opacity: 0 }
+      ], { duration: 1150 + Math.random() * 550, easing: "cubic-bezier(.15,.6,.45,1)", fill: "forwards" });
+      (function (p, a) {
+        a.onfinish = function () { p.remove(); };
+        setTimeout(function () { p.remove(); }, 2000);
+      })(piece, anim);
+    }
+  }
+
+  function showConfirmation(order) {
+    $("confirmTitle").textContent = "Order #" + order.no + " \u00B7 Table 5";
+    var linesEl = $("confirmLines");
+    linesEl.innerHTML = "";
+    order.lines.forEach(function (l) {
+      var row = document.createElement("div"); row.className = "k-line";
+      var a = document.createElement("span");
+      a.innerHTML = '<span class="l-qty">\u00D7' + l.qty + "</span>";
+      a.appendChild(document.createTextNode(l.name));
+      var b = document.createElement("span"); b.textContent = rupee(l.price * l.qty);
+      row.appendChild(a); row.appendChild(b);
+      linesEl.appendChild(row);
+    });
+    if (order.savings > 0) {
+      var srow = document.createElement("div"); srow.className = "k-line";
+      srow.style.color = "#4ade80"; srow.style.fontWeight = "700";
+      srow.innerHTML = "<span>Buy 1 Get 1 Free shakes</span><span>\u2212" + rupee(order.savings) + "</span>";
+      linesEl.appendChild(srow);
+    }
+    $("confirmTotal").textContent = rupee(order.total);
+    var screen = $("confirmScreen");
+    screen.classList.add("show");
+    screen.setAttribute("aria-hidden", "false");
+    confettiBurst();
+    $("confirmKitchenBtn").focus({ preventScroll: true });
+  }
+
+  function hideConfirmation() {
+    var screen = $("confirmScreen");
+    screen.classList.remove("show");
+    screen.setAttribute("aria-hidden", "true");
+  }
+
+  $("confirmKitchenBtn").addEventListener("click", function () {
+    renderKitchen();
+    openKitchen();
+    $("kitchenClose").focus({ preventScroll: true });
+  });
+  $("confirmBackBtn").addEventListener("click", function () {
+    hideConfirmation();
+    $("menuTitle").focus({ preventScroll: true });
+  });
+  $("kitchenClose").addEventListener("click", closeKitchen);
+  $("kitchenOverlay").addEventListener("click", function (e) {
+    if (e.target === this) closeKitchen();
+  });
+
+  /* ---------- Init: QR scan screen first, menu behind it in the screenshot state ---------- */
+  drawQr();
+  renderPills();
+  renderMenu();
+  updateCartBar(false);
+  updateKitchenChip(false);
+  renderKitchen();
+})();
+</script>
+</body>
+</html>
