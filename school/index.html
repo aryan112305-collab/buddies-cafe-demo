@@ -316,6 +316,68 @@ body[data-mode="school"] #dock{background:rgba(230,247,255,.14);border-color:#ae
 #mascot.celebrate[data-mode] .armR{animation:waveR .32s ease-in-out infinite alternate}
 #mascot.sad[data-mode] .armL{animation:none;transform:rotate(20deg)}
 #mascot.sad[data-mode] .armR{animation:none;transform:rotate(-20deg)}
+
+/* ===== glassmorphism navigation tabs (school water theme) ===== */
+body[data-mode="school"] #dock{
+  background:linear-gradient(145deg,rgba(230,247,255,.28),rgba(17,147,214,.16) 48%,rgba(6,42,94,.34));
+  backdrop-filter:blur(22px) saturate(1.85);-webkit-backdrop-filter:blur(22px) saturate(1.85);
+  border:1px solid rgba(174,233,255,.48);border-radius:999px;padding:8px;gap:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(46,197,232,.28),0 18px 44px rgba(2,18,44,.5),0 0 34px rgba(17,147,214,.48),0 0 72px rgba(46,197,232,.22);
+}
+body[data-mode="school"] #dock:before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.34),transparent 42%,rgba(46,230,200,.14) 72%,transparent)}
+body[data-mode="school"] #dock button{
+  overflow:hidden;isolation:isolate;color:#eaf8ff;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(17,147,214,.08));
+  border:1px solid rgba(174,233,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.38);
+  transition:transform .38s cubic-bezier(.34,1.9,.4,1),background .35s ease,box-shadow .35s ease,color .3s ease,border-color .3s ease;
+}
+body[data-mode="school"] #dock button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.5) 48%,transparent 78%);transform:translateX(-130%) skewX(-16deg);transition:transform .65s ease}
+body[data-mode="school"] #dock button svg{transition:transform .38s cubic-bezier(.34,1.9,.4,1),filter .35s ease}
+body[data-mode="school"] #dock button:hover,body[data-mode="school"] #dock button:focus-visible{
+  transform:translateY(-6px) scale(1.09);color:#fff;border-color:rgba(174,233,255,.78);
+  background:linear-gradient(145deg,rgba(174,233,255,.4),rgba(17,147,214,.38) 55%,rgba(46,230,200,.28));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 30px rgba(4,30,66,.42),0 0 24px rgba(46,197,232,.72),0 0 46px rgba(17,147,214,.42);
+  text-shadow:0 0 14px rgba(174,233,255,.9);outline:none;
+}
+body[data-mode="school"] #dock button:hover:before,body[data-mode="school"] #dock button:focus-visible:before{transform:translateX(130%) skewX(-16deg)}
+body[data-mode="school"] #dock button:hover svg,body[data-mode="school"] #dock button:focus-visible svg{transform:translateY(-2px) scale(1.14);filter:drop-shadow(0 0 8px rgba(174,233,255,.95))}
+body[data-mode="school"] #dock button:active{transform:translateY(-2px) scale(.93);transition-duration:.14s}
+body[data-mode="school"] #dock button.on{
+  color:#fff;border-color:rgba(215,246,255,.9);
+  background:linear-gradient(135deg,rgba(17,147,214,.72),rgba(46,197,232,.58) 55%,rgba(46,230,200,.5));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 12px 28px rgba(4,30,66,.4),0 0 28px rgba(46,197,232,.8),0 0 54px rgba(17,147,214,.45);
+  text-shadow:0 0 14px rgba(255,255,255,.85);
+}
+body[data-mode="school"] #dock button.on svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.95))}
+body[data-mode="school"] .social a{
+  background:linear-gradient(145deg,rgba(230,247,255,.24),rgba(17,147,214,.13));border-color:rgba(174,233,255,.4);
+  backdrop-filter:blur(16px) saturate(1.7);-webkit-backdrop-filter:blur(16px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(2,18,44,.3),0 0 18px rgba(17,147,214,.28);
+  transition:transform .35s cubic-bezier(.34,1.9,.4,1),background .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+body[data-mode="school"] .social a:hover,body[data-mode="school"] .social a:focus-visible{
+  transform:translateY(-3px) scale(1.05);border-color:rgba(174,233,255,.85);outline:none;
+  background:linear-gradient(145deg,rgba(174,233,255,.42),rgba(17,147,214,.36));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 14px 28px rgba(4,30,66,.38),0 0 26px rgba(46,197,232,.72);
+}
+body[data-mode="school"] .social a:active{transform:scale(.94)}
+body[data-mode="school"] .tabs{
+  background:linear-gradient(145deg,rgba(230,247,255,.22),rgba(17,147,214,.13) 55%,rgba(6,42,94,.28));
+  backdrop-filter:blur(20px) saturate(1.8);-webkit-backdrop-filter:blur(20px) saturate(1.8);
+  border:1px solid rgba(174,233,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 16px 38px rgba(2,18,44,.42),0 0 30px rgba(17,147,214,.4);
+}
+body[data-mode="school"] .tab{color:#dff4ff;transition:transform .35s cubic-bezier(.34,1.9,.4,1),color .3s ease,text-shadow .3s ease}
+body[data-mode="school"] .tab:hover,body[data-mode="school"] .tab:focus-visible{transform:translateY(-3px) scale(1.04);color:#fff;text-shadow:0 0 16px rgba(174,233,255,.95);outline:none}
+body[data-mode="school"] .tab:active{transform:scale(.94)}
+body[data-mode="school"] .tab.on{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.85)}
+body[data-mode="school"] #tabPill{
+  background:linear-gradient(120deg,rgba(17,147,214,.78),rgba(46,197,232,.66) 55%,rgba(46,230,200,.58));
+  border:1px solid rgba(215,246,255,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 26px rgba(4,30,66,.38),0 0 28px rgba(46,197,232,.78);
+  backdrop-filter:blur(12px) saturate(1.7);-webkit-backdrop-filter:blur(12px) saturate(1.7);
+}
+@media(max-width:760px){body[data-mode="school"] #dock{gap:4px;padding:7px}body[data-mode="school"] #dock button{padding:10px 7px}}
+@media(prefers-reduced-motion:reduce){body[data-mode="school"] #dock button,body[data-mode="school"] #dock button:before,body[data-mode="school"] #dock button svg,body[data-mode="school"] .social a,body[data-mode="school"] .tab{transition:none}}
 </style></head><body data-mode="school"><div id="scene" aria-hidden="true"><div id="sceneSchool"><div class="rays"></div><span class="fish" style="top:66%;animation-duration:34s;animation-delay:-9s"></span><span class="fish rev" style="top:78%;animation-duration:42s;animation-delay:-22s"></span><span class="fish" style="top:86%;width:26px;height:13px;animation-duration:28s;animation-delay:-17s"></span><span class="bubbleP" style="left:5%;width:16px;height:16px;animation-duration:13s;animation-delay:-3s"></span><span class="bubbleP" style="left:13%;width:26px;height:26px;animation-duration:17s;animation-delay:-8s"></span><span class="bubbleP" style="left:22%;width:12px;height:12px;animation-duration:11s;animation-delay:-1s"></span><span class="bubbleP" style="left:34%;width:20px;height:20px;animation-duration:15s;animation-delay:-6s"></span><span class="bubbleP" style="left:47%;width:14px;height:14px;animation-duration:12s;animation-delay:-10s"></span><span class="bubbleP" style="left:59%;width:30px;height:30px;animation-duration:19s;animation-delay:-4s"></span><span class="bubbleP" style="left:70%;width:15px;height:15px;animation-duration:12s;animation-delay:-7s"></span><span class="bubbleP" style="left:79%;width:22px;height:22px;animation-duration:16s;animation-delay:-2s"></span><span class="bubbleP" style="left:88%;width:13px;height:13px;animation-duration:11s;animation-delay:-9s"></span><span class="bubbleP" style="left:95%;width:24px;height:24px;animation-duration:18s;animation-delay:-5s"></span><div class="waves"><svg class="w2" viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0 64 Q 90 30 180 64 T 360 64 T 540 64 T 720 64 T 900 64 T 1080 64 T 1260 64 T 1440 64 L1440 130 L0 130 Z" fill="#0e749055"/></svg><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0 64 Q 90 30 180 64 T 360 64 T 540 64 T 720 64 T 900 64 T 1080 64 T 1260 64 T 1440 64 L1440 130 L0 130 Z" fill="#14b8a63d"/></svg></div></div></div>
 <header class="glass"><div class="logo">Buddy <span>MenuKart</span> · <span id="logoMode">School</span></div><nav class="social"><a href="https://wa.me/917073902309" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+917073902309">Call</a></nav></header>
 <main class="wrap">
@@ -786,4 +848,9 @@ if(!RM)setInterval(function(){if(document.hidden||buddy.mood||buddy.y!==0)return
  else{buddyJump(6.5);buddy.targetRot+=(idleTick%2?-9:9)}},2400);
 
 render();
+// glass navigation: clicked dock tab stays lit with the blue glow
+(function(){var dock=document.getElementById('dock');if(!dock)return;
+ dock.addEventListener('click',function(e){var b=e.target.closest('[data-dock]');if(!b)return;
+  dock.querySelectorAll('[data-dock]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-current',x===b?'page':'false')})});
+ var first=dock.querySelector('[data-dock]');if(first){first.classList.add('on');first.setAttribute('aria-current','page')}})();
 </script></body></html>
