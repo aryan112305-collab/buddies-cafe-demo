@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buddy MenuKart Solution, JJN — School Automation System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+@property --acc1{syntax:'<color>';inherits:true;initial-value:#fbbf24}
+@property --acc2{syntax:'<color>';inherits:true;initial-value:#fb7185}
+@property --accMid{syntax:'<color>';inherits:true;initial-value:#fb923c}
+@property --accSoft{syntax:'<color>';inherits:true;initial-value:#fcd34d}
+@property --glow1{syntax:'<color>';inherits:true;initial-value:#7c2d12aa}
+@property --glow2{syntax:'<color>';inherits:true;initial-value:#831843aa}
+@property --glow3{syntax:'<color>';inherits:true;initial-value:#312e81aa}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#0b0a12}
+@property --bgA{syntax:'<color>';inherits:true;initial-value:#14101f}
+body{--bg:#0b0a12;--bgA:#14101f;--glow1:#7c2d12aa;--glow2:#831843aa;--glow3:#312e81aa;--acc1:#fbbf24;--accMid:#fb923c;--acc2:#fb7185;--acc3:#a78bfa;--accSoft:#fcd34d;--onAcc:#1c1005;--accShadow:#f59e0b44;--accGlow:#f59e0b88;--specialA:#92400ecc;--specialB:#831843cc;--mascot1:#a78bfa;--mascot2:#e879c6;--mascot3:#fb7185;--mascotArm:#8b6fe8;transition:--acc1 .6s ease,--acc2 .6s ease,--accMid .6s ease,--accSoft .6s ease,--glow1 .6s ease,--glow2 .6s ease,--glow3 .6s ease,--bg .6s ease,--bgA .6s ease}
+body[data-mode="hotel"]{--bg:#070d18;--bgA:#0a1a2e;--glow1:#075985aa;--glow2:#1e3a8aaa;--glow3:#155e75aa;--acc1:#38bdf8;--accMid:#60a5fa;--acc2:#a78bfa;--acc3:#7dd3fc;--accSoft:#7dd3fc;--onAcc:#082f49;--accShadow:#38bdf844;--accGlow:#38bdf888;--specialA:#075985cc;--specialB:#1e40afcc;--mascot1:#7dd3fc;--mascot2:#60a5fa;--mascot3:#818cf8;--mascotArm:#3b82f6}
+body[data-mode="school"]{--bg:#061014;--bgA:#07202a;--glow1:#134e4aaa;--glow2:#164e63aa;--glow3:#0f766eaa;--acc1:#2dd4bf;--accMid:#34d399;--acc2:#22d3ee;--acc3:#6ee7b7;--accSoft:#5eead4;--onAcc:#042f2e;--accShadow:#2dd4bf44;--accGlow:#2dd4bf88;--specialA:#115e59cc;--specialB:#155e75cc;--mascot1:#5eead4;--mascot2:#2dd4bf;--mascot3:#22d3ee;--mascotArm:#0d9488}
+/* mascot ab penguin hai: dark slate body, white face-belly, orange beak + feet, flippers */
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Manrope,system-ui,sans-serif;color:#fff;background:var(--bg);overscroll-behavior:contain}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 15% 0%,var(--glow1),transparent),radial-gradient(55% 45% at 90% 10%,var(--glow2),transparent),radial-gradient(60% 60% at 50% 105%,var(--glow3),transparent),linear-gradient(160deg,var(--bgA),var(--bg))}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,#ffffff10 45%,transparent 60%);pointer-events:none}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;margin:0}.wrap{max-width:1180px;margin:auto;padding:0 18px 120px}
+.glass{background:rgba(20,18,30,.58);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.18);border-radius:26px;box-shadow:inset 0 1px 0 #ffffff33,0 24px 60px #0008}
+header{position:sticky;top:10px;z-index:50;margin:10px auto;max-width:1180px;padding:12px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:20px}.logo span{background:linear-gradient(90deg,var(--acc1),var(--acc2),var(--acc3));-webkit-background-clip:text;color:transparent}
+.social{display:flex;gap:8px}.social a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;padding:11px 13px;min-height:36px;display:inline-flex;align-items:center;border:1px solid #ffffff2a;border-radius:999px;background:#ffffff12}
+.hero{padding:36px 8px 26px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+.eyebrow{color:var(--accSoft);font-weight:800;letter-spacing:.14em;font-size:12px}.hero h1{font-size:clamp(42px,7vw,82px);margin:12px 0}.hero h1 em{font-family:"Playfair Display";font-weight:400;background:linear-gradient(90deg,var(--acc1),var(--acc2));-webkit-background-clip:text;color:transparent}
+.hero p{color:#e7e5f4;font-size:18px;line-height:1.55;max-width:620px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:14px 20px;color:var(--onAcc);background:linear-gradient(90deg,var(--acc1),var(--accMid));box-shadow:0 12px 30px var(--accShadow);transition:transform .25s cubic-bezier(.34,1.8,.4,1)}.btn:active{transform:scale(.92)}.btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff2e;box-shadow:none}
+.qrcard{padding:24px;text-align:center}.qr{width:min(230px,70vw);aspect-ratio:1;margin:14px auto;background:#fff;border-radius:22px;padding:14px}.qr img{width:100%;height:100%}
+.tabs{position:relative;display:flex;gap:4px;padding:6px;border-radius:999px;margin:18px 0}.tab{flex:1;position:relative;z-index:1;border:0;background:transparent;color:#d6d3e8;font:inherit;font-weight:800;padding:13px 6px;border-radius:999px;cursor:pointer}.tab.on{color:var(--onAcc)}
+#tabPill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(90deg,var(--acc1),var(--acc2));transition:left .45s cubic-bezier(.34,1.6,.4,1),width .45s cubic-bezier(.34,1.6,.4,1)}
+section{margin-top:34px}[id]{scroll-margin-top:96px}.secHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.secHead h2{font-size:clamp(30px,4.5vw,48px)}.secHead p{color:#cfcbe0;margin:6px 0 0}
+.special{padding:20px;background:linear-gradient(120deg,var(--specialA),var(--specialB));border-radius:26px;border:1px solid #ffffff2a}
+.search{width:100%;padding:16px 18px;border-radius:18px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;font:inherit;font-size:16px;outline:none}.search::placeholder{color:#bdb8d4}
+.cats{display:flex;gap:8px;flex-wrap:wrap;padding:14px 2px}.chip{white-space:nowrap;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;border-radius:999px;padding:10px 15px;font:inherit;font-weight:800;cursor:pointer;transition:transform .25s cubic-bezier(.34,1.8,.4,1)}.chip.on{background:var(--acc1);color:var(--onAcc)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{overflow:hidden;border-radius:22px;background:rgba(24,21,38,.72);border:1px solid #ffffff1f;box-shadow:inset 0 1px 0 #ffffff26;transition:transform .3s cubic-bezier(.34,1.6,.4,1)}.card:hover{transform:translateY(-4px)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#29243d}.cardBody{padding:13px}.veg{display:inline-block;width:14px;height:14px;border:2px solid #22c55e;border-radius:3px;position:relative;vertical-align:-2px;margin-right:6px}.veg:after{content:"";position:absolute;inset:2px;background:#22c55e;border-radius:50%}
+.card h3{font-size:16px;line-height:1.25;min-height:40px}.price{font-weight:800;color:var(--accSoft);margin:6px 0 10px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.add{border:0;background:linear-gradient(90deg,var(--acc1),var(--accMid));color:var(--onAcc);font:inherit;font-weight:900;border-radius:12px;padding:9px 16px;cursor:pointer}.step{display:flex;align-items:center;gap:10px;background:#ffffff14;border-radius:12px;padding:5px 8px}.step button{border:0;background:var(--acc1);width:28px;height:28px;border-radius:9px;font-weight:900;cursor:pointer}
+.heart{border:1px solid #ffffff2a;background:#ffffff10;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px}.heart.on{color:var(--acc2);border-color:var(--acc2)}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:850px){.feats{grid-template-columns:repeat(4,1fr)}}
+.feat{padding:20px}.feat .ic{font-size:30px}.feat h3{margin:10px 0 6px}.feat p{color:#cfcbe0;line-height:1.5;margin:0}
+.serviceGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:800px){.serviceGrid{grid-template-columns:repeat(5,1fr)}}
+.service{padding:20px 12px;text-align:center;cursor:pointer;color:#fff;font:inherit}.service .ic{font-size:32px;display:block;margin-bottom:8px}.service:active{transform:scale(.95)}
+.panel{padding:22px}.posGrid{display:grid;gap:16px}@media(min-width:850px){.posGrid{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 6px;border-bottom:1px solid #ffffff1c;text-align:left}.kot{background:#fff8e7;color:#29200d;border-radius:16px;padding:16px;font-family:ui-monospace,monospace}
+.stars{display:flex;gap:6px}.star{font-size:38px;background:none;border:0;color:#57516e;cursor:pointer;transition:transform .25s cubic-bezier(.34,2,.4,1)}.star.on{color:var(--acc1);text-shadow:0 0 18px var(--accGlow)}
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:96vw;z-index:60;display:flex;gap:6px;padding:8px;border-radius:999px}
+#dock button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:12px;padding:10px 13px;border-radius:999px;cursor:pointer;position:relative;transition:transform .25s cubic-bezier(.34,1.8,.4,1)}#dock button:hover{transform:scale(1.18) translateY(-4px)}
+.badge{position:absolute;top:2px;right:4px;background:var(--acc2);color:#fff;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11px}
+#cartBar{position:fixed;left:50%;transform:translate(-50%,280%);bottom:calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:59;width:min(560px,92vw);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;transition:transform .45s cubic-bezier(.34,1.5,.4,1)}#cartBar.show{transform:translate(-50%,0)}
+#drawer{position:fixed;inset:auto 0 0 0;z-index:80;max-height:86vh;overflow:auto;border-radius:28px 28px 0 0;padding:22px;transform:translateY(105%);transition:transform .5s cubic-bezier(.34,1.3,.4,1)}#drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:#000a;z-index:70;opacity:0;pointer-events:none;transition:.3s}.scrim.on{opacity:1;pointer-events:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.split button{padding:15px;border-radius:16px;border:1px solid #ffffff2a;font:inherit;font-weight:900;cursor:pointer}.cancel{background:#ffffff10;color:#fff}.confirm{background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff}
+input[type=number],input[type=text]{padding:12px;border-radius:12px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:inherit}
+#mascot{position:fixed;right:14px;bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:65;width:104px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+#buddyWrap{transform-origin:50% 88%;filter:drop-shadow(0 16px 22px #0009);will-change:transform}
+#mascot .bubble{position:relative;z-index:2;background:#fff;color:#241b35;border-radius:16px;padding:8px 10px;font-size:12px;font-weight:800;line-height:1.35;margin-bottom:8px;box-shadow:0 10px 24px #0007}
+#mascot .bubble:after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px}
+#mascot .bubble.pop{animation:bubblePop .45s cubic-bezier(.34,2.2,.4,1)}@keyframes bubblePop{0%{transform:scale(.82)}100%{transform:scale(1)}}
+#mascot .eye{transform-box:fill-box;transform-origin:center;transition:transform .09s ease}
+#mascot .pupil{transition:transform .14s ease-out}
+#mascot .armL,#mascot .armR{transform-box:fill-box}
+#mascot .armL{transform-origin:88% 12%;animation:swayL 2.6s ease-in-out infinite alternate}
+#mascot .armR{transform-origin:12% 12%;animation:swayR 2.6s ease-in-out infinite alternate}
+@keyframes swayL{from{transform:rotate(4deg)}to{transform:rotate(-9deg)}}
+@keyframes swayR{from{transform:rotate(-4deg)}to{transform:rotate(9deg)}}
+#mascot.celebrate .armL{animation:waveL .32s ease-in-out infinite alternate}
+#mascot.celebrate .armR{animation:waveR .32s ease-in-out infinite alternate}
+@keyframes waveL{from{transform:rotate(-122deg)}to{transform:rotate(-156deg)}}
+@keyframes waveR{from{transform:rotate(122deg)}to{transform:rotate(156deg)}}
+#mascot.sad .armL{animation:none;transform:rotate(20deg)}
+#mascot.sad .armR{animation:none;transform:rotate(-20deg)}
+#mascot .hat{display:none;transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.6,.4,1)}
+#mascot[data-mode="cafe"] .hat-cafe,#mascot[data-mode="hotel"] .hat-hotel,#mascot[data-mode="school"] .hat-school{display:block;animation:hatPop .55s cubic-bezier(.34,2,.4,1)}
+@keyframes hatPop{0%{transform:translateY(-16px) rotate(-9deg) scale(.7)}60%{transform:translateY(2px) rotate(4deg) scale(1.06)}100%{transform:none}}
+#mascot.sad .hat{transform:rotate(-10deg) translateY(3px)}
+#mascot .brow{transition:transform .35s ease;transform-box:fill-box;transform-origin:center}
+#mascot.sad .browL{transform:rotate(-16deg) translateY(2px)}
+#mascot.sad .browR{transform:rotate(16deg) translateY(2px)}
+#mascot.sad #buddySvg{filter:saturate(.45) brightness(.88)}
+#mascot #bellyHeart{transform-box:fill-box;transform-origin:center;animation:heartBeat 1.6s ease-in-out infinite}
+@keyframes heartBeat{12%{transform:scale(1.22)}24%{transform:scale(1)}}
+.burstStar{position:absolute;left:50%;top:52%;z-index:66;pointer-events:none;font-size:17px;line-height:1;text-shadow:0 0 10px currentColor}
+.toast{position:fixed;top:82px;left:50%;transform:translate(-50%,-20px);z-index:90;background:#fff;color:#241b35;font-weight:800;padding:13px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:44px;padding:26px;text-align:center;color:#cfcbe0}.fly{position:fixed;z-index:99;width:18px;height:18px;border-radius:50%;background:var(--acc1);pointer-events:none;box-shadow:0 0 20px var(--acc1)}
+@media(max-width:760px){#dock button{padding:10px 8px;font-size:11.5px}#dock svg{width:15px;height:15px;margin-right:3px}.switcher button{font-size:13.5px;padding:13px 3px}.switcher svg{width:15px;height:15px;margin-right:3px}.hero{grid-template-columns:1fr;padding-top:26px}#mascot{width:78px;right:8px;bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}#mascot .bubble{font-size:10px;padding:6px}.hero p{max-width:calc(100% - 76px)}header{margin:8px}.logo{font-size:16px}.tab{font-size:13px;padding:12px 2px}}
+.switcher{display:flex;gap:6px;padding:6px;border-radius:999px;margin:14px auto 0;max-width:640px;width:100%;position:relative}
+.switcher button{flex:1 1 0;min-width:0;position:relative;z-index:1;border:0;background:transparent;color:#d6d3e8;font:inherit;font-weight:900;font-size:16px;line-height:1.15;padding:15px 6px;border-radius:999px;cursor:pointer}
+.switcher button.on{color:var(--onAcc)}#switchPill{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(90deg,var(--acc1),var(--acc2));transition:left .45s cubic-bezier(.34,1.6,.4,1),width .45s cubic-bezier(.34,1.6,.4,1)}
+.mode{display:none}.mode.on{display:block;animation:fadeUp .45s cubic-bezier(.34,1.4,.4,1)}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+.hotelHero{padding:38px 26px;text-align:center}.hotelHero h2{font-size:clamp(34px,6vw,60px)}.hotelHero p{color:#e7e5f4;line-height:1.55}
+.formGrid{display:grid;gap:12px}@media(min-width:850px){.formGrid{grid-template-columns:1fr 1fr}}
+.formGrid label{display:block;font-weight:800;margin:10px 0 6px}.formGrid input,.formGrid select{width:100%;padding:13px;border-radius:13px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:inherit}
+.staffRow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff1c}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.ic svg,.service svg{width:34px;height:34px;stroke:var(--accSoft);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service svg{display:block;margin:0 auto 8px}
+.switcher svg,#dock svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tag{display:inline-block;background:var(--acc2);color:#fff;font-size:10px;font-weight:900;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+.kOrder{border:1px solid #ffffff26;border-radius:18px;padding:16px;margin-bottom:12px;background:#ffffff0d;animation:fadeUp .4s cubic-bezier(.34,1.4,.4,1)}
+.kOrder .readyBtn{margin-top:10px}
+.status{font-weight:900;color:var(--accSoft)}.status.done{color:#86efac}
+select option{color:var(--onAcc)}
+#scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#scene>div{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+body[data-mode="cafe"] #sceneCafe,body[data-mode="hotel"] #sceneHotel,body[data-mode="school"] #sceneSchool{opacity:1}
+.cloud{position:absolute;left:-240px;width:170px;height:52px;border-radius:999px;background:radial-gradient(closest-side,#ffffff4d,#ffffff00);filter:blur(2px);animation:cloudDrift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:radial-gradient(closest-side,#ffffff59,#ffffff00)}
+.cloud:before{width:96px;height:96px;left:26px;top:-46px}.cloud:after{width:70px;height:70px;right:22px;top:-30px}
+@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 520px))}}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#bae6fd;box-shadow:0 0 12px 3px #38bdf866;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.95;transform:scale(1.25)}}
+.bubbleP{position:absolute;bottom:-46px;border-radius:50%;border:1.6px solid #5eead466;background:radial-gradient(circle at 32% 30%,#ffffff55,#22d3ee14 60%);animation:bubbleRise linear infinite}
+@keyframes bubbleRise{0%{transform:translate(0,0)}25%{transform:translate(14px,-28vh)}50%{transform:translate(-12px,-55vh)}75%{transform:translate(12px,-82vh)}100%{transform:translate(-6px,-112vh)}}
+.waves{position:absolute;left:0;right:0;bottom:0;height:130px;overflow:hidden}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:waveSlide 9s linear infinite}
+.waves svg.w2{animation-duration:15s;animation-direction:reverse;opacity:.55}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ember{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle,#fde68a,#f59e0b00 70%);animation:emberRise linear infinite}
+@keyframes emberRise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:.9}60%{transform:translate(22px,-58vh) scale(.8)}100%{transform:translate(-14px,-104vh) scale(.45);opacity:0}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc1);outline-offset:2px}
+#drawer{padding-bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.fbBox{margin-top:14px;display:none}.fbBox.on{display:block}
+.fbBox textarea{width:100%;padding:13px;border-radius:13px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:inherit;min-height:84px}
+
+/* ===== premium motion + dropdown + school detail ===== */
+header{animation:dropIn .7s cubic-bezier(.22,1.4,.36,1) both}
+#dock{animation:dockIn .8s .15s cubic-bezier(.22,1.4,.36,1) both}
+@keyframes dropIn{from{opacity:0;transform:translateY(-26px) scale(.97)}}
+@keyframes dockIn{from{opacity:0;transform:translate(-50%,40px) scale(.92)}}
+.btn{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.34,2.2,.4,1),box-shadow .35s ease}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 18px 38px var(--accShadow)}
+.btn:active{transform:scale(.9)}
+.btn:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-18deg);transition:left .55s ease}
+.btn:hover:after{left:130%}
+.chip:active,.service:active,.add:active,.heart:active{transform:scale(.9)}
+.add,.heart{transition:transform .3s cubic-bezier(.34,2.2,.4,1)}
+.add:hover{transform:scale(1.1) rotate(-2deg)}
+.feat,.service{transition:transform .4s cubic-bezier(.34,1.8,.4,1),border-color .3s}
+.feat:hover,.service:hover{transform:translateY(-5px) scale(1.015);border-color:var(--acc1)}
+.card{animation:cardIn .55s cubic-bezier(.22,1.35,.36,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.94)}}
+.mode.on{animation:modeIn .55s cubic-bezier(.22,1.25,.36,1) both}
+@keyframes modeIn{from{opacity:0;transform:translateY(20px) scale(.985)}}
+.mode.on>section{animation:secIn .7s cubic-bezier(.22,1.3,.36,1) both}
+.mode.on>section:nth-child(2){animation-delay:.06s}.mode.on>section:nth-child(3){animation-delay:.12s}
+.mode.on>section:nth-child(4){animation-delay:.18s}.mode.on>section:nth-child(5){animation-delay:.24s}
+.mode.on>section:nth-child(6){animation-delay:.3s}.mode.on>section:nth-child(n+7){animation-delay:.36s}
+@keyframes secIn{from{opacity:0;transform:translateY(30px)}}
+.reveal{transform:translateY(30px) scale(.985);filter:blur(7px);transition:transform .75s cubic-bezier(.22,1.25,.36,1),filter .75s ease}
+.reveal.in{transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none;filter:none}}
+/* dropdown mode selector */
+.modeDrop{position:relative;max-width:460px;margin:16px auto 2px;z-index:45}
+.modeBtn{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;color:#fff;font:inherit;cursor:pointer;text-align:left;transition:transform .35s cubic-bezier(.34,2,.4,1)}
+.modeBtn:active{transform:scale(.97)}
+.modeBtn .mIcon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--onAcc);flex:none;box-shadow:0 8px 22px var(--accShadow)}
+.modeBtn .mIcon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modeBtn .mTxt{flex:1;min-width:0}
+.modeBtn .mTxt small{display:block;color:#bdb8d4;font-size:10.5px;font-weight:800;letter-spacing:.12em}
+.modeBtn .mTxt strong{display:block;font-family:"Bricolage Grotesque";font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modeBtn .chev{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:50%;background:#ffffff14;border:1px solid #ffffff2a;transition:transform .45s cubic-bezier(.34,1.8,.4,1)}
+.modeBtn .chev svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.modeDrop.open .chev{transform:rotate(180deg)}
+.modeMenu{position:absolute;left:0;right:0;top:calc(100% + 10px);padding:8px;border-radius:24px;display:none;transform-origin:50% 0}
+.modeDrop.open .modeMenu{display:block;animation:menuIn .45s cubic-bezier(.34,1.7,.4,1) both}
+@keyframes menuIn{from{opacity:0;transform:translateY(-14px) scale(.95)}}
+.modeOpt{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-radius:17px;background:transparent;color:#fff;font:inherit;cursor:pointer;text-align:left;transition:background .25s,transform .3s cubic-bezier(.34,1.8,.4,1)}
+.modeDrop.open .modeOpt{animation:optIn .45s cubic-bezier(.34,1.8,.4,1) both}
+.modeDrop.open .modeOpt:nth-child(1){animation-delay:.04s}.modeDrop.open .modeOpt:nth-child(2){animation-delay:.1s}.modeDrop.open .modeOpt:nth-child(3){animation-delay:.16s}
+@keyframes optIn{from{opacity:0;transform:translateY(-10px) scale(.96)}}
+.modeOpt:hover{background:#ffffff14}
+.modeOpt:active{transform:scale(.97)}
+.modeOpt .oIcon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#ffffff12;border:1px solid #ffffff22;flex:none}
+.modeOpt .oIcon svg{width:21px;height:21px;stroke:var(--accSoft);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modeOpt .oTxt{flex:1;min-width:0}.modeOpt .oTxt strong{display:block;font-size:16px}.modeOpt .oTxt small{display:block;color:#bdb8d4;font-weight:700;font-size:12px}
+.modeOpt .tick{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--onAcc);font-weight:900;font-size:13px;transform:scale(0);transition:transform .4s cubic-bezier(.34,2.2,.4,1)}
+.modeOpt.on{background:#ffffff10}.modeOpt.on .tick{transform:scale(1)}
+/* school detail */
+.steps{display:grid;gap:12px}@media(min-width:850px){.steps{grid-template-columns:repeat(4,1fr)}}
+.stepCard{padding:18px;position:relative}
+.stepCard .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--onAcc);background:linear-gradient(135deg,var(--acc1),var(--acc2));margin-bottom:10px;box-shadow:0 8px 20px var(--accShadow)}
+.stepCard h3{margin:0 0 6px;font-size:17px}.stepCard p{color:#cfcbe0;line-height:1.5;margin:0;font-size:14px}
+.chatBox{max-width:520px;margin:auto;background:rgba(8,30,36,.72);border:1px solid #ffffff22;border-radius:24px;padding:16px;box-shadow:inset 0 1px 0 #ffffff2a,0 24px 50px #0007}
+.chatHead{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #ffffff1c;margin-bottom:14px}
+.chatHead .ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc1),var(--acc2));color:var(--onAcc);font-weight:900;font-family:"Bricolage Grotesque"}
+.chatHead strong{display:block}.chatHead small{color:#86efac;font-weight:800}
+#chatLog{display:flex;flex-direction:column;gap:9px;min-height:190px}
+.msg{max-width:86%;padding:11px 14px;border-radius:17px;line-height:1.5;font-size:14.5px;animation:msgIn .45s cubic-bezier(.34,1.7,.4,1) both}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--acc1),var(--accMid));color:var(--onAcc);font-weight:700;border-bottom-right-radius:5px}
+.msg.ai{align-self:flex-start;background:#ffffff16;border:1px solid #ffffff20;border-bottom-left-radius:5px}
+@keyframes msgIn{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.typing{display:inline-flex;gap:4px;align-items:center;padding:13px 15px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--accSoft);animation:typeDot 1s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typeDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.askChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.askChips button{border:1px solid #ffffff2c;background:#ffffff10;color:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;transition:transform .3s cubic-bezier(.34,2,.4,1),background .25s}
+.askChips button:hover{background:#ffffff1e}.askChips button:active{transform:scale(.92)}
+.examGrid{display:grid;gap:12px}@media(min-width:850px){.examGrid{grid-template-columns:repeat(3,1fr)}}
+.examCard{padding:20px}.examCard .when{color:var(--accSoft);font-weight:900;font-size:12px;letter-spacing:.1em}
+.examCard h3{margin:8px 0 6px}.examCard p{color:#cfcbe0;line-height:1.55;margin:0 0 14px;font-size:14px}
+.marksRow{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+.marksBar{height:10px;border-radius:999px;background:#ffffff16;overflow:hidden}
+.marksBar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acc1),var(--acc2));transition:width 1s cubic-bezier(.22,1.2,.36,1)}
+.hwItem{padding:13px 0;border-bottom:1px solid #ffffff1c;animation:msgIn .45s cubic-bezier(.34,1.7,.4,1) both}
+.hwItem small{color:var(--accSoft);font-weight:900;letter-spacing:.06em}
+.hwItem p{margin:4px 0 0;color:#e7e5f4;line-height:1.5}
+.waPreview{background:#0b3d2e;border:1px solid #22c55e44;border-radius:18px;padding:15px;line-height:1.55;font-size:14.5px}
+.waPreview small{color:#86efac;font-weight:900;letter-spacing:.08em}
+.feats8{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(min-width:850px){.feats8{grid-template-columns:repeat(4,1fr)}}
+.diaryGrid{display:grid;gap:12px}@media(min-width:850px){.diaryGrid{grid-template-columns:repeat(3,1fr)}}
+/* scene extras */
+.sun{position:absolute;top:5%;right:7%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#fef9c3 0%,#fde68a55 42%,transparent 72%);animation:sunPulse 5s ease-in-out infinite}
+@keyframes sunPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.14);opacity:1}}
+.bird{position:absolute;left:-70px;animation:birdFly linear infinite;opacity:.75}
+.bird svg{width:34px;height:14px;stroke:#bae6fd;fill:none;stroke-width:2.2;stroke-linecap:round;animation:flap .55s ease-in-out infinite alternate;transform-origin:center}
+@keyframes birdFly{from{transform:translate(0,0)}to{transform:translate(calc(100vw + 160px),-46px)}}
+@keyframes flap{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.rays{position:absolute;inset:-20% 0 auto 0;height:75%;background:repeating-linear-gradient(102deg,transparent 0 90px,#5eead412 90px 150px,transparent 150px 260px);filter:blur(6px);animation:raySway 11s ease-in-out infinite alternate;transform-origin:top center}
+@keyframes raySway{from{transform:rotate(-2.4deg) translateX(-24px)}to{transform:rotate(2.4deg) translateX(24px)}}
+.fish{position:absolute;left:-70px;width:36px;height:17px;border-radius:50%;background:linear-gradient(90deg,#2dd4bf66,#22d3ee88);animation:swim linear infinite}
+.fish:before{content:"";position:absolute;left:-13px;top:1px;border:7px solid transparent;border-right:13px solid #22d3ee77}
+.fish:after{content:"";position:absolute;right:7px;top:5px;width:4px;height:4px;border-radius:50%;background:#06202a}
+.fish.rev{animation-name:swimRev}
+.fish.rev:before{left:auto;right:-13px;border-right-color:transparent;border-left:13px solid #22d3ee77}
+.fish.rev:after{right:auto;left:7px}
+@keyframes swim{0%{transform:translate(0,0)}25%{transform:translate(28vw,-16px)}50%{transform:translate(55vw,8px)}75%{transform:translate(82vw,-12px)}100%{transform:translate(calc(100vw + 140px),0)}}
+@keyframes swimRev{0%{transform:translate(calc(100vw + 140px),0)}25%{transform:translate(72vw,14px)}50%{transform:translate(45vw,-8px)}75%{transform:translate(18vw,12px)}100%{transform:translate(0,0)}}
+
+/* ===== chosen designs: 1 smoked glass cafe / 2 sky hotel / 3 ocean school ===== */
+/* --- Option 1: Smoked Glass dark cafe (gold + cream serif) --- */
+body[data-mode="cafe"]{--bg:#0b0b0e;--bgA:#17171c;--glow1:#6b4a1e99;--glow2:#3d2c1499;--glow3:#241a0d99;--acc1:#e3c07f;--accMid:#c9a86a;--acc2:#a87f45;--acc3:#ecd3a3;--accSoft:#ecd3a3;--onAcc:#241a08;--accShadow:#c9a86a44;--accGlow:#c9a86a88;--specialA:#3a2c14cc;--specialB:#241a0dcc;--mascot1:#7a5c8f;--mascot2:#a87f45;--mascot3:#e3c07f;--mascotArm:#5b4a68;color:#f5efe6}
+body[data-mode="cafe"] h1,body[data-mode="cafe"] h2,body[data-mode="cafe"] .logo{font-family:"Playfair Display",serif;font-weight:600;letter-spacing:.01em}
+body[data-mode="cafe"] .hero h1{font-weight:500}
+body[data-mode="cafe"] .card h3{font-family:"Playfair Display",serif;font-size:18px;font-weight:600}
+body[data-mode="cafe"] .glass{background:rgba(24,21,17,.62);border-color:#c9a86a30;box-shadow:inset 0 1px 0 #f5efe622,0 24px 60px #000a}
+body[data-mode="cafe"] .card{background:rgba(23,23,28,.78);border-color:#c9a86a26}
+body[data-mode="cafe"] .price{font-family:"Playfair Display",serif;font-size:19px;color:#ecd3a3}
+body[data-mode="cafe"] .chip{border-radius:17px;padding:13px 17px;border-color:#c9a86a33;background:#ffffff08}
+body[data-mode="cafe"] .chip.on{background:linear-gradient(145deg,#ecd3a3,#c9a86a);color:#241a08;box-shadow:0 10px 26px #c9a86a55}
+body[data-mode="cafe"] .eyebrow{color:#c9a86a}
+body[data-mode="cafe"] #dock{background:rgba(20,18,15,.72);border-color:#c9a86a38}
+body[data-mode="cafe"] .tag{background:#c9a86a;color:#241a08}
+body[data-mode="cafe"] .search{border-radius:20px;border-color:#c9a86a30}
+/* --- Option 2: Sky hotel (deep blue, clouds, Playfair + Jakarta) --- */
+body[data-mode="hotel"]{--bg:#0b1e4b;--bgA:#14407f;--glow1:#1d5fc4aa;--glow2:#3a7bff77;--glow3:#0e2c66aa;--acc1:#3a7bff;--accMid:#57a7ff;--acc2:#8ec8ff;--acc3:#d6e9ff;--accSoft:#bfe1ff;--onAcc:#ffffff;--accShadow:#3a7bff55;--accGlow:#8ec8ff99;--specialA:#14407fcc;--specialB:#1d5fc4cc;--mascot1:#bfe1ff;--mascot2:#57a7ff;--mascot3:#3a7bff;--mascotArm:#2f6fe0;font-family:"Plus Jakarta Sans",Manrope,system-ui,sans-serif}
+body[data-mode="hotel"] h1,body[data-mode="hotel"] h2,body[data-mode="hotel"] .logo{font-family:"Playfair Display",serif;font-weight:600}
+body[data-mode="hotel"] .glass{background:linear-gradient(160deg,rgba(214,233,255,.17),rgba(58,123,255,.10));border-color:#d6e9ff3d;box-shadow:inset 0 1px 0 #ffffff4d,0 24px 60px #04122e99}
+body[data-mode="hotel"] .service{background:linear-gradient(165deg,rgba(214,233,255,.2),rgba(58,123,255,.12))}
+body[data-mode="hotel"] .btn{box-shadow:0 14px 34px #3a7bff66}
+body[data-mode="hotel"] .sun{width:52px;height:52px;background:transparent;box-shadow:17px 7px 0 0 #eaf6ff;filter:drop-shadow(0 0 22px #bfe1ffcc)}
+body[data-mode="hotel"] .cloud{background:radial-gradient(closest-side,#ffffff66,#ffffff00)}
+body[data-mode="hotel"] .eyebrow{color:#8ec8ff}
+/* --- Option 3: Ocean Dive school (deep blue waves, teal, light glass) --- */
+body[data-mode="school"]{--bg:#041e42;--bgA:#062a5e;--glow1:#0a4da6aa;--glow2:#1193d677;--glow3:#063a6eaa;--acc1:#1193d6;--accMid:#2ec5e8;--acc2:#2ee6c8;--acc3:#aee9ff;--accSoft:#aee9ff;--onAcc:#ffffff;--accShadow:#1193d655;--accGlow:#2ec5e899;--specialA:#0a4da6cc;--specialB:#1193d6cc;--mascot1:#aee9ff;--mascot2:#2ec5e8;--mascot3:#1193d6;--mascotArm:#0a7ab8;font-family:"Plus Jakarta Sans",Manrope,system-ui,sans-serif}
+body[data-mode="school"] h1,body[data-mode="school"] h2,body[data-mode="school"] h3{font-family:"Plus Jakarta Sans",Manrope,sans-serif;font-weight:800;letter-spacing:-.01em}
+body[data-mode="school"] .glass{background:linear-gradient(160deg,rgba(230,247,255,.17),rgba(17,147,214,.11));border-color:#aee9ff36;box-shadow:inset 0 1px 0 #ffffff40,0 24px 60px #02122c99}
+body[data-mode="school"] .hotelHero{position:relative;overflow:hidden;background:linear-gradient(165deg,rgba(10,77,166,.55),rgba(6,42,94,.5));padding-bottom:86px}
+.heroWave{position:absolute;left:0;right:0;bottom:0;width:100%;height:74px;pointer-events:none}
+body[data-mode="school"] .feat .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,#1193d6,#2ec5e8);box-shadow:0 10px 24px #1193d655;margin-bottom:4px}
+body[data-mode="school"] .feat .ic svg{stroke:#fff;width:27px;height:27px}
+body[data-mode="school"] .feats8 .feat:nth-child(2) .ic{background:linear-gradient(145deg,#2ec5e8,#2ee6c8)}
+body[data-mode="school"] .feats8 .feat:nth-child(3) .ic{background:linear-gradient(145deg,#7c5cff,#1193d6)}
+body[data-mode="school"] .feats8 .feat:nth-child(4) .ic{background:linear-gradient(145deg,#ff9a3d,#ff6b9d)}
+body[data-mode="school"] .feats8 .feat:nth-child(5) .ic{background:linear-gradient(145deg,#2ee6c8,#1193d6)}
+body[data-mode="school"] .feats8 .feat:nth-child(6) .ic{background:linear-gradient(145deg,#1193d6,#7c5cff)}
+body[data-mode="school"] .feats8 .feat:nth-child(7) .ic{background:linear-gradient(145deg,#0a4da6,#2ec5e8)}
+body[data-mode="school"] .feats8 .feat:nth-child(8) .ic{background:linear-gradient(145deg,#2ee6c8,#7c5cff)}
+body[data-mode="school"] .service svg{background:linear-gradient(145deg,#1193d6,#2ec5e8);stroke:#fff;border-radius:15px;padding:9px;width:52px;height:52px;box-shadow:0 10px 24px #1193d655}
+body[data-mode="school"] .eyebrow{color:#2ec5e8}
+body[data-mode="school"] .chatBox{background:rgba(4,34,72,.78)}
+body[data-mode="school"] #dock{background:rgba(230,247,255,.14);border-color:#aee9ff40}
+
+#mascot #coreGlow{transform-box:fill-box;transform-origin:center;animation:corePulse 2.2s ease-in-out infinite}
+@keyframes corePulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.18);opacity:.25}}
+#buddySvg{filter:drop-shadow(0 10px 18px #0007)}
+
+/* mascot outfits + props + mode idle play */
+#mascot .outfit,#mascot .prop{display:none}
+#mascot[data-mode="cafe"] .outfit-cafe,#mascot[data-mode="cafe"] .prop-cafe,
+#mascot[data-mode="hotel"] .outfit-hotel,#mascot[data-mode="hotel"] .prop-hotel,
+#mascot[data-mode="school"] .outfit-school,#mascot[data-mode="school"] .prop-school{display:block;animation:hatPop .55s cubic-bezier(.34,2,.4,1)}
+#mascot .spoonPlay,#mascot .forkPlay,#mascot .beanPlay,#mascot .bellRing,#mascot .scrollPlay,#mascot .ballPlay{transform-box:fill-box;transform-origin:center}
+#mascot .spoonPlay{animation:spoonJuggle 1.5s ease-in-out infinite}
+#mascot .forkPlay{animation:forkJuggle 1.5s .4s ease-in-out infinite}
+#mascot .beanPlay{animation:beanSpin 2.6s linear infinite}
+@keyframes spoonJuggle{0%,100%{transform:translateY(0) rotate(-14deg)}30%{transform:translateY(-17px) rotate(38deg)}55%{transform:translateY(-22px) rotate(150deg)}80%{transform:translateY(-7px) rotate(300deg)}}
+@keyframes forkJuggle{0%,100%{transform:translateY(0) rotate(12deg)}35%{transform:translateY(-15px) rotate(-42deg)}60%{transform:translateY(-20px) rotate(-160deg)}85%{transform:translateY(-6px) rotate(-310deg)}}
+@keyframes beanSpin{from{transform:rotate(0) translateY(0)}50%{transform:rotate(180deg) translateY(-9px)}to{transform:rotate(360deg) translateY(0)}}
+#mascot .bellRing{transform-origin:50% 8%;animation:bellShake .9s ease-in-out infinite}
+@keyframes bellShake{0%,100%{transform:rotate(0)}12%{transform:rotate(17deg)}26%{transform:rotate(-15deg)}40%{transform:rotate(11deg)}54%{transform:rotate(-8deg)}68%{transform:rotate(4deg)}82%{transform:rotate(0)}}
+#mascot .ringArc{animation:ringPulse .9s ease-out infinite}
+@keyframes ringPulse{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+#mascot .scrollPlay{animation:scrollWave 1.7s ease-in-out infinite}
+@keyframes scrollWave{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(11deg) translateY(-8px)}}
+#mascot .ballPlay{transform-origin:50% 100%;animation:ballBounce 1.15s cubic-bezier(.34,1.4,.4,1) infinite}
+@keyframes ballBounce{0%,100%{transform:translateY(0) scale(1.14,.82)}35%{transform:translateY(-24px) scale(.94,1.08)}55%{transform:translateY(-28px) scale(1,1)}78%{transform:translateY(-4px) scale(1.05,.94)}}
+#mascot[data-mode="cafe"] .armR{animation:armPlayR 1.5s ease-in-out infinite}
+#mascot[data-mode="cafe"] .armL{animation:armPlayL 1.5s .4s ease-in-out infinite}
+@keyframes armPlayR{0%,100%{transform:rotate(0)}35%{transform:rotate(-58deg)}65%{transform:rotate(-24deg)}}
+@keyframes armPlayL{0%,100%{transform:rotate(0)}35%{transform:rotate(52deg)}65%{transform:rotate(20deg)}}
+#mascot[data-mode="hotel"] .armR{animation:armRing .9s ease-in-out infinite}
+#mascot[data-mode="hotel"] .armL{animation:swayL 2.2s ease-in-out infinite alternate}
+@keyframes armRing{0%,100%{transform:rotate(-34deg)}25%{transform:rotate(-52deg)}50%{transform:rotate(-28deg)}75%{transform:rotate(-48deg)}}
+#mascot[data-mode="school"] .armR{animation:armCheerR 1.15s ease-in-out infinite}
+#mascot[data-mode="school"] .armL{animation:armCheerL 1.15s ease-in-out infinite}
+@keyframes armCheerR{0%,100%{transform:rotate(-16deg)}45%{transform:rotate(-128deg)}}
+@keyframes armCheerL{0%,100%{transform:rotate(16deg)}45%{transform:rotate(128deg)}}
+#mascot.celebrate[data-mode] .armL{animation:waveL .32s ease-in-out infinite alternate}
+#mascot.celebrate[data-mode] .armR{animation:waveR .32s ease-in-out infinite alternate}
+#mascot.sad[data-mode] .armL{animation:none;transform:rotate(20deg)}
+#mascot.sad[data-mode] .armR{animation:none;transform:rotate(-20deg)}
+</style></head><body data-mode="school"><div id="scene" aria-hidden="true"><div id="sceneSchool"><div class="rays"></div><span class="fish" style="top:66%;animation-duration:34s;animation-delay:-9s"></span><span class="fish rev" style="top:78%;animation-duration:42s;animation-delay:-22s"></span><span class="fish" style="top:86%;width:26px;height:13px;animation-duration:28s;animation-delay:-17s"></span><span class="bubbleP" style="left:5%;width:16px;height:16px;animation-duration:13s;animation-delay:-3s"></span><span class="bubbleP" style="left:13%;width:26px;height:26px;animation-duration:17s;animation-delay:-8s"></span><span class="bubbleP" style="left:22%;width:12px;height:12px;animation-duration:11s;animation-delay:-1s"></span><span class="bubbleP" style="left:34%;width:20px;height:20px;animation-duration:15s;animation-delay:-6s"></span><span class="bubbleP" style="left:47%;width:14px;height:14px;animation-duration:12s;animation-delay:-10s"></span><span class="bubbleP" style="left:59%;width:30px;height:30px;animation-duration:19s;animation-delay:-4s"></span><span class="bubbleP" style="left:70%;width:15px;height:15px;animation-duration:12s;animation-delay:-7s"></span><span class="bubbleP" style="left:79%;width:22px;height:22px;animation-duration:16s;animation-delay:-2s"></span><span class="bubbleP" style="left:88%;width:13px;height:13px;animation-duration:11s;animation-delay:-9s"></span><span class="bubbleP" style="left:95%;width:24px;height:24px;animation-duration:18s;animation-delay:-5s"></span><div class="waves"><svg class="w2" viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0 64 Q 90 30 180 64 T 360 64 T 540 64 T 720 64 T 900 64 T 1080 64 T 1260 64 T 1440 64 L1440 130 L0 130 Z" fill="#0e749055"/></svg><svg viewBox="0 0 1440 130" preserveAspectRatio="none"><path d="M0 64 Q 90 30 180 64 T 360 64 T 540 64 T 720 64 T 900 64 T 1080 64 T 1260 64 T 1440 64 L1440 130 L0 130 Z" fill="#14b8a63d"/></svg></div></div></div>
+<header class="glass"><div class="logo">Buddy <span>MenuKart</span> · <span id="logoMode">School</span></div><nav class="social"><a href="https://wa.me/917073902309" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+917073902309">Call</a></nav></header>
+<main class="wrap">
+
+
+
+
+<div class="mode on" id="mode-school">
+<section class="glass hotelHero"><div class="eyebrow">SCHOOL AUTOMATION SYSTEM</div><h2>From admission to results,<br><em style="font-family:'Playfair Display';background:linear-gradient(90deg,var(--acc1),var(--acc2));-webkit-background-clip:text;color:transparent">everything on WhatsApp.</em></h2>
+<p>AI answers admission enquiries on WhatsApp, teachers' homework reaches parents the moment it is uploaded, exam and fee reminders go out automatically, and results land subject-wise on the parents' phone. The school office stops chasing — the system does it.</p>
+<div class="cta" style="justify-content:center"><button class="btn" data-go="#aiEnquiry">Try the AI enquiry</button><button class="btn ghost" data-go="#admission">Online admission</button></div>
+<svg class="heroWave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 Q 120 14 240 52 T 480 52 T 720 52 T 960 52 T 1200 52 T 1440 52 L1440 90 L0 90 Z" fill="#2ec5e833"/><path d="M0 66 Q 120 34 240 66 T 480 66 T 720 66 T 960 66 T 1200 66 T 1440 66 L1440 90 L0 90 Z" fill="#1193d655"/></svg></section>
+
+<section><div class="secHead"><div><h2>What the school system does</h2><p>Eight automations working together — parents get everything on WhatsApp, the office gets its time back.</p></div></div>
+<div class="feats8">
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8.5 9.5h7m-7 3.5h4.5"/></svg></span><h3>AI admission enquiry</h3><p>Parents ask about fees, classes and facilities on WhatsApp — AI replies instantly, day or night.</p></div>
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5m-5 4h5"/></svg></span><h3>Admission management</h3><p>Parent details are collected, the form is filled online, and the school team is notified at once.</p></div>
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2zM5 20a2 2 0 0 1 2-2h12M9 7h6"/></svg></span><h3>Homework updates</h3><p>The teacher uploads homework and it reaches every parent on WhatsApp in the same minute.</p></div>
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M8 3v4m8-4v4M9 15h3"/></svg></span><h3>Exam &amp; worksheet reminders</h3><p>Dates, subjects and syllabus are reminded before every exam and worksheet — no last-day panic.</p></div>
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="m4 11 12-5v12L4 13zM16 9a4 4 0 0 1 0 6M7 13.5V19a1.5 1.5 0 0 0 3 0v-4"/></svg></span><h3>Notices &amp; school diary</h3><p>Holidays, PTM, functions and events — one click and every parent knows.</p></div>
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-8"/></svg></span><h3>Results, subject-wise</h3><p>Marks go to parents subject by subject, with the report card PDF ready to download.</p></div>
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21zM9.5 8h5m-5 4h5"/></svg></span><h3>Automatic fee reminders</h3><p>Reminders go out on their own before the due date, with UPI payment and a digital receipt.</p></div>
+<div class="glass feat"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></span><h3>Attendance &amp; absent alert</h3><p>Class-wise attendance in seconds; absent students' parents are alerted the same morning.</p></div>
+</div></section>
+
+<section id="aiEnquiry"><div class="secHead"><div><h2>AI Admission Enquiry on WhatsApp</h2><p>A parent messages at 9 PM asking about fees — AI answers in seconds with fees, classes and facilities. No staff needed, no enquiry lost. Tap a question and watch.</p></div></div>
+<div class="chatBox"><div class="chatHead"><span class="ava">S</span><span><strong>School Admission Desk</strong><small>● AI online — replies instantly</small></span></div>
+<div id="chatLog"><div class="msg ai">Namaste! Admission ke baare mein kuch bhi poochhiye — fees, classes, facilities ya admission process. Main turant jawab dungi.</div></div>
+<div class="askChips" id="askChips">
+<button data-ask="fees">Class 5 ki fees kitni hai?</button>
+<button data-ask="classes">Kaunsi classes hain?</button>
+<button data-ask="facilities">Facilities kya-kya hain?</button>
+<button data-ask="process">Admission kaise hoga?</button>
+</div></div></section>
+
+<section id="admission"><div class="secHead"><div><h2>Admission Management</h2><p>From the first enquiry to the confirmed seat — parent details are collected, the form is filled online, the team is notified, and the application number reaches WhatsApp.</p></div></div>
+<div class="steps" style="margin-bottom:14px">
+<div class="glass stepCard"><span class="num">1</span><h3>Enquiry comes in</h3><p>AI answers fees, classes and facilities on WhatsApp and collects the parent's name and number.</p></div>
+<div class="glass stepCard"><span class="num">2</span><h3>Details collected</h3><p>Student name, class and parent details are taken right in the chat — no office visit needed.</p></div>
+<div class="glass stepCard"><span class="num">3</span><h3>Form filled online</h3><p>The parent fills the admission form on the phone and gets an application number instantly.</p></div>
+<div class="glass stepCard"><span class="num">4</span><h3>Team notified</h3><p>The admission team sees the new application immediately and calls to confirm the seat.</p></div>
+</div>
+<div class="formGrid"><div class="glass panel">
+<label>Student name</label><input type="text" id="studentName" placeholder="Full name">
+<label>Class</label><select id="studentClass"><option>Nursery</option><option>Class 1</option><option>Class 5</option><option>Class 8</option><option>Class 10</option><option>Class 12</option></select>
+<label>Parent name</label><input type="text" id="parentName" placeholder="Father / mother name">
+<label>Parent WhatsApp number</label><input type="text" id="parentPhone" placeholder="+91 ">
+<div style="height:16px"></div><button class="btn" id="admissionBtn" style="width:100%">Submit admission form</button>
+<p id="admissionMsg" style="font-weight:800;color:#86efac"></p></div>
+<div class="glass panel"><h3>Admission Team — Live</h3><p style="color:#cfcbe0">Every new application lands here the second it is submitted.</p><div id="teamList">
+<div class="staffRow"><span>APP-7K2QX9 — Aarav Sharma, Class 5</span><strong style="color:var(--accSoft)">Call pending</strong></div>
+<div class="staffRow"><span>APP-3M8PL2 — Diya Patel, Nursery</span><strong style="color:#86efac">Seat confirmed</strong></div>
+<div class="staffRow"><span>APP-9T4RD6 — Kabir Singh, Class 8</span><strong style="color:#cfcbe0">Documents awaited</strong></div></div>
+<p style="color:#cfcbe0;line-height:1.55;margin-top:14px">Parents also get the confirmation and application number on WhatsApp, so nobody has to call the office to ask “form mila kya?”</p></div></div></section>
+
+<section id="homework"><div class="secHead"><div><h2>Homework Updates</h2><p>The teacher uploads the day's homework once — it reaches every parent of that class on WhatsApp immediately. No diary copying, no “homework mila hi nahi”.</p></div></div>
+<div class="formGrid"><div class="glass panel"><h3>Teacher — Upload Homework</h3>
+<label>Class</label><select id="hwClass"><option>Class 5-A</option><option>Class 8-B</option><option>Class 10-A</option></select>
+<label>Subject</label><select id="hwSubject"><option>Maths</option><option>English</option><option>Science</option><option>Hindi</option><option>Social Science</option></select>
+<label>Homework</label><input type="text" id="hwText" placeholder="For example: Chapter 7, questions 1–10" style="width:100%">
+<div style="height:14px"></div><button class="btn" id="hwBtn" style="width:100%">Upload &amp; send to all parents</button>
+<p id="hwMsg" style="font-weight:800;color:#86efac"></p></div>
+<div class="glass panel"><h3>Today's Homework — Parents' WhatsApp</h3><div id="hwList">
+<div class="hwItem"><small>CLASS 5-A · MATHS</small><p>Fractions worksheet — page 42, questions 1 to 8. Bring the notebook tomorrow.</p></div>
+<div class="hwItem"><small>CLASS 8-B · SCIENCE</small><p>Draw and label the water cycle. Chapter test on Friday.</p></div>
+<div class="hwItem"><small>CLASS 10-A · ENGLISH</small><p>Write a 150-word paragraph on “My Aim in Life”.</p></div></div>
+<div style="height:12px"></div><div class="waPreview" id="hwPreview"><small>WHATSAPP TO PARENTS</small><br>Namaste! Aaj ka homework bhej diya gaya hai. Bachche ki class ka homework upar dekh sakte hain.</div></div></div></section>
+
+<section id="exams"><div class="secHead"><div><h2>Exam &amp; Worksheet Reminders</h2><p>Before every exam and worksheet, parents get the date, subjects and syllabus on WhatsApp — early enough to prepare, not the night before.</p></div></div>
+<div class="examGrid">
+<div class="glass examCard"><span class="when">UNIT TEST · STARTS MONDAY</span><h3>Class 6–10 Unit Test</h3><p>Maths, Science, English, Hindi and Social Science across five days. Syllabus: chapters completed till this month, shared subject-wise with the reminder.</p><button class="btn ghost" data-exam="Unit test reminder sent — dates, subjects and syllabus on every parent's WhatsApp.">Send exam reminder</button></div>
+<div class="glass examCard"><span class="when">WORKSHEET · EVERY FRIDAY</span><h3>Weekly Worksheets</h3><p>Maths and English worksheets go home every Friday. Parents get a reminder with the topics covered, so practice happens over the weekend.</p><button class="btn ghost" data-exam="Worksheet reminder sent to parents with this week's topics.">Send worksheet reminder</button></div>
+<div class="glass examCard"><span class="when">HALF-YEARLY · DATE SHEET READY</span><h3>Half-Yearly Exams</h3><p>The full date sheet with subjects and syllabus reaches parents in one message — and again three days before the first paper.</p><button class="btn ghost" data-exam="Half-yearly date sheet and syllabus sent to all parents.">Send date sheet</button></div>
+</div></section>
+
+<section id="notices"><div class="secHead"><div><h2>School Notices &amp; Diary</h2><p>Holidays, PTM, annual function, sports day — the whole school diary reaches parents in one click.</p></div></div>
+<div class="diaryGrid" style="margin-bottom:14px">
+<div class="glass examCard"><span class="when">HOLIDAY</span><h3>Friday — School Closed</h3><p>Holiday notice goes to every parent the evening before, with the reopening date.</p></div>
+<div class="glass examCard"><span class="when">PTM · SATURDAY 10 AM</span><h3>Parent-Teacher Meeting</h3><p>Parents get their class timing and room number, plus a reminder on the morning of the PTM.</p></div>
+<div class="glass examCard"><span class="when">EVENT</span><h3>Annual Function</h3><p>Date, time, dress code and reporting time — everything in one WhatsApp message.</p></div>
+</div>
+<div class="formGrid"><div class="glass panel"><h3>Latest Notices</h3><div id="noticeList">
+<div class="staffRow"><span>Annual function — Saturday, 10 AM</span><strong style="color:var(--accSoft)">New</strong></div>
+<div class="staffRow"><span>Unit test starts Monday</span><strong style="color:#cfcbe0">Class 6-10</strong></div>
+<div class="staffRow"><span>Holiday on Friday</span><strong style="color:#cfcbe0">All classes</strong></div></div></div>
+<div class="glass panel"><h3>Send a Notice</h3><p style="color:#cfcbe0">Type it once — it reaches all parents on WhatsApp in one click.</p>
+<input type="text" id="noticeText" placeholder="Type a notice — holiday, function, exam..." style="width:100%">
+<div style="height:10px"></div><button class="btn ghost" id="noticeBtn" style="width:100%">Send notice to all parents in one click</button><p id="noticeMsg" style="font-weight:800;color:#86efac"></p></div></div></section>
+
+<section id="attendance"><div class="secHead"><div><h2>Class Attendance &amp; Absent Alert</h2><p>The teacher picks the class, marks each student present or absent, and on submit the absent students' parents get an alert on WhatsApp.</p></div></div>
+<div class="glass panel"><label style="font-weight:800" for="attClass">Choose class</label>
+<select id="attClass" style="width:100%;padding:13px;border-radius:13px;border:1px solid #ffffff2a;background:#ffffff10;color:#fff;font:inherit;margin:8px 0 14px">
+<option>Class 5-A</option><option>Class 8-B</option><option>Class 10-A</option></select>
+<p id="attCount" style="font-weight:900;color:var(--accSoft);margin:0 0 6px"></p><div id="attList"></div>
+<p style="color:#cfcbe0;margin:12px 0 0">Attendance is saved class-wise, so the monthly attendance report can be taken out anytime.</p>
+<div style="height:14px"></div><button class="btn" id="attSubmit" style="width:100%">Submit attendance — alert absent parents</button>
+<p id="attMsg" style="font-weight:800;color:#86efac"></p></div></section>
+
+<section id="results"><div class="secHead"><div><h2>Results — Subject-Wise Marks</h2><p>Parents receive marks subject by subject on WhatsApp, and the full report card PDF downloads by roll number.</p></div></div>
+<div class="formGrid"><div class="glass panel" id="schoolReport"><h3>Report Card by Roll Number</h3><p style="color:#cfcbe0">Enter the roll number to see subject-wise marks and download the report card PDF.</p>
+<input type="text" id="rollNo" placeholder="Roll number, for example 12" style="width:100%">
+<div style="height:10px"></div><button class="btn" id="reportBtn">Show marks &amp; download PDF</button>
+<p id="reportMsg" style="font-weight:800;color:#86efac"></p></div>
+<div class="glass panel"><h3 id="marksTitle">Subject-Wise Marks</h3><div id="marksBox"><p style="color:#cfcbe0;line-height:1.55">Enter a roll number and the marks appear here — Maths, English, Science, Hindi and Social Science, exactly as parents receive them.</p></div></div>
+</div></section>
+
+<section id="schoolFees"><div class="secHead"><div><h2>Automatic Fee Reminders</h2><p>Reminders go out on their own — a week before, three days before, and on the due date — each with a UPI payment link. Parents pay from the phone and the digital receipt arrives instantly.</p></div></div>
+<div class="steps" style="margin-bottom:14px">
+<div class="glass stepCard"><span class="num">7</span><h3>7 days before</h3><p>First gentle reminder on WhatsApp with the amount and UPI link.</p></div>
+<div class="glass stepCard"><span class="num">3</span><h3>3 days before</h3><p>Second reminder to parents who have not paid yet — paid parents are left alone.</p></div>
+<div class="glass stepCard"><span class="num">0</span><h3>On the due date</h3><p>Final reminder with one-tap UPI payment. No queue at the school office.</p></div>
+<div class="glass stepCard"><span class="num">✓</span><h3>Digital receipt</h3><p>The moment payment lands, the receipt reaches the parent's WhatsApp.</p></div>
+</div>
+<div class="glass panel"><h3>Fee Reminder + UPI Payment + Digital Receipt</h3><p style="color:#cfcbe0;line-height:1.55">Try it: send the reminder, pay by UPI, and download the digital receipt.</p>
+<button class="btn" data-school="Fee reminder sent on WhatsApp with the UPI payment link.">Send fee reminder</button>
+<div style="height:10px"></div><button class="btn ghost" id="upiBtn" style="width:100%">Pay fees via UPI</button>
+<p id="upiMsg" style="font-weight:800;color:#86efac"></p>
+<button class="btn ghost" id="receiptBtn" style="width:100%;display:none">Download digital receipt</button></div></section>
+
+<section><div class="secHead"><div><h2>Parent Services</h2><p>Everything a parent needs, one tap away.</p></div></div>
+<div class="serviceGrid" id="schoolServices"></div></section>
+
+<section><div class="formGrid">
+<div class="glass panel"><h3>Classes &amp; Gallery</h3><table>
+<tr><th>Nursery – Class 5</th><td>Activity-based learning</td></tr>
+<tr><th>Class 6 – 10</th><td>Smart classes, labs</td></tr>
+<tr><th>Class 11 – 12</th><td>Science, Commerce, Arts</td></tr>
+<tr><th>Campus gallery</th><td>Playground, library, computer lab, annual function</td></tr></table></div>
+<div class="glass panel"><h3>School Office</h3><p style="color:#cfcbe0;line-height:1.6">Admissions open for the new session.<br>Call / WhatsApp: +91 7073902309<br>Timing: 8 AM – 2 PM, Mon–Sat</p>
+<a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/917073902309" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</div></section>
+</div>
+<footer class="glass"><strong>Buddy MenuKart Solution, JJN</strong><br>For further inquiry, contact Aryan Saini: +91 7073902309<br><span style="font-size:13px">Admission, attendance, fees, homework and results on WhatsApp for schools.</span></footer>
+</main>
+
+<div id="mascot" data-mode="school" role="button" aria-label="Buddy penguin mascot — tap to play" tabindex="0"><div class="bubble" id="bubble">Hi! I'm Buddy the penguin — tap me!</div>
+<div id="buddyWrap"><svg id="buddySvg" viewBox="0 0 140 150" width="100%" aria-hidden="true">
+<defs><linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d4a63"/><stop offset=".55" stop-color="#273248"/><stop offset="1" stop-color="#161e2f"/></linearGradient>
+<linearGradient id="bellyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#f2f7fc"/><stop offset="1" stop-color="#dbe8f2"/></linearGradient>
+<linearGradient id="beakG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb03a"/><stop offset="1" stop-color="#f07d16"/></linearGradient>
+<radialGradient id="glossG" cx=".34" cy=".16" r=".6"><stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<linearGradient id="goldG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d488"/><stop offset="1" stop-color="#c9932f"/></linearGradient></defs>
+<ellipse id="buddyShadow" cx="70" cy="143" rx="33" ry="6" fill="#000" opacity=".38"/>
+
+<g class="armL"><path d="M38 84 Q13 92 12 116 Q12 128 21 125 Q34 120 40 99 Q42 90 38 84 Z" fill="url(#bodyG)" stroke="#101827" stroke-width="1.6"/><path d="M33 92 Q21 99 19 114" stroke="#5b6c8c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+<g class="armR"><path d="M102 84 Q127 92 128 116 Q128 128 119 125 Q106 120 100 99 Q98 90 102 84 Z" fill="url(#bodyG)" stroke="#101827" stroke-width="1.6"/><path d="M107 92 Q119 99 121 114" stroke="#5b6c8c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g>
+<path d="M36 141 Q33 130 50 129 Q67 130 64 141 Q60 146 55 141 Q50 147 45 141 Q40 146 36 141 Z" fill="url(#beakG)" stroke="#d97a1f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M76 141 Q73 130 90 129 Q107 130 104 141 Q100 146 95 141 Q90 147 85 141 Q80 146 76 141 Z" fill="url(#beakG)" stroke="#d97a1f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M70 28 C100 28 114 50 114 82 C114 112 96 133 70 133 C44 133 26 112 26 82 C26 50 40 28 70 28 Z" fill="url(#bodyG)" stroke="#101827" stroke-width="2"/>
+<path d="M70 45 C62 36 48 38 44 52 C40 68 44 108 56 122 C63 130 77 130 84 122 C96 108 100 68 96 52 C92 38 78 36 70 45 Z" fill="url(#bellyG)"/>
+<path d="M70 28 C100 28 114 50 114 82 C114 112 96 133 70 133 C44 133 26 112 26 82 C26 50 40 28 70 28 Z" fill="url(#glossG)"/>
+
+
+<g class="outfit outfit-school"><path d="M32 90 Q70 102 108 90 L106 126 Q70 138 34 126 Z" fill="#37415c" stroke="#1a2233" stroke-width="1.6"/><path d="M54 92 L70 112 L86 92" fill="none" stroke="#f6d488" stroke-width="3" stroke-linejoin="round"/><path d="M70 112 V132" stroke="#f6d488" stroke-width="2" opacity=".7"/></g>
+<path id="bellyHeart" d="M70 124c-4.6-3.4-6.8-5.7-6.8-8.1 0-1.9 1.4-3.1 3.1-3.1 1.5 0 2.8.9 3.7 2.2.9-1.3 2.2-2.2 3.7-2.2 1.7 0 3.1 1.2 3.1 3.1 0 2.4-2.2 4.7-6.8 8.1z" fill="#e05260"/>
+<path class="brow browL" d="M45 52 Q53 47.5 61 52" stroke="#3d4a63" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".55"/>
+<path class="brow browR" d="M79 52 Q87 47.5 95 52" stroke="#3d4a63" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".55"/>
+<g class="eye" id="eyeL"><ellipse cx="53" cy="66" rx="8.6" ry="11" fill="#1c2433"/><g class="pupil" id="pupilL"><circle cx="56" cy="62" r="2.6" fill="#fff"/><circle cx="50.4" cy="70.4" r="1.3" fill="#fff" opacity=".9"/></g><path d="M45.5 57.5 l-3.2-2.6M48 55 45.6 51.6" stroke="#1c2433" stroke-width="2.2" stroke-linecap="round"/></g>
+<g class="eye" id="eyeR"><ellipse cx="87" cy="66" rx="8.6" ry="11" fill="#1c2433"/><g class="pupil" id="pupilR"><circle cx="90" cy="62" r="2.6" fill="#fff"/><circle cx="84.4" cy="70.4" r="1.3" fill="#fff" opacity=".9"/></g><path d="M94.5 57.5 l3.2-2.6M92 55 l2.4-3.4" stroke="#1c2433" stroke-width="2.2" stroke-linecap="round"/></g>
+<ellipse cx="45" cy="80" rx="7" ry="4.6" fill="#ffa4b8" opacity=".75"/><ellipse cx="95" cy="80" rx="7" ry="4.6" fill="#ffa4b8" opacity=".75"/>
+<path id="mouth" d="M59 79 Q70 74 81 79 Q77 89 70 91 Q63 89 59 79 Z" fill="url(#beakG)" stroke="#d97a1f" stroke-width="1.8" stroke-linejoin="round"/>
+
+
+<g class="hat hat-school"><path d="M50 30 Q70 42 90 30 L90 44 Q70 55 50 44 Z" fill="#232838"/><polygon points="70,4 112,22 70,40 28,22" fill="#1f2430" stroke="#ffffff44" stroke-width="1.6"/><polygon points="70,10 97,22 70,34 43,22" fill="#2c3347"/><path d="M112 22 V44" stroke="#f6d488" stroke-width="3.4" stroke-linecap="round"/><circle cx="112" cy="48" r="5" fill="url(#goldG)"/></g>
+
+
+<g class="prop prop-school"><g class="scrollPlay"><rect x="114" y="52" width="13" height="34" rx="6" fill="#fff7ea" stroke="#e0c49c" stroke-width="1.6" transform="rotate(16 120 69)"/><path d="M112 66 h17" stroke="#c0392b" stroke-width="4" stroke-linecap="round" transform="rotate(16 120 69)"/></g>
+<g class="ballPlay"><circle cx="17" cy="128" r="10" fill="#2ec5e8" stroke="#1193d6" stroke-width="1.8"/><path d="M8 123 Q17 130 26 123 M9 134 Q17 127 25 134" stroke="#fff" stroke-width="2.2" fill="none"/></g></g>
+</svg></div></div>
+
+<nav id="dock" class="glass"><button data-dock="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11M17 3c-1.8 1.6-2.6 4-2.6 6.2 0 1.9.8 2.8 2.6 2.8V21"/></svg>Menu</button><button data-dock="kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13.5A4.5 4.5 0 1 1 8.6 4.9a5.5 5.5 0 0 1 6.8 0A4.5 4.5 0 1 1 17 13.5V18H7zM7 21h10"/></svg>Kitchen</button><button data-dock="waiter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0M2.5 20h19M12 9V7"/></svg>Waiter</button><button data-dock="bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Bag<span class="badge" id="badge" style="display:none">0</span></button></nav>
+
+
+<div class="toast" id="toast"></div>
+<script>
+const MENU=[];
+const _dummy={};const $=s=>document.querySelector(s)||(_dummy[s]||(_dummy[s]=document.createElement('div'))), $$=s=>[...document.querySelectorAll(s)];
+const params=new URLSearchParams(location.search);
+window.tableNo=(params.get('table')||'5').replace(/[^A-Za-z0-9-]/g,'').slice(0,6)||'5'; window.TABLE=window.tableNo;
+$('#tableNote').textContent='You are ordering for Table '+window.tableNo+' — picked up automatically from the QR.';
+let cat='All',query='',saved=new Set();
+window.cart={}; window.ITEMS={}; MENU.forEach((it,i)=>{it.id='i'+i;window.ITEMS[it.id]=it});
+const BEST=new Set(['Paneer Tikka','Cold Coffee','Margherita Pizza','Chilli Paneer','Masala Dosa','Oreo Shake']);
+const cats=['All','Saved',...new Set(MENU.map(i=>i.c))];
+$('#cats').innerHTML=cats.map(c=>'<button class="chip'+(c==='All'?' on':'')+'" data-cat="'+c+'">'+c+'</button>').join('');
+$('#menuCount').textContent=MENU.length+' items with photos · search or pick a category';
+function money(p){return p==null?'Price on request':'₹'+p}
+function render(){
+ const list=MENU.filter(it=>(cat==='All'||(cat==='Saved'?saved.has(it.id):it.c===cat))&&it.n.toLowerCase().includes(query));
+ $('#empty').style.display=list.length?'none':'block';
+ $('#grid').innerHTML=list.map((it,idx)=>{const q=window.cart[it.id]||0;return '<article class="card" style="animation-delay:'+Math.min(idx,14)*45+'ms">' + '<img loading="lazy" decoding="async" src="../menu-photos/'+it.img.replace('.jpg','.svg')+'" alt="'+it.n+'"><div class="cardBody">'+(BEST.has(it.n)?'<span class="tag">BESTSELLER</span>':'')+'<h3><span class="veg"></span>'+it.n+'</h3><div class="price">'+money(it.p)+'</div><div class="row"><button class="heart'+(saved.has(it.id)?' on':'')+'" data-save="'+it.id+'" aria-label="Save '+it.n+'">♥</button>'+
+ (q?'<div class="step"><button data-dec="'+it.id+'">−</button><strong>'+q+'</strong><button data-inc="'+it.id+'">+</button></div>':'<button class="add" data-inc="'+it.id+'">ADD</button>')+'</div></div></article>'}).join('');
+ updateCart();
+}
+function totals(){let n=0,t=0;for(const id in window.cart){n+=window.cart[id];const p=window.ITEMS[id].p;if(p)t+=p*window.cart[id]}return{n,t}}
+function updateCart(){const{n,t}=totals();$('#cartBar').classList.toggle('show',n>0);const bd=$('#badge');if(bd){bd.style.display=n?'grid':'none';bd.textContent=n}
+ $('#cartInfo').textContent=n+' item'+(n===1?'':'s');$('#cartTotal').textContent='₹'+t;$('#drawerTotal').textContent=n?'Total ₹'+t:'';
+ $('#splitOut').textContent='Each person pays ₹'+Math.ceil(t/Math.max(1,+$('#splitN').value||1))+' of ₹'+t;
+ $('#cartLines').innerHTML=n?Object.keys(window.cart).map(id=>{const it=window.ITEMS[id];return '<div class="row" style="padding:10px 0;border-bottom:1px solid #ffffff1c"><span>'+it.n+' × '+window.cart[id]+'</span><span>'+money(it.p==null?null:it.p*window.cart[id])+'</span><span class="step"><button data-dec="'+id+'">−</button><button data-inc="'+id+'">+</button></span></div>'}).join(''):'<p style="color:#cfcbe0">Your bag is empty. Add something tasty from the menu.</p>'}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buddy={y:RM?0:-72,vy:0,rot:0,targetRot:0,rotV:0,sq:1,sqV:0,tilt:0,px:innerWidth/2,py:innerHeight/2,mood:'',moodTimer:0};
+function setMouth(kind){const mo=$('#mouth');mo.setAttribute('fill','url(#beakG)');
+ if(kind==='open'){mo.setAttribute('d','M57 78 Q70 72 83 78 Q80 95 70 97 Q60 95 57 78 Z')}
+ else if(kind==='sad'){mo.setAttribute('d','M60 85 Q70 80 80 85 Q76 93 70 94 Q64 93 60 85 Z')}
+ else if(kind==='o'){mo.setAttribute('d','M64 80 Q70 77 76 80 Q74 89 70 90 Q66 89 64 80 Z')}
+ else{mo.setAttribute('d','M59 79 Q70 74 81 79 Q77 89 70 91 Q63 89 59 79 Z')}}
+function bubbleSay(msg){const b=$('#bubble');b.textContent=msg;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function burst(count){if(RM)return;const host=$('#mascot'),cols=['#fbbf24','#fb7185','#a78bfa','#86efac','#fde68a'];
+ for(let i=0;i<count;i++){const st=document.createElement('span');st.className='burstStar';st.textContent='\u2726';
+  st.style.color=cols[i%cols.length];host.appendChild(st);
+  const ang=Math.random()*Math.PI*2,dist=44+Math.random()*46;
+  st.animate([{transform:'translate(-50%,-50%) scale(.5) rotate(0deg)',opacity:1},
+   {transform:'translate(calc(-50% + '+(Math.cos(ang)*dist)+'px),calc(-50% + '+(Math.sin(ang)*dist-26)+'px)) scale(1.25) rotate('+(Math.random()*260-130)+'deg)',opacity:0}],
+   {duration:720+Math.random()*320,easing:'cubic-bezier(.17,.84,.44,1)'}).onfinish=()=>st.remove()}}
+function buddyJump(power){if(buddy.y>=-1||power>11)buddy.vy=-power}
+function mascot(msg,mood){bubbleSay(msg);const m=$('#mascot');buddy.mood=mood||'';m.className=mood||'';
+ clearTimeout(buddy.moodTimer);
+ if(mood==='celebrate'){setMouth('open');burst(14);
+  [0,360,720].forEach(function(d,i){setTimeout(function(){buddyJump(11.5-i);if(i===1)burst(10)},RM?0:d)})}
+ else if(mood==='sad'){setMouth('sad');buddy.sqV-=0.05}
+ else{setMouth('smile');buddyJump(5.5)}
+ buddy.moodTimer=setTimeout(function(){buddy.mood='';m.className='';setMouth('smile')},2800)}
+const TAP_LINES={cafe:['Hehe! Boing! Tap ADD, I will catch it!','Wheee! One more spin!','Yum yum! What shall we order?'],
+hotel:['Boing! Room service? I am ready!','Wheee! Check-in time!','Hehe! Fresh towels, coming up!'],
+school:['Boing! Attendance time — present!','Wheee! Homework done?','Hehe! Fees, results, all sorted!']};
+let tapIdx=0;
+function buddyTap(){buddyJump(12.5);if(!RM)buddy.targetRot+=360;burst(9);setMouth('open');
+ const lines=TAP_LINES[window.currentMode||'cafe'];bubbleSay(lines[tapIdx++%lines.length]);
+ clearTimeout(buddy.moodTimer);buddy.moodTimer=setTimeout(function(){if(!buddy.mood)setMouth('smile')},1600)}
+$('#mascot').addEventListener('click',buddyTap);
+$('#mascot').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();buddyTap()}});
+addEventListener('pointermove',function(e){buddy.px=e.clientX;buddy.py=e.clientY},{passive:true});
+addEventListener('touchmove',function(e){if(e.touches[0]){buddy.px=e.touches[0].clientX;buddy.py=e.touches[0].clientY}},{passive:true});
+(function blink(){setTimeout(function(){['#eyeL','#eyeR'].forEach(function(id){$(id).style.transform='scaleY(.1)'});
+ setTimeout(function(){['#eyeL','#eyeR'].forEach(function(id){$(id).style.transform='scaleY(1)'})},130);blink()},2400+Math.random()*2200)})();
+(function buddyLoop(t){requestAnimationFrame(buddyLoop);
+ if(buddy.y<0||buddy.vy<0){buddy.vy+=RM?0:0.58;buddy.y+=buddy.vy;
+  if(buddy.y>=0){buddy.y=0;if(buddy.vy>3.4){buddy.sqV-=Math.min(.16,buddy.vy*.016);buddy.vy*=-0.42}else buddy.vy=0}}
+ buddy.rotV+=(buddy.targetRot-buddy.rot)*0.055;buddy.rotV*=0.8;buddy.rot+=buddy.rotV;
+ buddy.sqV+=(1-buddy.sq)*0.16;buddy.sqV*=0.7;buddy.sq+=buddy.sqV;
+ const r=$('#mascot').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*0.55;
+ const dx=buddy.px-cx,dy=buddy.py-cy,dist=Math.max(1,Math.hypot(dx,dy));
+ let pupilX=dx/dist*4.2,pupilY=dy/dist*3.4;
+ if(buddy.mood==='sad'){pupilX=0;pupilY=3.6}
+ const pT='translate('+pupilX.toFixed(1)+'px,'+pupilY.toFixed(1)+'px)';
+ $('#pupilL').style.transform=pT;$('#pupilR').style.transform=pT;
+ buddy.tilt+=((RM?0:Math.max(-6,Math.min(6,dx/46)))-buddy.tilt)*0.06;
+ const bob=(buddy.y===0&&!RM)?Math.sin(t/620)*3:0;
+ const stretch=buddy.vy<-4?1.07:1,sy=buddy.sq*stretch,sx=1+(1-buddy.sq)*0.75;
+ $('#buddyWrap').style.transform='translateY('+(buddy.y+bob).toFixed(1)+'px) rotate('+(buddy.rot+buddy.tilt).toFixed(1)+'deg) scale('+sx.toFixed(3)+','+sy.toFixed(3)+')';
+ const sh=$('#buddyShadow'),k=Math.max(.45,1+buddy.y/190);
+ sh.setAttribute('rx',(33*k).toFixed(1));sh.setAttribute('opacity',(0.38*k).toFixed(2));
+})(0);
+function fly(from){const r=from.getBoundingClientRect(),dEl=document.querySelector('[data-dock="bag"]'),d=dEl?dEl.getBoundingClientRect():r,dot=document.createElement('div');dot.className='fly';dot.style.left=r.left+r.width/2+'px';dot.style.top=r.top+'px';document.body.appendChild(dot);
+ dot.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+(d.left-r.left)+'px,'+((d.top-r.top)/2-90)+'px) scale(1.3)'},{transform:'translate('+(d.left-r.left)+'px,'+(d.top-r.top)+'px) scale(.4)'}],{duration:650,easing:'cubic-bezier(.34,1.4,.4,1)'}).onfinish=()=>dot.remove()}
+document.addEventListener('click',e=>{
+ const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]'),sv=e.target.closest('[data-save]'),ch=e.target.closest('[data-cat]'),go=e.target.closest('[data-go]');
+ if(inc){window.cart[inc.dataset.inc]=(window.cart[inc.dataset.inc]||0)+1;fly(inc);mascot('Yum! Added to your bag.');render()}
+ if(dec){const id=dec.dataset.dec;window.cart[id]--;if(window.cart[id]<=0)delete window.cart[id];render()}
+ if(sv){const id=sv.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);render()}
+ if(ch){cat=ch.dataset.cat;$$('.chip').forEach(c=>c.classList.toggle('on',c===ch));render()}
+ if(go){const tgt=document.querySelector(go.dataset.go);if(tgt)tgt.scrollIntoView({behavior:'smooth'});
+  if(go.classList.contains('tab')){$$('.tab').forEach(t=>t.classList.toggle('on',t===go));movePill()}}
+});
+function movePill(){const on=$('.tab.on'),p=$('#tabPill');p.style.left=on.offsetLeft+'px';p.style.width=on.offsetWidth+'px'}
+addEventListener('resize',movePill);movePill();
+$('#search').addEventListener('input',e=>{query=e.target.value.toLowerCase();render();if(query&&!MENU.some(i=>i.n.toLowerCase().includes(query)))mascot('That one is not on the menu. Try another search.','sad')});
+const SERVICES=[['<svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0M2.5 20h19M12 9V7"/></svg>','Order food'],['<svg viewBox="0 0 24 24"><path d="M4 7h16M4 7v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7M4 12h16"/></svg>','Fresh towels'],['<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg>','Drinking water'],['<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>','Call staff'],['<svg viewBox="0 0 24 24"><path d="M3 10a13 13 0 0 1 18 0M6.5 13.5a8 8 0 0 1 11 0M10 17a3.6 3.6 0 0 1 4 0M12 20h.01"/></svg>','WiFi help']];
+const WAITER=[['<svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 0 1 16 0M2.5 20h19M12 9V7"/></svg>','Call waiter'],['<svg viewBox="0 0 24 24"><path d="M12 3.5c3 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.8 6-11z"/></svg>','Water please'],['<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21zM9.5 8h5m-5 4h5"/></svg>','Bill please'],['<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>','Need help']];
+$('#waiterBtns').innerHTML=WAITER.map(s=>'<button class="glass service" data-waiter="'+s[1]+'">'+s[0]+s[1]+'</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-waiter]');if(s){toast(s.dataset.waiter+' — Table '+window.tableNo+'. Staff has been told.');mascot('Staff is on the way to Table '+window.tableNo+'.','celebrate');kitchenAlert(s.dataset.waiter+' — Table '+window.tableNo)}});
+function waiter(){if(window.currentMode&&window.currentMode!=='cafe'){mascot('The waiter button is for cafe tables. Switch to Cafe / Restaurant above.','sad');return}toast('Waiter called to Table '+window.tableNo+'.');mascot('The waiter is on the way.','celebrate');kitchenAlert('Waiter called — Table '+window.tableNo)}
+function openDrawer(o){$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('on',o);updateCart()}
+$('#openCart').onclick=()=>openDrawer(true);
+$('#closeCart').onclick=()=>openDrawer(false);$('#scrim').onclick=()=>openDrawer(false);
+$('#splitN').addEventListener('input',updateCart);
+let orderSeq=0;
+function kitchenAlert(text){const list=$('#kitchenList');if(orderSeq===0&&!list.querySelector('.kOrder'))list.innerHTML='';
+ list.insertAdjacentHTML('afterbegin','<div class="kOrder"><strong>'+text+'</strong> <span class="status">Just now</span></div>')}
+function kitchenOrder(linesHtml,total){const list=$('#kitchenList');if(!list.querySelector('.kOrder'))list.innerHTML='';orderSeq++;
+ const id='k'+orderSeq;
+ list.insertAdjacentHTML('afterbegin','<div class="kOrder" id="'+id+'" data-start="'+Date.now()+'"><div class="row"><strong>Table '+window.tableNo+' · Order #'+orderSeq+'</strong><span class="status">Preparing · <span class="kTime">0:00</span></span></div><div style="margin-top:8px;line-height:1.6">'+linesHtml+'</div><div style="margin-top:6px;color:var(--accSoft);font-weight:800">Total ₹'+total+' · '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'</div><button class="btn ghost readyBtn" data-ready="'+id+'">Mark ready</button></div>')}
+setInterval(()=>{$$('.kOrder[data-start]').forEach(c=>{const t=c.querySelector('.kTime');if(!t)return;const sec=Math.floor((Date.now()-+c.dataset.start)/1000);t.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')})},1000);
+document.addEventListener('click',e=>{const r=e.target.closest('[data-ready]');if(!r)return;const card=document.getElementById(r.dataset.ready);
+ card.querySelector('.status').textContent='Ready to serve';card.querySelector('.status').classList.add('done');r.remove();
+ mascot('Order ready! Serving time.','celebrate');toast('Order marked ready on the kitchen screen.')});
+$('#scanBtn').onclick=()=>{window.tableNo=String((+window.tableNo%14)+1);
+ $('#tableNote').textContent='You are ordering for Table '+window.tableNo+' — picked up automatically from the QR.';
+ toast('Table '+window.tableNo+' QR scanned. Menu is ready.');mascot('Welcome to Table '+window.tableNo+'!','celebrate');
+ document.querySelector('#menu').scrollIntoView({behavior:'smooth'})};
+$('#drawerKitchen').onclick=()=>{openDrawer(false);document.querySelector('#kitchen').scrollIntoView({behavior:'smooth'})};
+$('#placeOrder').addEventListener('click',()=>{
+ const{n,t}=totals();
+ if(!n){mascot('Your bag is empty. Add something first.','sad');toast('Your bag is empty — add something from the menu first.');return}
+ const lines=Object.keys(window.cart).map(id=>window.ITEMS[id].n+' × '+window.cart[id]).join('<br>');
+ $('#kotBody').innerHTML='Table '+window.tableNo+'<br>'+lines+'<hr>Total ₹'+t+'<br>'+new Date().toLocaleTimeString('en-IN');
+ $('#posOrders').textContent=+$('#posOrders').textContent+1;kitchenOrder(lines,t);
+ $('#orderMsg').textContent='Order placed! Your order will arrive in 15 minutes.';
+ mascot('Order sent to the kitchen!','celebrate');toast('Order placed! It is live on the kitchen screen now.');
+ setTimeout(()=>{window.cart={};render();$('#orderMsg').textContent=''},4000);
+});
+const labels=['','Poor','Okay','Good','Very good','Loved it!'];
+$('#stars').innerHTML=[1,2,3,4,5].map(i=>'<button class="star" data-star="'+i+'" aria-label="'+i+' star">★</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-star]');if(!s)return;const v=+s.dataset.star;
+ $$('#stars .star').forEach(x=>x.classList.toggle('on',+x.dataset.star<=v));
+ $('#rateLabel').textContent=labels[v]+(v>=4?' — thank you! Share it on Google so others find us.':' — sorry about that. Tell the owner privately below and we will fix it.');
+ $('#cafeGoogle').classList.toggle('on',v>=4);$('#cafeFb').classList.toggle('on',v<4);
+ mascot(v>=4?'Thank you so much!':'Sorry, we will make it right.',v>=4?'celebrate':'sad')});
+$('#cafeGoogleBtn').onclick=()=>toast('In the live system this opens the Google review page.');
+$('#cafeFbBtn').onclick=()=>{if(!$('#cafeFbText').value.trim()){mascot('Write a line first, then send.','sad');return}
+ $('#cafeFbMsg').textContent='Sent privately to the owner. Thank you for telling us.';mascot('The owner has it now.','celebrate')};
+// Bottom dock: har mode mein sirf usi mode ke options
+const DOCK={
+cafe:[['menu','Menu','M7 3v7M4.5 3v4a2.5 2.5 0 0 0 5 0V3M7 10v11M17 3c-1.8 1.6-2.6 4-2.6 6.2 0 1.9.8 2.8 2.6 2.8V21'],
+['kitchen','Kitchen','M7 13.5A4.5 4.5 0 1 1 8.6 4.9a5.5 5.5 0 0 1 6.8 0A4.5 4.5 0 1 1 17 13.5V18H7zM7 21h10'],
+['waiter','Waiter','M4 17a8 8 0 0 1 16 0M2.5 20h19M12 9V7'],
+['bag','Bag','M5 8h14l-1.2 12H6.2zM9 8V6a3 3 0 0 1 6 0v2']],
+hotel:[['checkin','Check-In','M5 5h14v15H5zM5 10h14M8 3v4m8-4v4'],
+['room','Room Service','M4 17a8 8 0 0 1 16 0M2.5 20h19M12 9V7'],
+['invoice','Invoice','M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21zM9.5 8h5m-5 4h5'],
+['feedback','Feedback','m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z']],
+school:[['admission','Admission','M7 3h7l4 4v14H7zM14 3v4h4M10 12h5m-5 4h5'],
+['homework','Homework','M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2zM5 20a2 2 0 0 1 2-2h12M9 7h6'],
+['attendance','Attendance','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-3.5 9.5 2.5 2.5 4.5-5'],
+['fees','Fees','M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21zM9.5 8h5m-5 4h5'],
+['results','Results','M5 20V10m7 10V4m7 16v-8']]};
+function renderDock(mode){$('#dock').innerHTML=DOCK[mode].map(function(it){
+ return '<button data-dock="'+it[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+it[2]+'"/></svg>'+it[1]+(it[0]==='bag'?'<span class="badge" id="badge" style="display:none">0</span>':'')+'</button>'}).join('');
+ updateCart()}
+$('#dock').addEventListener('click',function(e){const b=e.target.closest('[data-dock]');if(!b)return;const a=b.dataset.dock;
+ if(a==='waiter'){waiter();return}
+ if(a==='bag'){openDrawer(true);return}
+ const target={menu:'#menu',kitchen:'#kitchen',checkin:'#checkin',room:'#roomService',invoice:'#hotelInvoice',feedback:'#hotelFeedback',admission:'#admission',homework:'#homework',attendance:'#attendance',fees:'#schoolFees',results:'#results'}[a];
+ const el=target&&document.querySelector(target);if(el)el.scrollIntoView({behavior:'smooth'})});
+window.currentMode='school';document.body.dataset.mode='school';$('#mascot').dataset.mode='school';$('#logoMode').textContent='School';renderDock('school');
+const HSERVICES=SERVICES;
+$('#hotelServices').innerHTML=HSERVICES.map(s=>'<button class="glass service" data-hservice="'+s[1]+'">'+s[0]+s[1]+'</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-hservice]');if(!s)return;
+ const room=(params.get('room')||'204').replace(/[^A-Za-z0-9-]/g,'').slice(0,6)||'204';
+ $('#staffList').insertAdjacentHTML('afterbegin','<div class="staffRow"><span>Room '+room+' — '+s.dataset.hservice+'</span><strong style="color:var(--accSoft)">Just now</strong></div>');
+ $('#dashOpen').textContent=+$('#dashOpen').textContent+1;
+ toast(s.dataset.hservice+' request sent to the staff screen.');mascot('Staff has been told!','celebrate')});
+$('#checkinBtn').onclick=()=>{const n=$('#guestName').value.trim(),ph=$('#guestPhone').value.trim();
+ if(!n||ph.replace(/\D/g,'').length<10){mascot('Add the guest name and a valid phone number first.','sad');toast('Guest name and a valid WhatsApp number are needed for check-in.');return}
+ const idFile=$('#guestId').files&&$('#guestId').files[0]?$('#guestId').files[0].name:'';
+ const stay=($('#checkinDate').value&&$('#checkoutDate').value)?' Stay: '+$('#checkinDate').value+' to '+$('#checkoutDate').value+'.':'';
+ $('#checkinMsg').textContent='Booked and checked in, '+n+'! Your '+$('#roomType').value+' (Room 204) is ready — collect the key at reception.'+stay+(idFile?' ID received: '+idFile+'.':' ID will be verified at reception.');
+ $('#staffList').insertAdjacentHTML('afterbegin','<div class="staffRow"><span>Room 204 — Online check-in ('+n.replace(/[<>&"']/g,'')+')</span><strong style="color:#86efac">Just now</strong></div>');
+ mascot('Welcome! Check-in complete.','celebrate')};
+$('#invoiceBtn').onclick=()=>{const ph=$('#guestPhone').value.replace(/\D/g,'');
+ if(ph.length<10){mascot('Add the guest WhatsApp number in check-in first.','sad');toast('Enter the guest WhatsApp number above, then send the invoice.');return}
+ const num=ph.length===10?'91'+ph:ph;
+ const text=encodeURIComponent('Hello! Your GST invoice from your stay (Room 204) is ready. Thank you for staying with us.');
+ window.open('https://wa.me/'+num+'?text='+text,'_blank');
+ $('#invoiceMsg').textContent='WhatsApp opened with the GST invoice message for the guest.';
+ mascot('Invoice ready to send!','celebrate')};
+$('#hotelStars').innerHTML=[1,2,3,4,5].map(i=>'<button class="star" data-hstar="'+i+'" aria-label="'+i+' star">★</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-hstar]');if(!s)return;const v=+s.dataset.hstar;
+ $$('#hotelStars .star').forEach(x=>x.classList.toggle('on',+x.dataset.hstar<=v));
+ $('#hotelRateLabel').textContent=v>=4?'Thank you! Share it on Google so other guests find us.':'Sorry about that. Tell the owner privately below — it never goes public.';
+ $('#hotelGoogle').classList.toggle('on',v>=4);$('#hotelFb').classList.toggle('on',v<4);
+ mascot(v>=4?'Thank you so much!':'Sorry, we will make it right.',v>=4?'celebrate':'sad')});
+$('#hotelGoogleBtn').onclick=()=>toast('In the live system this opens the Google review page.');
+$('#hotelFbBtn').onclick=()=>{if(!$('#hotelFbText').value.trim()){mascot('Write a line first, then send.','sad');return}
+ $('#hotelFbMsg').textContent='Sent privately to the owner. Thank you for telling us.';mascot('The owner has it now.','celebrate')};
+const SCHOOL_SVC=[
+ ['<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8.5 9.5h7m-7 3.5h4.5"/></svg>','AI admission enquiry','#aiEnquiry'],
+ ['<svg viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2zM5 20a2 2 0 0 1 2-2h12M9 7h6"/></svg>','Homework updates','#homework'],
+ ['<svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 10h14M8 3v4m8-4v4M9 15h3"/></svg>','Exam reminders','#exams'],
+ ['<svg viewBox="0 0 24 24"><path d="m4 11 12-5v12L4 13zM16 9a4 4 0 0 1 0 6M7 13.5V19a1.5 1.5 0 0 0 3 0v-4"/></svg>','Notices & diary','#notices'],
+ ['<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21zM9.5 8h5m-5 4h5"/></svg>','Fees + UPI + receipt','#schoolFees']];
+$('#schoolServices').innerHTML=SCHOOL_SVC.map(s=>'<button class="glass service" data-go="'+s[2]+'">'+s[0]+s[1]+'</button>').join('');
+document.addEventListener('click',e=>{const s=e.target.closest('[data-school]');if(s){toast(s.dataset.school);mascot('Done! Sent.','celebrate')}});
+$('#admissionBtn').onclick=()=>{const n=$('#studentName').value.trim(),ph=$('#parentPhone').value.replace(/\D/g,'');
+ if(!n||ph.length<10){mascot('Add the student name and a valid parent WhatsApp number first.','sad');toast('Student name and a valid parent WhatsApp number are needed.');return}
+ const num=ph.length===10?'91'+ph:ph;
+ const appNo='APP-'+Date.now().toString(36).toUpperCase().slice(-6);
+ const text=encodeURIComponent('Admission received for '+n+' ('+$('#studentClass').value+'). Application number: '+appNo+'. Thank you! The school office will confirm the next step here on WhatsApp.');
+ window.open('https://wa.me/'+num+'?text='+text,'_blank');
+ $('#admissionMsg').textContent='Admission submitted for '+n+'. Application number '+appNo+' — WhatsApp confirmation opened for the parent, and the admission team has been notified.';
+ $('#teamList').insertAdjacentHTML('afterbegin','<div class="staffRow"><span>'+appNo+' — '+n.replace(/[<>&"']/g,'')+', '+$('#studentClass').value+'</span><strong style="color:var(--accSoft)">Just now</strong></div>');
+ mascot('Admission done! Welcome.','celebrate')};
+$('#noticeBtn').onclick=()=>{const txt=$('#noticeText').value.trim().replace(/[<>&"']/g,'')||'New notice sent to all parents';
+ $('#noticeList').insertAdjacentHTML('afterbegin','<div class="staffRow"><span>'+txt+'</span><strong style="color:#86efac">Just now</strong></div>');
+ $('#noticeMsg').textContent='Notice sent to all parents on WhatsApp in one click.';$('#noticeText').value='';mascot('Notice sent to every parent.','celebrate')};
+const STUDENTS={'Class 5-A':['Aarav Sharma','Diya Patel','Kabir Singh','Meera Joshi','Rohan Verma','Sana Khan'],
+'Class 8-B':['Aditya Rao','Ishita Gupta','Kunal Meena','Priya Nair','Rahul Yadav','Tanya Bose'],
+'Class 10-A':['Ananya Iyer','Dev Malhotra','Farhan Ali','Gauri Chauhan','Harsh Vardhan','Kavya Reddy']};
+let attendance={};
+function attCount(){const all=Object.keys(attendance),abs=all.filter(st=>!attendance[st]).length;
+ $('#attCount').textContent='Present: '+(all.length-abs)+' · Absent: '+abs+' · Total: '+all.length}
+function renderAttendance(){const cls=$('#attClass').value||Object.keys(STUDENTS)[0];attendance={};
+ $('#attList').innerHTML=STUDENTS[cls].map((st,i)=>{attendance[st]=true;
+  return '<div class="staffRow"><span>Roll '+(i+1)+' — '+st+'</span><span class="step"><button data-att="'+st+'" data-v="1" style="background:#22c55e;color:#fff;width:auto;min-height:36px;padding:0 12px">Present</button><button data-att="'+st+'" data-v="0" style="background:#ffffff22;color:#fff;width:auto;min-height:36px;padding:0 12px">Absent</button></span></div>'}).join('');attCount()}
+$('#attClass').addEventListener('change',renderAttendance);renderAttendance();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-att]');if(!b)return;
+ attendance[b.dataset.att]=b.dataset.v==='1';
+ b.parentElement.querySelectorAll('button').forEach(x=>{const on=(x.dataset.v==='1')===attendance[b.dataset.att];
+  x.style.background=on?(x.dataset.v==='1'?'#22c55e':'#ef4444'):'#ffffff22';x.style.color='#fff'});attCount()});
+$('#attSubmit').onclick=()=>{const absent=Object.keys(attendance).filter(st=>!attendance[st]);
+ $('#attMsg').textContent=absent.length?('Attendance saved for '+$('#attClass').value+'. Absent alert sent on WhatsApp to the parents of: '+absent.join(', ')+'.'):'Attendance saved. Everyone is present today!';
+ toast(absent.length?('Absent alert sent to '+absent.length+' parent'+(absent.length===1?'':'s')+'.'):'Full attendance today!');
+ mascot(absent.length?'Absent alerts sent to parents.':'Full attendance!',absent.length?'celebrate':'celebrate')};
+let receiptNo='';
+$('#upiBtn').onclick=()=>{receiptNo='RCPT-'+Date.now().toString(36).toUpperCase().slice(-6);
+ $('#upiMsg').textContent='UPI payment successful. Digital receipt '+receiptNo+' sent to the parent on WhatsApp.';
+ $('#receiptBtn').style.display='block';mascot('Fees paid by UPI! Receipt sent.','celebrate');toast('UPI payment done — digital receipt sent.')};
+$('#receiptBtn').onclick=()=>{const stream='BT /F1 24 Tf 60 760 Td (Digital Fee Receipt) Tj 0 -40 Td /F1 16 Tf (Receipt Number: '+receiptNo+') Tj 0 -30 Td (Paid via UPI) Tj 0 -30 Td (Thank you!) Tj ET';
+ const pdf='%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length '+stream.length+'>>stream\n'+stream+'\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+ a.download='fee-receipt-'+receiptNo+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('#reportBtn').onclick=()=>{const roll=$('#rollNo').value.trim().replace(/[^A-Za-z0-9-]/g,'').slice(0,12);
+ if(!roll){mascot('Enter the roll number first.','sad');toast('Enter the roll number, then the report card will download.');return}
+ const marks=showMarks(roll);
+ const stream='BT /F1 24 Tf 60 760 Td (Report Card) Tj 0 -40 Td /F1 16 Tf (Roll Number: '+roll+') Tj'+marks.map(m=>' 0 -30 Td ('+m[0]+': '+m[1]+' / 100) Tj').join('')+' ET';
+ const pdf='%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>endobj\n4 0 obj<</Length '+stream.length+'>>stream\n'+stream+'\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));
+ a.download='report-card-roll-'+roll+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $('#reportMsg').textContent='Report card PDF for roll number '+roll+' downloaded.';
+ mascot('Report card downloaded!','celebrate')};
+// ===== School automation demos =====
+const AI_ANSWERS={
+fees:{q:'Class 5 ki fees kitni hai?',a:'Namaste! Class 5 ki fees ki poori detail — admission fee, monthly fee aur installment options — yahi WhatsApp par bhej di hai. Fees UPI se ghar baithe bhar sakte hain, digital receipt turant mil jayegi. Kisi aur class ki fees chahiye to bas class ka naam likh dijiye.'},
+classes:{q:'Kaunsi classes hain?',a:'Hamare yahan Nursery se Class 12 tak classes hain. Class 11–12 mein Science, Commerce aur Arts — teeno streams available hain. Aapke bachche ki class bataiye, main usi ki detail bhejti hoon.'},
+facilities:{q:'Facilities kya-kya hain?',a:'Smart classes, science aur computer labs, library, bada playground aur activity-based learning chhoti classes ke liye. Campus dekhna ho to main visit ka time bhi yahi book kar dungi.'},
+process:{q:'Admission kaise hoga?',a:'Bahut aasan hai — main aapki details yahi le lungi, phir online form ka link bhejungi. Form bharte hi application number WhatsApp par mil jayega aur hamari admission team aapko call karke seat confirm karegi. Shuru karein?'}};
+let aiBusy=false;
+$('#askChips').addEventListener('click',function(e){const b=e.target.closest('[data-ask]');if(!b||aiBusy)return;
+ const item=AI_ANSWERS[b.dataset.ask],log=$('#chatLog');aiBusy=true;
+ log.insertAdjacentHTML('beforeend','<div class="msg me">'+item.q+'</div>');
+ const tp=document.createElement('div');tp.className='msg ai typing';tp.innerHTML='<i></i><i></i><i></i>';log.appendChild(tp);
+ tp.scrollIntoView({behavior:'smooth',block:'nearest'});
+ setTimeout(function(){tp.remove();log.insertAdjacentHTML('beforeend','<div class="msg ai">'+item.a+'</div>');
+  log.lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'});aiBusy=false;
+  mascot('AI ne turant jawab de diya!','celebrate')},RM?60:850)});
+$('#hwBtn').onclick=function(){const txt=$('#hwText').value.trim().replace(/[<>&"']/g,'');
+ if(!txt){mascot('Homework likho pehle, phir bhejte hain.','sad');toast('Type the homework first, then upload.');return}
+ const cls=$('#hwClass').value,sub=$('#hwSubject').value;
+ $('#hwList').insertAdjacentHTML('afterbegin','<div class="hwItem"><small>'+cls.toUpperCase()+' · '+sub.toUpperCase()+' · JUST NOW</small><p>'+txt+'</p></div>');
+ $('#hwPreview').innerHTML='<small>WHATSAPP TO '+cls.toUpperCase()+' PARENTS</small><br>Namaste! Aaj ka '+sub+' homework: '+txt;
+ $('#hwMsg').textContent='Homework uploaded — sent to all '+cls+' parents on WhatsApp.';
+ $('#hwText').value='';mascot('Homework sab parents ko mil gaya!','celebrate');toast('Homework sent to '+cls+' parents.')};
+document.addEventListener('click',function(e){const b=e.target.closest('[data-exam]');if(!b)return;
+ toast(b.dataset.exam);mascot('Reminder bhej diya!','celebrate')});
+function showMarks(roll){let seed=0;for(const ch of roll)seed+=ch.charCodeAt(0)*7;
+ const subs=['Maths','English','Science','Hindi','Social Science'];
+ const marks=subs.map(function(sub,i){return [sub,68+((seed*(i+3))%31)]});
+ $('#marksTitle').textContent='Subject-Wise Marks — Roll '+roll;
+ $('#marksBox').innerHTML=marks.map(function(m){return '<div class="marksRow"><span>'+m[0]+'</span><span class="marksBar"><i data-w="'+m[1]+'"></i></span><strong>'+m[1]+' / 100</strong></div>'}).join('')
+  +'<p style="color:#cfcbe0;margin:12px 0 0;line-height:1.55">Yahi marks parents ko WhatsApp par subject-wise bheje jate hain, report card PDF ke saath.</p>';
+ requestAnimationFrame(function(){requestAnimationFrame(function(){$$('#marksBox .marksBar i').forEach(function(bar){bar.style.width=bar.dataset.w+'%'})})});
+ return marks}
+// ===== scroll reveal (stagger ke saath) =====
+if(!RM&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(function(entries){entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);
+   setTimeout(function(){en.target.style.transitionDelay=''},1000)}})},{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+ $$('.feat,.stepCard,.examCard,.panel,.chatBox,.special,.qrcard,.hotelHero,footer').forEach(function(el,i){
+  el.classList.add('reveal');el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
+}
+// mascot idle loop: har mode mein lagatar harkat
+let idleTick=0;
+if(!RM)setInterval(function(){if(document.hidden||buddy.mood||buddy.y!==0)return;idleTick++;
+ const mode=window.currentMode||'cafe';
+ if(mode==='school'){buddyJump(10.5);if(idleTick%3===0)buddy.targetRot+=360}
+ else if(mode==='hotel'){buddyJump(5.5);buddy.targetRot+=(idleTick%2?7:-7)}
+ else{buddyJump(6.5);buddy.targetRot+=(idleTick%2?-9:9)}},2400);
+
+render();
+</script></body></html>
