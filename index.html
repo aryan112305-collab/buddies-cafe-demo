@@ -475,6 +475,14 @@
 html[data-theme="dark"] #penguinBubble{background:#fff;color:#111}
 #penguinWrap.bubble-left #penguinBubble{right:auto;left:64px;border-radius:14px 14px 14px 4px}
 #dhadam{position:absolute;z-index:61;font:900 26px system-ui;color:#ff5722;text-shadow:2px 2px 0 #fff;pointer-events:none;opacity:0;transform:rotate(-10deg)}
+#penguinImg{transform-origin:50% 100%}
+#penguinWrap.sleeping #penguinImg{filter:brightness(.82) saturate(.85) drop-shadow(0 6px 8px rgba(0,0,0,.25));animation:penguinSleep 2.6s ease-in-out infinite}
+@keyframes penguinSleep{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+#penguinWrap.peek-left #penguinImg{rotate:10deg}
+#penguinWrap.peek-right #penguinImg{rotate:-10deg}
+#islandHint{position:absolute;left:50%;top:50px;transform:translateX(-50%) translateY(-6px);z-index:71;background:#111;color:#fff;font:700 13px/1.2 system-ui;padding:9px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
+html[data-theme="dark"] #islandHint{background:#fff;color:#111}
+#islandHint.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 
 <style id="website-frame">
@@ -641,7 +649,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       </button>
     </nav>
 
-    <div id="dynIsland" aria-label="Dynamic island, double tap karke penguin wapas lao"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span class="cam"></span></div>
+    <div id="dynIsland" aria-label="Dynamic island, double tap karke penguin wapas lao"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span class="cam"></span></div><div id="islandHint" aria-hidden="true">double tap to wake me up</div>
     <div id="penguinWrap" aria-label="MenuKart penguin, drag karke kahin bhi rakho"><div id="penguinBubble">Hi buddy!</div><img id="penguinImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="MenuKart penguin" draggable="false"></div><div id="dhadam">DHADAM!</div><div class="backdrop" id="backdrop"></div>
 
     <!-- cart sheet -->
@@ -1500,20 +1508,50 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
 var Penguin=(function(){
  var wrap=document.getElementById("penguinWrap"),bubble=document.getElementById("penguinBubble"),
      img=document.getElementById("penguinImg"),dhadam=document.getElementById("dhadam"),
-     screen=document.getElementById("screen"),island=document.getElementById("dynIsland");
- var state="idle",attackIdx=0,busy=false,reactTimer=null,inIsland=false,lastPos=null,islandTaps=0,islandTapTimer=null;
+     screen=document.getElementById("screen"),island=document.getElementById("dynIsland"),
+     islandHint=document.getElementById("islandHint");
+ var state="idle",attackIdx=0,busy=false,reactTimer=null,inIsland=false,lastPos=null,islandTaps=0,islandTapTimer=null,islandHintTimer=null;
+ var sleeping=false,peeking=null,avatarScale=1;
+ try{var _sc=parseFloat(localStorage.getItem("menukartPenguinScale")||"1");if(_sc>=.6&&_sc<=1.6)avatarScale=_sc;}catch(e){}
+ function applyScale(){img.style.scale=String(avatarScale);}
+ applyScale();
  var SRC=window.PENGUIN_SRC={idle:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",khush:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",naraz:"data:image/gif;base64,R0lGODlhAQABAAAAACw=",chakkar:"data:image/gif;base64,R0lGODlhAQABAAAAACw="};
  Object.keys(SRC).forEach(function(k){var i=new Image();i.src=SRC[k];});
- var msgs=["Hi buddy!","Demo dikhau?","Shararat karu kya?","Chalo khelte hain!","Mujhe uthake kahin bhi rakho!","Mujhe upar island par rakho!"],mi=0;
- setInterval(function(){if(state==="idle"&&!busy){mi=(mi+1)%msgs.length;bubble.textContent=msgs[mi];}},3400);
- function say(t){bubble.textContent=t;}
+ var msgs=["Demo dikhau?","Shararat karu kya?","Chalo khelte hain!","Mujhe uthake kahin bhi rakho!","Mujhe upar island par rakho!","Long press karo, so jaunga!","Swipe karo, slide karunga!","Pinch karke bada-chhota karo!","Corner par rakho, chhup jaunga!"],mi=0;
+ /* Message timing: har message kam se kam 10 second dikhega, uske baad hi next aayega (queue) */
+ var MSG_MS=10000,msgQueue=[],msgShowing=false,msgTimer=null;
+ function say(t){
+   if(!t)return;
+   if(bubble.textContent===t&&msgShowing)return;
+   if(msgQueue[msgQueue.length-1]===t)return;
+   msgQueue.push(t);pumpMsgs();
+ }
+ function pumpMsgs(){
+   if(msgShowing||!msgQueue.length)return;
+   msgShowing=true;bubble.textContent=msgQueue.shift();
+   clearTimeout(msgTimer);
+   msgTimer=setTimeout(function(){msgShowing=false;pumpMsgs();},MSG_MS);
+ }
+ function greeting(){
+   var h=new Date().getHours();
+   if(h>=5&&h<12)return "Good morning buddy!";
+   if(h>=12&&h<17)return "Good afternoon buddy!";
+   if(h>=17&&h<21)return "Good evening buddy!";
+   return "Good night buddy! Der ho gayi hai!";
+ }
+ say(greeting());
+ setInterval(function(){
+   if(state==="idle"&&!busy&&!sleeping&&!inIsland&&!msgQueue.length){
+     mi=(mi+1)%msgs.length;say(msgs[mi]);
+   }
+ },MSG_MS);
  function setImg(kind){img.src=SRC[kind].indexOf("data:")===0?SRC[kind]:SRC[kind]+"?r="+Date.now();}
  function react(kind){
    if(inIsland)return;
    state=kind;setImg(kind);
    say(kind==="khush"?"Demo select! Khush hoon!":kind==="naraz"?"Naraz hoon! Order kyun nikala?":"Arre... chakkar!");
    clearTimeout(reactTimer);
-   reactTimer=setTimeout(function(){state="idle";setImg("idle");say(msgs[mi]);},2600);
+   reactTimer=setTimeout(function(){state="idle";setImg("idle");say(msgs[mi]);},10000);
  }
  /* ---- drag: uthake kahin bhi rakho, position yaad rehti hai ---- */
  function clampPos(x,y){
@@ -1603,6 +1641,7 @@ var Penguin=(function(){
  function exitIsland(){
    if(!inIsland||busy)return;
    inIsland=false;busy=true;state="idle";setImg("idle");
+   clearTimeout(islandHintTimer);islandHint.classList.remove("show");
    island.classList.remove("has-avatar");
    var pos=lastPos||clampPos(screen.getBoundingClientRect().width-wrap.offsetWidth-2,
                             screen.getBoundingClientRect().height-wrap.offsetHeight-74);
@@ -1627,39 +1666,141 @@ var Penguin=(function(){
    if(islandTaps>=2){islandTaps=0;exitIsland();return;}
    islandTapTimer=setTimeout(function(){
      islandTaps=0;
+     if(!inIsland)return; /* avatar bahar ho to island tap par kuch nahi */
      island.animate([{transform:"translateX(-50%) scale(1)"},
                      {transform:"translateX(-50%) scale(1.12)"},
                      {transform:"translateX(-50%) scale(1)"}],{duration:360,easing:"ease-in-out"});
+     islandHint.textContent="double tap to wake me up";
+     islandHint.classList.add("show");
+     clearTimeout(islandHintTimer);
+     islandHintTimer=setTimeout(function(){islandHint.classList.remove("show");},10000);
    },420);
  });
- wrap.addEventListener("pointerdown",function(e){
-   if(busy)return;
+ var pointers=new Map(),pinch=null,longTimer=null,longFired=false;
+ function startSleep(){
+   if(sleeping||busy||inIsland)return;
+   sleeping=true;state="sleep";wrap.classList.add("sleeping");
+   say("Zzz... neend aa rahi hai, tap karke jagao!");
+ }
+ function wakeUp(){
+   if(!sleeping)return false;
+   sleeping=false;state="idle";wrap.classList.remove("sleeping");setImg("idle");
+   say("Jag gaya buddy!");
+   img.animate([{transform:"translateY(0)"},{transform:"translateY(-26px) rotate(4deg)"},{transform:"translateY(0)"}],{duration:650,easing:"ease-in-out"});
+   return true;
+ }
+ function peekCorner(side,y){
+   var sr=screen.getBoundingClientRect();
+   peeking=side;
+   wrap.classList.toggle("peek-left",side==="left");
+   wrap.classList.toggle("peek-right",side==="right");
+   var x=side==="left"?-58:sr.width-wrap.offsetWidth+58;
+   wrap.style.left=x+"px";wrap.style.top=Math.max(56,Math.min(y,sr.height-wrap.offsetHeight))+"px";
+   wrap.style.right="auto";wrap.style.bottom="auto";
+   wrap.classList.toggle("bubble-left",side==="left");
+   say("Corner mein chhup gaya! Tap karo, bahar aa jaunga!");
+ }
+ function unpeek(){
+   if(!peeking)return false;
    var sr=screen.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
-   drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,
-         ox:wr.left-sr.left,oy:wr.top-sr.top,moved:false};
+   var side=peeking;peeking=null;
+   wrap.classList.remove("peek-left","peek-right");
+   applyPos(side==="left"?8:sr.width-wrap.offsetWidth-8,wr.top-sr.top,true);
+   say("Bahar aa gaya!");
+   return true;
+ }
+ function slideSwipe(dir,y){
+   if(busy)return;busy=true;state="slide";setImg("khush");
+   say(dir>0?"Wheee! Slide!":"Wheee! Ulta slide!");
+   var sr=screen.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+   var targetX=dir>0?sr.width-wrap.offsetWidth-6:6;
+   var startX=wr.left-sr.left,dx=targetX-startX;
+   var anim=wrap.animate([
+     {transform:"translate(0,0) rotate(0deg)"},
+     {transform:"translate("+(dx*.7)+"px,-34px) rotate("+(dir*14)+"deg)",offset:.55},
+     {transform:"translate("+dx+"px,8px) rotate("+(dir*-6)+"deg) scale(1.08,.9)",offset:.82},
+     {transform:"translate("+dx+"px,0) rotate(0deg)"}
+   ],{duration:780,easing:"cubic-bezier(.25,.8,.35,1)"});
+   anim.onfinish=function(){
+     busy=false;state="idle";setImg("idle");
+     applyPos(targetX,y,true);
+   };
+ }
+ wrap.addEventListener("pointerdown",function(e){
+   if(busy||inIsland)return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
    try{wrap.setPointerCapture(e.pointerId);}catch(err){}
+   if(pointers.size===2){
+     /* pinch: bada-chhota */
+     clearTimeout(longTimer);drag=null;
+     var pts=[...pointers.values()];
+     pinch={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),scale:avatarScale};
+     e.preventDefault();e.stopPropagation();return;
+   }
+   var sr=screen.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+   drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,t:Date.now(),
+         ox:wr.left-sr.left,oy:wr.top-sr.top,moved:false};
+   longFired=false;clearTimeout(longTimer);
+   longTimer=setTimeout(function(){
+     if(drag&&!drag.moved&&pointers.size===1){longFired=true;startSleep();}
+   },650);
    e.preventDefault();e.stopPropagation();
  });
  wrap.addEventListener("pointermove",function(e){
+   if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pinch&&pointers.size>=2){
+     var pts=[...pointers.values()];
+     var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+     if(pinch.d>0){
+       avatarScale=Math.max(.6,Math.min(1.6,pinch.scale*d/pinch.d));
+       applyScale();
+     }
+     e.preventDefault();return;
+   }
    if(!drag||e.pointerId!==drag.id)return;
    var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
-   if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;
-   if(drag.moved){applyPos(drag.ox+dx,drag.oy+dy,false);
+   if(Math.abs(dx)+Math.abs(dy)>6){drag.moved=true;clearTimeout(longTimer);}
+   if(drag.moved&&!sleeping){applyPos(drag.ox+dx,drag.oy+dy,false);
      var near=nearIsland();island.classList.toggle("near",near);
      if(near)say("Chhodo, island mein chhup jaunga!");}
    e.preventDefault();
  });
  function endDrag(e){
-   if(!drag||e.pointerId!==drag.id)return;
-   var wasMoved=drag.moved;drag=null;
-   var sr=screen.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
-   if(wasMoved){
-     if(nearIsland()){enterIsland();}
-     else{island.classList.remove("near");applyPos(wr.left-sr.left,wr.top-sr.top,true);say("Yahin theek hoon!");}
+   pointers.delete(e.pointerId);
+   clearTimeout(longTimer);
+   if(pinch){
+     if(pointers.size<2){
+       var grew=avatarScale>pinch.scale+.05,shrank=avatarScale<pinch.scale-.05;
+       pinch=null;drag=null;
+       try{localStorage.setItem("menukartPenguinScale",String(avatarScale));}catch(err){}
+       if(grew)say("Bada ho gaya!");
+       else if(shrank)say("Chhota ho gaya!");
+     }
+     return;
    }
-   else{
-     /* tap ginno: 1 = baat/hop, 2 = double bounce, 3 = triple bounce.
-        Teesra tap aate hi turant triple chalao, warna 420ms ruk ke faisla. */
+   if(!drag||e.pointerId!==drag.id)return;
+   var wasMoved=drag.moved,dx=e.clientX-drag.sx,dy=e.clientY-drag.sy,dt=Date.now()-drag.t;
+   drag=null;
+   if(longFired){longFired=false;return;}
+   var sr=screen.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+   if(wasMoved&&!sleeping){
+     if(nearIsland()){enterIsland();return;}
+     island.classList.remove("near");
+     /* swipe slide: tez horizontal flick */
+     if(dt<380&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){
+       slideSwipe(dx>0?1:-1,wr.top-sr.top);return;
+     }
+     /* corner chhupna: kinare par chhoda to aadha chhup jayega */
+     var cx=wr.left-sr.left;
+     if(cx<=14){peekCorner("left",wr.top-sr.top);return;}
+     if(cx>=sr.width-wrap.offsetWidth-14){peekCorner("right",wr.top-sr.top);return;}
+     peeking=null;wrap.classList.remove("peek-left","peek-right");
+     applyPos(cx,wr.top-sr.top,true);say("Yahin theek hoon!");
+   }
+   else if(!wasMoved){
+     if(sleeping){wakeUp();return;}
+     if(peeking){unpeek();return;}
+     /* tap ginno: 1 = baat/hop, 2 = double bounce, 3 = triple bounce. */
      tapCount++;clearTimeout(tapTimer);
      if(tapCount>=3){tapCount=0;tapBounce(3);return;}
      tapTimer=setTimeout(function(){
@@ -1681,7 +1822,10 @@ var Penguin=(function(){
  });
  /* ---- demo click: uchhal ke sar / mukka / laat ---- */
  function attack(card,cb){
-   if(inIsland||busy){cb&&cb();return;}busy=true;
+   if(inIsland||busy){cb&&cb();return;}
+   if(sleeping)wakeUp();
+   if(peeking)unpeek();
+   busy=true;
    var kinds=["sar","mukka","laat"],kind=kinds[attackIdx++%3];
    state="attack";setImg("khush");
    say(kind==="sar"?"Sar maar ke kholta hoon!":kind==="mukka"?"Mukka maar ke kholta hoon!":"Laat maar ke kholta hoon!");
