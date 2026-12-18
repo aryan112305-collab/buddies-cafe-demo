@@ -547,48 +547,71 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   html[data-view="desktop"] .sheet{left:0;right:0;margin-inline:auto;max-width:660px}
   html[data-view="desktop"] .preview{height:150px}
   html[data-view="desktop"] .bizcats{flex-wrap:wrap;overflow:visible}
+
+  /* ===== v1.7: frame nahi, full-screen; desktop = laptop layout phone me fit ===== */
+  body{padding:0!important;background:var(--bg)!important;display:block!important}
+  .phone{width:100vw!important;height:100dvh!important;min-height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:var(--bg)!important;overflow:hidden}
+  .screen{border-radius:0!important;width:min(100%,560px);margin:0 auto}
+  .statusbar,.island{display:none!important}
+  .stage{height:48px!important}
+  .ptr{top:52px!important}
+  #dynIsland{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:118px;height:34px;background:#060608;border-radius:20px;z-index:70;display:flex;align-items:center;justify-content:space-between;padding:0 13px;pointer-events:none;transition:width .28s cubic-bezier(.22,1.4,.36,1),transform .28s cubic-bezier(.22,1.4,.36,1),box-shadow .28s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  #dynIsland .cam{width:9px;height:9px;border-radius:50%;background:#1d1d28;box-shadow:inset 0 0 2px #45455e;margin-left:auto}
+  #dynIsland img{width:26px;height:26px;object-fit:contain;opacity:0;transform:scale(.4);transition:opacity .25s,transform .3s cubic-bezier(.22,1.6,.36,1)}
+  #dynIsland.near{width:158px;transform:translateX(-50%) scale(1.08);box-shadow:0 0 0 3px rgba(255,107,53,.75),0 8px 22px rgba(255,107,53,.45)}
+  #dynIsland.near img{opacity:.85;transform:scale(1)}
+  #dynIsland.has-avatar{width:152px;pointer-events:auto;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;animation:islandPulse 2.2s ease-in-out infinite}
+  #dynIsland.has-avatar img{opacity:1;transform:scale(1)}
+  @keyframes islandPulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 3px rgba(255,107,53,.45),0 6px 18px rgba(0,0,0,.3)}}
+  /* desktop: 1180px chauda laptop layout, screen me scale-fit; neeche ke 4 option side sidebar */
+  html[data-view="desktop"] .screen{width:1180px;max-width:none;height:calc(100dvh/var(--dscale,1));transform:scale(var(--dscale,1));transform-origin:0 0;flex-direction:row;margin:0}
+  html[data-view="desktop"] .scroll{order:2;min-width:0}
+  html[data-view="desktop"] .tabbar{order:1;flex-direction:column;justify-content:flex-start;gap:14px;width:104px;height:auto;margin:0;padding:86px 12px 20px;border-radius:0;box-shadow:10px 0 26px var(--shadow)}
+  html[data-view="desktop"] .tab{width:80px;height:64px}
+  html[data-view="desktop"] .tab-dot{display:none}
+  html[data-view="desktop"] .sheet{left:104px;right:0;margin-inline:auto;max-width:660px}
+  html[data-view="desktop"] #demoWaBtn{left:118px}
+  /* tab labels */
+  .tab{flex-direction:column;gap:2px;width:64px;height:56px}
+  .tab-label{font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.1px}
+  .tab-custom .wand{width:38px;height:38px}
+  .tabbar{padding:7px 10px 10px}
+  /* New badge */
+  .new-badge{position:absolute;top:10px;right:10px;z-index:3;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;font-size:10px;font-weight:900;letter-spacing:.8px;padding:4px 8px;border-radius:999px;box-shadow:0 6px 14px -4px rgba(225,48,108,.8)}
+  /* drag preview medium */
+  #dragPreview{width:min(212px,58%)!important;height:min(362px,52%)!important}
+  /* profile naye controls */
+  .lang-toggle button{font-size:13.5px}
+  .size-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .size-row input[type=range]{flex:1;accent-color:#ff6b35;height:34px}
+  .size-val{font-weight:800;font-size:14px;min-width:44px;text-align:right}
+  .perm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .perm-grid label{display:flex;gap:8px;align-items:center;background:var(--bg);border-radius:13px;padding:11px 12px;font-size:13px;font-weight:700}
+  .perm-grid input{width:18px;height:18px;accent-color:#ff6b35}
+  .admin-user{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:12px;margin-bottom:9px}
+  .admin-user b{display:block;font-size:14px}.admin-user small{color:var(--muted);font-weight:600;font-size:12px}
+  .admin-user .acts{margin-left:auto;display:flex;gap:6px;flex:0 0 auto}
+  .mini-btn{background:var(--surface2);color:var(--ink);font-weight:800;font-size:12px;border-radius:999px;padding:8px 11px}
+  .mini-btn.danger{color:#e0483e}
+  .mic-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 8px 16px -6px rgba(225,48,108,.8)}
+  .mic-btn.listening{animation:pop .6s ease-in-out infinite}
+  .field-row{display:flex;gap:8px;align-items:center}
+  .field-row input,.field-row textarea{flex:1;min-width:0}
+  .perm-off{opacity:.38;pointer-events:none;filter:grayscale(.6)}
 </style>
 
 <style id="website-frame">
-body{flex-direction:column;gap:14px;padding:16px 12px 20px}
-.site-top{width:min(402px,96vw);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.site-top .brand{font-weight:800;font-size:19px;color:#2b1420;letter-spacing:-.02em}
-.site-top .brand small{display:block;font-weight:600;font-size:12px;color:rgba(43,20,32,.62)}
-html[data-theme="dark"] .site-top .brand{color:#f7eef2}
-html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
+/* v1.7 website: phone/laptop frame nahi, full-screen; upar sirf island + penguin,
+   Download App chhota floating button neeche-left */
+.site-top{position:fixed;left:14px;bottom:96px;z-index:65;display:flex;align-items:center}
+.site-top .brand{display:none}
 #downloadApp{display:inline-flex;align-items:center;gap:8px;background:#ff6b35;color:#fff;
-  font:700 14px/1 Inter,system-ui,sans-serif;padding:12px 16px;border-radius:999px;
+  font:700 14px/1 Inter,system-ui,sans-serif;padding:12px 16px;border-radius:999px;border:0;cursor:pointer;
   box-shadow:0 10px 24px -8px rgba(255,107,53,.75);transition:transform .15s,box-shadow .15s;white-space:nowrap}
 #downloadApp:hover{transform:translateY(-1px)}
 #downloadApp:active{transform:scale(.97)}
 #downloadApp[disabled]{opacity:.65;pointer-events:none}
-.phone{height:min(852px,calc(100dvh - 118px));min-height:min(560px,calc(100dvh - 118px));
-  border:3px solid #1c1c22;outline:1px solid rgba(255,255,255,.35);outline-offset:-7px}
-.phone::before,.phone::after{content:"";position:absolute;right:-6px;width:3px;border-radius:2px;background:#1c1c22}
-.phone::before{top:150px;height:86px}
-.phone::after{top:250px;height:52px}
-.statusbar,.island{display:none!important}
-.stage{height:48px!important}
-.ptr{top:52px!important}
-#dynIsland{position:absolute;left:50%;top:8px;transform:translateX(-50%);width:118px;height:34px;background:#060608;border-radius:20px;z-index:70;display:flex;align-items:center;justify-content:space-between;padding:0 13px;pointer-events:none;transition:width .28s cubic-bezier(.22,1.4,.36,1),transform .28s cubic-bezier(.22,1.4,.36,1),box-shadow .28s;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-#dynIsland .cam{width:9px;height:9px;border-radius:50%;background:#1d1d28;box-shadow:inset 0 0 2px #45455e;margin-left:auto}
-#dynIsland img{width:26px;height:26px;object-fit:contain;opacity:0;transform:scale(.4);transition:opacity .25s,transform .3s cubic-bezier(.22,1.6,.36,1)}
-#dynIsland.near{width:158px;transform:translateX(-50%) scale(1.08);box-shadow:0 0 0 3px rgba(255,107,53,.75),0 8px 22px rgba(255,107,53,.45)}
-#dynIsland.near img{opacity:.85;transform:scale(1)}
-#dynIsland.has-avatar{width:152px;pointer-events:auto;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;animation:islandPulse 2.2s ease-in-out infinite}
-#dynIsland.has-avatar img{opacity:1;transform:scale(1)}
-@keyframes islandPulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 3px rgba(255,107,53,.45),0 6px 18px rgba(0,0,0,.3)}}
-
-html[data-view="desktop"] .site-top{width:min(1180px,96vw)}
-html[data-view="desktop"] .phone{width:min(1180px,96vw);height:min(820px,calc(100dvh - 132px));min-height:min(480px,calc(100dvh - 132px));border:10px solid #141419;border-radius:26px;outline:none;padding:0;box-shadow:0 42px 84px -20px rgba(84,42,58,.5),0 18px 0 -6px #23232b,0 26px 34px -12px rgba(0,0,0,.45)}
-html[data-view="desktop"] .phone::before{content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#2c2c38;box-shadow:inset 0 0 2px #565670;right:auto}
-html[data-view="desktop"] .phone::after{content:"";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:46%;height:14px;border-radius:4px 4px 16px 16px;background:linear-gradient(#3a3a46,#1b1b22);right:auto;top:auto}
-html[data-view="desktop"] .screen{border-radius:16px;width:1180px;height:calc((100dvh - 132px)/var(--dscale,1));max-height:820px;transform:scale(var(--dscale,1));transform-origin:0 0}
-html[data-view="desktop"] #dynIsland{display:none!important}
-html[data-view="desktop"] .stage{height:18px!important}
-html[data-view="desktop"] .ptr{top:18px!important}
-html[data-view="mobile"] .phone{width:min(402px,96vw)}
-@media (max-width:480px){.site-top .brand{font-size:17px}#downloadApp{padding:11px 13px;font-size:13px}}
+html[data-view="desktop"] .site-top{left:118px}
 </style>
 </head>
 <body>
@@ -631,10 +654,6 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
               <strong>Jhunjhunu</strong>
             </button>
             <div class="appbar-right">
-              <button class="plain-btn theme-btn" id="themeBtn" aria-label="Switch to dark mode">
-                <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 14.2A8.6 8.6 0 1 1 9.8 3.4a7 7 0 1 0 10.8 10.8Z"/></svg>
-                <svg class="icon-sun" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>
-              </button>
               <button class="avatar" id="avatarBtn" aria-label="Your profile">
                 <svg viewBox="0 0 48 48" aria-hidden="true">
                   <rect width="48" height="48" fill="#fde8dd"/>
@@ -711,25 +730,20 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
       </div>
     </div>
 
-    <div class="pull-hint" id="pullHint" aria-hidden="true">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13.5 12 19.5l6-6"/></svg>
-      Pull down to refresh
-    </div>
-
     <nav class="tabbar" id="tabbar" aria-label="App">
       <span class="tab-dot" id="tabDot" aria-hidden="true"></span>
       <button class="tab active" id="tabHome" aria-label="Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5L12 3Z"/></svg><span class="tab-label">Home</span>
       </button>
       <button class="tab" id="tabFav" aria-label="Saved demos">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.4C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5.1 5 7.7 5c1.7 0 3.3.9 4.3 2.4C13 5.9 14.6 5 16.3 5 18.9 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8Z"/></svg><span class="tab-label">Saved</span>
       </button>
       <button class="tab" id="tabBag" aria-label="Selected demos">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
-        <span class="badge" id="badge">0</span>
+        <span class="badge" id="badge">0</span><span class="tab-label">Selected</span>
       </button>
       <button class="tab tab-custom" id="tabCustom" aria-label="Custom Preview banao">
-        <span class="wand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5L8.5 20.5a2.1 2.1 0 0 1-3-3L15 4Z"/><path d="m13 6 5 5"/><path d="M5 3v3M3.5 4.5h3M19 2.5v3M17.5 4h3"/></svg></span>
+        <span class="wand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5L8.5 20.5a2.1 2.1 0 0 1-3-3L15 4Z"/><path d="m13 6 5 5"/><path d="M5 3v3M3.5 4.5h3M19 2.5v3M17.5 4h3"/></svg></span><span class="tab-label">Custom</span>
       </button>
     </nav>
 
@@ -783,7 +797,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
       <div class="grab"></div>
       <div class="sheet-scroll">
         <h2>Custom Preview</h2>
-        <p class="sub">Jitni detail bharoge, utni hi website customize hogi. Sab optional hai.</p>
+        <p class="sub">Jitni detail bharoge, utni hi website customize hogi. Sab optional hai. 🎤 dabake bol ke bhi bhar sakte ho.</p>
         <form class="cp-form" id="cpForm">
           <label>Website kis ke liye hai?
             <select id="cpType">
@@ -797,17 +811,17 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
               <option value="Coaching">Coaching</option>
               <option value="Other Business">Other Business</option>
             </select></label>
-          <label>Business / School ka naam (optional)<input id="cpName" placeholder="Jaise: Sharma Cafe" maxlength="60"></label>
-          <label>Tagline / slogan (optional)<input id="cpTagline" placeholder="Jaise: Admissions Open 2026-27" maxlength="80"></label>
-          <label>City (optional)<input id="cpCity" placeholder="Jaise: Jhunjhunu" maxlength="40"></label>
-          <label>Poora address (optional)<input id="cpAddress" placeholder="Jaise: Station Road, Jhunjhunu" maxlength="120"></label>
-          <label>Mobile / WhatsApp number (optional)<input id="cpPhone" inputmode="tel" placeholder="10 digit number" maxlength="15"></label>
-          <label>Email (optional)<input id="cpEmail" inputmode="email" placeholder="Jaise: school@gmail.com" maxlength="60"></label>
-          <label>Timing (optional)<input id="cpTiming" placeholder="Jaise: Subah 8 – Shaam 4" maxlength="60"></label>
-          <label>Owner / Principal ka naam (optional)<input id="cpOwner" placeholder="Jaise: Rakesh Sharma" maxlength="60"></label>
-          <label>Services / Items / Classes (optional, comma se alag karo)<textarea id="cpServices" rows="2" placeholder="Jaise: Pizza, Burger, Shake"></textarea></label>
-          <label>Offer / Notice (optional)<input id="cpOffer" placeholder="Jaise: Admission par 20% chhoot" maxlength="100"></label>
-          <label>Apne baare mein (optional)<textarea id="cpAbout" rows="2" placeholder="Jaise: 1998 se seva mein, best result..."></textarea></label>
+          <label>Business / School ka naam (optional)<span class="field-row"><input id="cpName" placeholder="Jaise: Sharma Cafe" maxlength="60"><button type="button" class="mic-btn" data-voice="cpName" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Tagline / slogan (optional)<span class="field-row"><input id="cpTagline" placeholder="Jaise: Admissions Open 2026-27" maxlength="80"><button type="button" class="mic-btn" data-voice="cpTagline" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>City (optional)<span class="field-row"><input id="cpCity" placeholder="Jaise: Jhunjhunu" maxlength="40"><button type="button" class="mic-btn" data-voice="cpCity" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Poora address (optional)<span class="field-row"><input id="cpAddress" placeholder="Jaise: Station Road, Jhunjhunu" maxlength="120"><button type="button" class="mic-btn" data-voice="cpAddress" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Mobile / WhatsApp number (optional)<span class="field-row"><input id="cpPhone" inputmode="tel" placeholder="10 digit number" maxlength="15"><button type="button" class="mic-btn" data-voice="cpPhone" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Email (optional)<span class="field-row"><input id="cpEmail" inputmode="email" placeholder="Jaise: school@gmail.com" maxlength="60"><button type="button" class="mic-btn" data-voice="cpEmail" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Timing (optional)<span class="field-row"><input id="cpTiming" placeholder="Jaise: Subah 8 – Shaam 4" maxlength="60"><button type="button" class="mic-btn" data-voice="cpTiming" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Owner / Principal ka naam (optional)<span class="field-row"><input id="cpOwner" placeholder="Jaise: Rakesh Sharma" maxlength="60"><button type="button" class="mic-btn" data-voice="cpOwner" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Services / Items / Classes (optional, comma se alag karo)<span class="field-row"><textarea id="cpServices" rows="2" placeholder="Jaise: Pizza, Burger, Shake"></textarea><button type="button" class="mic-btn" data-voice="cpServices" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Offer / Notice (optional)<span class="field-row"><input id="cpOffer" placeholder="Jaise: Admission par 20% chhoot" maxlength="100"><button type="button" class="mic-btn" data-voice="cpOffer" aria-label="Bol ke bharo">🎤</button></span></label>
+          <label>Apne baare mein (optional)<span class="field-row"><textarea id="cpAbout" rows="2" placeholder="Jaise: 1998 se seva mein, best result..."></textarea><button type="button" class="mic-btn" data-voice="cpAbout" aria-label="Bol ke bharo">🎤</button></span></label>
           <button class="order-btn" type="submit">Website banao aur dekho</button>
         </form>
         <div id="cpPick" style="display:none">
@@ -846,7 +860,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
         <div class="login-card p-anim" id="loginCard">
           <div class="opt"><span>OPTIONAL</span> Login to see your saved demos &amp; offers</div>
           <form id="loginForm" novalidate>
-            <input id="loginId" type="text" placeholder="Mobile number or email" autocomplete="username" aria-label="Mobile number or email">
+            <input id="loginId" type="text" placeholder="Username or mobile number" autocomplete="username" aria-label="Username or mobile number">
             <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
             <button class="order-btn" id="loginBtn" type="submit"><span class="btn-spin"></span><span>Login</span></button>
           </form>
@@ -856,7 +870,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
           <span class="tick">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22a35a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
           </span>
-          <div><b id="loggedName">Logged in</b><small>Saved demos &amp; offers unlocked</small></div>
+          <div><b id="loggedName">Logged in</b><small id="loggedSub">Login ho gaya</small></div>
           <button id="logoutBtn" type="button">Logout</button>
         </div>
 
@@ -866,7 +880,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
             <button type="button" id="viewMobileBtn" aria-pressed="false">📱 Mobile</button>
             <button type="button" id="viewDesktopBtn" aria-pressed="false">💻 Desktop</button>
           </div>
-          <p class="view-note">Mobile = phone frame · Desktop = laptop frame, chauda layout. Choice yaad rahegi.</p>
+          <p class="view-note">Mobile = phone jaisa · Desktop = laptop jaisa chauda layout, screen me fit. Koi frame nahi. Choice yaad rahegi.</p>
         </div>
 
         <div class="p-sec p-anim">
@@ -876,6 +890,65 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
             <button type="button" id="themeNightBtn" aria-pressed="false">🌙 Night</button>
           </div>
           <p class="view-note">Day = light mode · Night = dark mode. Choice yaad rahegi.</p>
+        </div>
+        <div class="p-sec p-anim">
+          <h3>Language — Bhasha</h3>
+          <div class="view-toggle lang-toggle" role="group" aria-label="Language chuno">
+            <button type="button" data-lang="hinglish" aria-pressed="false">Hinglish</button>
+            <button type="button" data-lang="english" aria-pressed="false">English</button>
+            <button type="button" data-lang="hindi" aria-pressed="false">हिंदी</button>
+          </div>
+          <p class="view-note">Poora app aur har demo chuni hui language me ho jayega. Choice yaad rahegi.</p>
+        </div>
+
+        <div class="p-sec p-anim">
+          <h3>Penguin size — chhota / bada</h3>
+          <div class="size-row">
+            <span aria-hidden="true">🐧</span>
+            <input type="range" id="penguinSize" min="60" max="160" step="5" value="100" aria-label="Penguin size">
+            <span class="size-val" id="penguinSizeVal">100%</span>
+          </div>
+          <p class="view-note">Yahan se bhi size set karo, ya penguin ko do ungliyon se pinch karo. Size yaad rahega.</p>
+        </div>
+
+
+
+        <div class="p-sec p-anim" id="changePassSec" style="display:none">
+          <h3>Password change karo</h3>
+          <div class="login-card">
+            <form id="changePassForm" novalidate>
+              <input id="curPass" type="password" placeholder="Current password" autocomplete="current-password" aria-label="Current password">
+              <div class="field-row" style="margin-bottom:10px">
+                <input id="newPass" type="text" placeholder="Naya password" autocomplete="new-password" aria-label="Naya password" style="margin:0">
+                <button type="button" class="mini-btn" id="genPassBtn" style="flex:0 0 auto">Generate</button>
+              </div>
+              <button class="order-btn" type="submit">Naya password set karo</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="p-sec p-anim" id="adminSec" style="display:none">
+          <h3>Admin — logo ko add karo</h3>
+          <p class="view-note" style="margin:0 0 10px">Sirf admin ID bana sakta hai. Admin total 2 rahenge. Jitni permission doge, banda utna hi kaam kar payega.</p>
+          <div class="login-card">
+            <form id="adminAddForm" novalidate>
+              <input id="auName" type="text" placeholder="Bande ka naam" aria-label="Bande ka naam">
+              <input id="auUsername" type="text" placeholder="Username (login ke liye)" autocomplete="off" aria-label="Username">
+              <input id="auPhone" type="tel" inputmode="tel" placeholder="Mobile number (login ke liye)" aria-label="Mobile number">
+              <div class="field-row" style="margin-bottom:10px">
+                <input id="auPass" type="text" placeholder="Password set karo" autocomplete="off" aria-label="Password" style="margin:0">
+                <button type="button" class="mini-btn" id="auGenBtn" style="flex:0 0 auto">Generate</button>
+              </div>
+              <div class="perm-grid" id="auPerms">
+                <label><input type="checkbox" value="view" checked> Demo dekhna</label>
+                <label><input type="checkbox" value="custom" checked> Custom Preview</label>
+                <label><input type="checkbox" value="whatsapp" checked> WhatsApp bhejna</label>
+                <label><input type="checkbox" value="admin"> Admin (max 2)</label>
+              </div>
+              <button class="order-btn" type="submit">ID banao aur add karo</button>
+            </form>
+          </div>
+          <div id="adminUsers" style="margin-top:14px"></div>
         </div>
 
         <div class="p-sec p-anim">
@@ -987,9 +1060,9 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
     {id:"school",name:"School Automation", type:"Admission, fees & attendance", plan:"premium", num:"S", file:"school/", grad:"linear-gradient(140deg,#63e6be,#087f5b)"},
     {id:"kitchen",name:"Kitchen Live Screen", type:"Orders live with table number", plan:"premium", num:"K", file:"kitchen/", grad:"linear-gradient(140deg,#ffd43b,#e8590c)"},
     {id:"live", name:"Live Order Demo", type:"Cart & order animation flow", plan:"premium", num:"▶", file:"live-demo/", grad:"linear-gradient(140deg,#ff6b6b,#862e9c)"},
-    {id:"school1",name:"School Website 1 · Vidya Niketan", type:"Professional school website", plan:"premium", num:"S1", file:"school-1/", grad:"linear-gradient(140deg,#1b2a5e,#c9a227)"},
-    {id:"school2",name:"School Website 2 · Green Valley", type:"School + NFC student ID", plan:"premium", num:"S2", file:"school-2/", grad:"linear-gradient(140deg,#1e7a46,#0b3d24)"},
-    {id:"school3",name:"School Website 3 · Greenwood", type:"School + smart attendance", plan:"premium", num:"S3", file:"school-3/", grad:"linear-gradient(140deg,#2f9e63,#14532d)"}
+    {id:"school1",name:"School Website 1 · Vidya Niketan", type:"Professional school website", plan:"premium", num:"S1", file:"school-1/", isNew:true, grad:"linear-gradient(140deg,#1b2a5e,#c9a227)"},
+    {id:"school2",name:"School Website 2 · Green Valley", type:"School + NFC student ID", plan:"premium", num:"S2", file:"school-2/", isNew:true, grad:"linear-gradient(140deg,#1e7a46,#0b3d24)"},
+    {id:"school3",name:"School Website 3 · Greenwood", type:"School + smart attendance", plan:"premium", num:"S3", file:"school-3/", isNew:true, grad:"linear-gradient(140deg,#2f9e63,#14532d)"}
   ];
   var state={cat:null,biz:null,query:"",favOnly:false,favs:{},cart:{},user:null};
   function bizOf(d){if(d.id.indexOf("school")===0)return"school";if(d.id==="hotel")return"hotel";if(d.id==="pharmacy")return"pharmacy";return"cafe";}
@@ -1054,7 +1127,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
   }
   function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   var previewSheet=document.getElementById("previewSheet"),customSheet=document.getElementById("customSheet"),pvDemo=null;
-  function showSheet(sh){[cartSheet,profileSheet,previewSheet,customSheet].forEach(function(x){x.classList.remove("show","closing");});backdrop.classList.add("show");sh.classList.add("show");}
+  function showSheet(sh){if(window.MK)window.MK.hideDragPreview();[cartSheet,profileSheet,previewSheet,customSheet].forEach(function(x){x.classList.remove("show","closing");});backdrop.classList.add("show");sh.classList.add("show");}
   function openPreview(d){
     if(!d)return;pvDemo=d;
     document.getElementById("pvHero").style.background=d.grad;
@@ -1323,7 +1396,9 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
     var w=dragPreview.clientWidth||272;
     dragPreviewFrame.style.transform="scale("+(w/390)+")";
   }
+  function sheetOpen(){return !!document.querySelector(".sheet.show,.viewer.show");}
   function showDragPreview(id){
+    if(sheetOpen()){hideDragPreview();return;}
     var d=dishById(id);if(!d)return;
     if(dpId!==id){dpId=id;document.getElementById("dragPreviewTitle").textContent="👀 "+d.name;dragPreviewFrame.src=d.file;}
     fitDragPreview();dragPreview.classList.add("show");
@@ -1331,6 +1406,8 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
   function hideDragPreview(){dragPreview.classList.remove("show");}
   window.MK={previewById:function(id){openPreview(dishById(id));},showDragPreview:showDragPreview,hideDragPreview:hideDragPreview};
 
+  try{state.favs=JSON.parse(localStorage.getItem("menukartFavs")||"{}")||{};}catch(e){state.favs={};}
+  function saveFavs(){try{localStorage.setItem("menukartFavs",JSON.stringify(state.favs));}catch(e){}}
   function visible(){
     return DISHES.filter(function(d){
       if(state.cat && d.plan!==state.cat) return false;
@@ -1338,7 +1415,8 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
       if(state.favOnly && !state.favs[d.id]) return false;
       if(state.query && (d.name+" "+d.type+" "+d.plan+" "+bizOf(d)).toLowerCase().indexOf(state.query)<0) return false;
       return true;
-    });
+    }).sort(function(a,b){return (state.favs[b.id]?1:0)-(state.favs[a.id]?1:0);});
+    /* favourite demo hamesha upar pin; baaki order waisa hi (recent wala nahi) */
   }
 
   function render(animate){
@@ -1357,6 +1435,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
       var delay=animate?' style="animation-delay:'+(i*0.05)+'s"':"";
       var planName=d.plan==="premium"?"Premium":"Standard";
       return '<article class="card'+enter+'"'+delay+' data-open="'+d.id+'" role="link" tabindex="0" aria-label="Open '+d.name+' demo">'+
+        (d.isNew?'<span class="new-badge">NEW</span>':"")+
         '<button class="heart'+fav+'" data-fav="'+d.id+'" aria-label="Save '+d.name+'" aria-pressed="'+!!state.favs[d.id]+'">'+heartSvg()+'</button>'+
         '<div class="preview" style="background:'+d.grad+'"><iframe class="thumb" data-src="'+d.file+'" tabindex="-1" aria-hidden="true" title=""></iframe><span class="num" aria-hidden="true">'+d.num+'</span></div>'+
         '<h3>'+d.name+'</h3><p class="type">'+d.type+'</p>'+
@@ -1433,13 +1512,13 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
     }
     if(favBtn){
       var id=favBtn.getAttribute("data-fav");
-      state.favs[id]=!state.favs[id];
+      state.favs[id]=!state.favs[id];saveFavs();
       favBtn.classList.toggle("fav",state.favs[id]);
       favBtn.setAttribute("aria-pressed",!!state.favs[id]);
       favBtn.classList.remove("pop");void favBtn.offsetWidth;favBtn.classList.add("pop");
       if(state.favs[id])heartBurst(favBtn);
       toast(state.favs[id]?dishById(id).name+" saved":dishById(id).name+" removed from saved");
-      if(state.favOnly&&!state.favs[id])setTimeout(function(){render(false);},280);
+      setTimeout(function(){render(false);},state.favOnly&&!state.favs[id]?280:60);
     }
     if(addBtn){
       var aid=addBtn.getAttribute("data-add"),d2=dishById(aid);
@@ -1536,14 +1615,16 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
   /* Mobile/Desktop view option */
   var viewMobileBtn=document.getElementById("viewMobileBtn"),viewDesktopBtn=document.getElementById("viewDesktopBtn");
   function fitDesktopScale(){
-    var phone=document.querySelector(".phone");
-    if(document.documentElement.getAttribute("data-view")==="desktop"&&phone){
-      var w=Math.min(1180,window.innerWidth*.96)-20;
-      document.documentElement.style.setProperty("--dscale",String(Math.min(1,w/1180)));
+    if(document.documentElement.getAttribute("data-view")==="desktop"){
+      document.documentElement.style.setProperty("--dscale",String(Math.min(1,window.innerWidth/1180)));
     }
   }
   function setView(v,save){
+    var prev=document.documentElement.getAttribute("data-view");
     document.documentElement.setAttribute("data-view",v);
+    if(save&&prev&&prev!==v&&window.PenguinSay){
+      window.PenguinSay(v==="desktop"?"Desktop mode on!":"Mobile mode on!",true);
+    }
     if(viewMobileBtn){viewMobileBtn.classList.toggle("active",v==="mobile");viewMobileBtn.setAttribute("aria-pressed",v==="mobile"?"true":"false");}
     if(viewDesktopBtn){viewDesktopBtn.classList.toggle("active",v==="desktop");viewDesktopBtn.setAttribute("aria-pressed",v==="desktop"?"true":"false");}
     if(save){try{localStorage.setItem("menukartView",v);}catch(e){}}
@@ -1554,11 +1635,9 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
   if(viewDesktopBtn)viewDesktopBtn.addEventListener("click",function(){setView("desktop",true);});
   window.addEventListener("resize",fitDesktopScale);
   setView(document.documentElement.getAttribute("data-view")==="desktop"?"desktop":"mobile",false);
-  var themeBtn=document.getElementById("themeBtn");
   var themeDayBtn=document.getElementById("themeDayBtn"),themeNightBtn=document.getElementById("themeNightBtn");
   function setTheme(t,announce){
     document.documentElement.setAttribute("data-theme",t);
-    themeBtn.setAttribute("aria-label",t==="dark"?"Switch to day mode":"Switch to dark mode");
     if(themeDayBtn){themeDayBtn.classList.toggle("active",t==="light");themeDayBtn.setAttribute("aria-pressed",t==="light"?"true":"false");}
     if(themeNightBtn){themeNightBtn.classList.toggle("active",t==="dark");themeNightBtn.setAttribute("aria-pressed",t==="dark"?"true":"false");}
     if(announce){try{localStorage.setItem("menukartTheme",t);}catch(e){}toast(t==="dark"?"Night mode on":"Day mode on");}
@@ -1567,11 +1646,6 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
   setTheme((_savedTheme==="dark"||_savedTheme==="light")?_savedTheme:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),false);
   if(themeDayBtn)themeDayBtn.addEventListener("click",function(){setTheme("light",true);});
   if(themeNightBtn)themeNightBtn.addEventListener("click",function(){setTheme("dark",true);});
-  themeBtn.addEventListener("click",function(){
-    var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
-    themeBtn.classList.remove("flip");void themeBtn.offsetWidth;themeBtn.classList.add("flip");
-    setTheme(next,true);
-  });
 
   /* tabs + sheets */
   var backdrop=document.getElementById("backdrop"),
@@ -1597,6 +1671,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
     if(active)moveDot(active.id);
   });
   function openSheet(sheet){
+    if(window.MK)window.MK.hideDragPreview();
     [cartSheet,profileSheet,previewSheet,customSheet].forEach(function(sh){
       sh.classList.remove("closing");
       sh.classList.toggle("show",sh===sheet);
@@ -1661,41 +1736,7 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
   });
   document.getElementById("doneBtn").addEventListener("click",closeSheets);
 
-  /* optional login (in-session only) */
-  var loginForm=document.getElementById("loginForm"),loginBtn=document.getElementById("loginBtn"),
-      loginCard=document.getElementById("loginCard"),loggedCard=document.getElementById("loggedCard");
-  loginForm.addEventListener("submit",function(e){
-    e.preventDefault();
-    var id=document.getElementById("loginId").value.trim(),
-        pass=document.getElementById("loginPass").value;
-    if(!id||!pass){toast("Enter mobile/email and password");return;}
-    loginBtn.classList.add("loading");loginBtn.disabled=true;
-    setTimeout(function(){
-      loginBtn.classList.remove("loading");loginBtn.disabled=false;
-      var name=id.indexOf("@")>0?id.split("@")[0]:id;
-      name=name.charAt(0).toUpperCase()+name.slice(1);
-      state.user=name;
-      document.getElementById("profileName").textContent="Hello, "+name;
-      document.getElementById("profileSub").textContent="Logged in · Jhunjhunu";
-      document.getElementById("loggedName").textContent="Logged in as "+name;
-      loginCard.style.display="none";loggedCard.classList.add("show");
-      document.getElementById("avatarBtn").classList.add("online");
-      toast("Welcome, "+name+"!");
-    },750);
-  });
-  document.getElementById("guestBtn").addEventListener("click",function(){
-    closeSheets();toast("Guest mode — demos are open for all");
-  });
-  document.getElementById("logoutBtn").addEventListener("click",function(){
-    state.user=null;
-    document.getElementById("profileName").textContent="Hello, Guest";
-    document.getElementById("profileSub").textContent="MenuKart Solutions · Jhunjhunu";
-    loginCard.style.display="";loggedCard.classList.remove("show");
-    document.getElementById("avatarBtn").classList.remove("online");
-    document.getElementById("loginPass").value="";
-    toast("Logged out");
-  });
-
+  /* login: asal Admin ID system, neeche v1.7 module me hai */
   /* ---------- pull to refresh: pure 3D bansuri + two ropes (Three.js /
      WebGL, real 3D geometry — not a 2D drawing). Hidden normally. Pulling
      brings the whole website down and the bansuri descends from the top,
@@ -1704,8 +1745,9 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
      it back up. Everything stays inside the phone. ---------- */
   var scrollEl=document.getElementById("scroll"),content=document.getElementById("content"),
       ptr=document.getElementById("ptr"),ptrText=document.getElementById("ptrText"),
-      pullHint=document.getElementById("pullHint"),fluteCanvas=document.getElementById("hand3d");
-  var pull={active:false,startY:0,dy:0,shown:0,dragging:false,refreshing:false,suppressClick:false};
+      fluteCanvas=document.getElementById("hand3d");
+  var pull={active:false,startY:0,dy:0,shown:0,dragging:false,refreshing:false,suppressClick:false,id:null};
+  var pullPointers=new Set(); /* refresh sirf ek ungli se; pinch (2 ungli) par refresh kabhi nahi */
   var THRESHOLD=72;
   var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function clamp01(v){return v<0?0:v>1?1:v;}
@@ -1956,7 +1998,6 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
     ptr.style.transform="translateY("+Math.min(eased*0.22,20)+"px) scale(1)";
     ptrText.textContent=dy>=THRESHOLD?"Release — ropes will pull it up":
                         dy>=40?"Almost there…":"Pull to refresh";
-    pullHint.classList.add("hide");
     if(H3&&dy>3){H3.show();if(anim.mode!=="pull")startAnim("pull");}
   }
   function snapBack(){
@@ -1988,10 +2029,17 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
     }
   }
   scrollEl.addEventListener("pointerdown",function(e){
+    pullPointers.add(e.pointerId);
+    if(pullPointers.size>1){ /* dusri ungli = pinch, refresh band */
+      if(pull.dragging)snapBack();
+      pull.active=false;pull.dragging=false;pull.dy=0;pull.id=null;
+      return;
+    }
     if(pull.refreshing||scrollEl.scrollTop>0)return;
-    pull.active=true;pull.dragging=false;pull.startY=e.clientY;pull.dy=0;pull.shown=0;
+    pull.active=true;pull.dragging=false;pull.startY=e.clientY;pull.dy=0;pull.shown=0;pull.id=e.pointerId;
   });
   scrollEl.addEventListener("pointermove",function(e){
+    if(pullPointers.size>1||e.pointerId!==pull.id)return;
     if(!pull.active||pull.refreshing)return;
     var dy=e.clientY-pull.startY;
     if(dy>8&&scrollEl.scrollTop<=0){
@@ -2003,7 +2051,10 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
       pull.dragging=false;pull.active=false;snapBack();
     }
   },{passive:false});
-  function endPull(){
+  function endPull(e){
+    if(e&&e.pointerId!==undefined)pullPointers.delete(e.pointerId);
+    if(e&&pull.id!==null&&e.pointerId!==pull.id)return;
+    pull.id=null;
     if(!pull.active)return;
     pull.active=false;
     if(pull.dragging){
@@ -2019,6 +2070,11 @@ html[data-view="mobile"] .phone{width:min(402px,96vw)}
     if(pull.suppressClick){e.stopPropagation();e.preventDefault();}
   },true);
   document.addEventListener("touchmove",function(e){
+    if(e.touches&&e.touches.length>1){
+      if(pull.dragging)snapBack();
+      pull.active=false;pull.dragging=false;pull.dy=0;pull.id=null;
+      return;
+    }
     if(pull.dragging&&e.cancelable)e.preventDefault();
   },{passive:false});
 
@@ -2040,12 +2096,16 @@ var Penguin=(function(){
  Object.keys(SRC).forEach(function(k){var i=new Image();i.src=SRC[k];});
  var msgs=["Demo dikhau?","Shararat karu kya?","Chalo khelte hain!","Mujhe uthake kahin bhi rakho!","Mujhe upar island par rakho!","Long press karo, so jaunga!","Swipe karo, slide karunga!","Pinch karke bada-chhota karo!","Corner par rakho, chhup jaunga!"],mi=0;
  /* Message timing: har message kam se kam 10 second dikhega, uske baad hi next aayega (queue) */
- var MSG_MS=10000,msgQueue=[],msgShowing=false,msgTimer=null;
- function say(t){
+ var MSG_MS=3600,msgQueue=[],msgShowing=false,msgTimer=null;
+ function say(t,soft){
    if(!t)return;
    if(bubble.textContent===t&&msgShowing)return;
-   if(msgQueue[msgQueue.length-1]===t)return;
-   msgQueue.push(t);pumpMsgs();
+   if(soft){ /* idle baatein: kuch dikh raha ho to beech me mat ghuso */
+     if(msgShowing||msgQueue.length)return;
+     msgQueue=[t];pumpMsgs();return;
+   }
+   /* action message: purana atka message turant badlo, queue me sirf latest */
+   msgQueue=[t];msgShowing=false;clearTimeout(msgTimer);pumpMsgs();
  }
  /* Bubble fit: chhota message single line, bada message max 2 lines.
     Width content ke hisaab se (max-content), screen ke andar clamp,
@@ -2088,16 +2148,16 @@ var Penguin=(function(){
  say(greeting());
  setInterval(function(){
    if(state==="idle"&&!busy&&!sleeping&&!inIsland&&!msgQueue.length){
-     mi=(mi+1)%msgs.length;say(msgs[mi]);
+     mi=(mi+1)%msgs.length;say(msgs[mi],true);
    }
- },MSG_MS);
+ },6500);
  function setImg(kind){img.src=SRC[kind].indexOf("data:")===0?SRC[kind]:SRC[kind]+"?r="+Date.now();}
  function react(kind){
    if(inIsland)return;
    state=kind;setImg(kind);
    say(kind==="khush"?"Demo select! Khush hoon!":kind==="naraz"?"Naraz hoon! Order kyun nikala?":"Arre... chakkar!");
    clearTimeout(reactTimer);
-   reactTimer=setTimeout(function(){state="idle";setImg("idle");say(msgs[mi]);},10000);
+   reactTimer=setTimeout(function(){state="idle";setImg("idle");say(msgs[mi],true);},4200);
  }
  /* ---- drag: uthake kahin bhi rakho, position yaad rehti hai ---- */
  function clampPos(x,y){
@@ -2156,7 +2216,7 @@ var Penguin=(function(){
    });
    var anim=wrap.animate(frames,{duration:total,easing:"linear"});
    setTimeout(function(){say("Wapas aa gaya!");},taps>=3?1080:940);
-   anim.onfinish=function(){busy=false;state="idle";setImg("idle");say(msgs[mi]);};
+   anim.onfinish=function(){busy=false;state="idle";setImg("idle");say(msgs[mi],true);};
  }
  /* ---- dynamic island: uthake upar island par rakho to avatar gayab,
         island par double tap karo to wapas aa jayega ---- */
@@ -2204,7 +2264,7 @@ var Penguin=(function(){
      {transform:"translate(0,-16px) scale(.97,1.05)",offset:.88},
      {transform:"translate(0,0) scale(1)",opacity:1}
    ],{duration:620,easing:"cubic-bezier(.3,.8,.35,1)"});
-   anim.onfinish=function(){busy=false;say(msgs[mi]);};
+   anim.onfinish=function(){busy=false;say(msgs[mi],true);};
  }
  island.addEventListener("pointerup",function(e){
    if(!inIsland)return;
@@ -2220,7 +2280,7 @@ var Penguin=(function(){
      islandHint.textContent="double tap to wake me up";
      islandHint.classList.add("show");
      clearTimeout(islandHintTimer);
-     islandHintTimer=setTimeout(function(){islandHint.classList.remove("show");},10000);
+     islandHintTimer=setTimeout(function(){islandHint.classList.remove("show");},3600);
    },420);
  });
  var pointers=new Map(),pinch=null,longTimer=null,longFired=false;
@@ -2318,12 +2378,14 @@ var Penguin=(function(){
    e.preventDefault();
  });
  function cardUnderPenguin(){
+    if(document.querySelector(".sheet.show,.viewer.show"))return null;
     var wr=wrap.getBoundingClientRect(),cx=wr.left+wr.width/2,cy=wr.top+wr.height/2;
     var els=document.elementsFromPoint(cx,cy);
     for(var i=0;i<els.length;i++){var c=els[i].closest&&els[i].closest("[data-open]");if(c)return c;}
     return null;
   }
   function endDrag(e){
+   if(window.MK)window.MK.hideDragPreview();
    pointers.delete(e.pointerId);
    clearTimeout(longTimer);
    if(pinch){
@@ -2414,9 +2476,3908 @@ var Penguin=(function(){
      {transform:"translateY(0) rotate(8deg)"},{transform:"translateY(-20px) rotate(-8deg)"},
      {transform:"translateY(0) rotate(0deg)"}],{duration:1100,easing:"ease-in-out",iterations:2});
    clearTimeout(reactTimer);
-   reactTimer=setTimeout(function(){state="idle";setImg("idle");},10000);
+   reactTimer=setTimeout(function(){state="idle";setImg("idle");},4200);
  }
- return{react:react,dance:dance,attack:attack,hide:function(h){wrap.classList.toggle("hide",!!h||inIsland);}};
+ function sayMode(t){
+   say(t);
+   if(!inIsland&&!sleeping)wrap.animate([
+     {transform:"translateY(0) rotate(0deg)"},{transform:"translateY(-24px) rotate(-7deg)"},
+     {transform:"translateY(0) rotate(7deg)"},{transform:"translateY(-16px) rotate(-5deg)"},
+     {transform:"translateY(0) rotate(0deg)"}],{duration:850,easing:"ease-in-out"});
+ }
+ function setScale(v){
+   avatarScale=Math.max(.6,Math.min(1.6,v));applyScale();
+   try{localStorage.setItem("menukartPenguinScale",String(avatarScale));}catch(e){}
+   return avatarScale;
+ }
+ window.PenguinSay=sayMode;
+ return{react:react,dance:dance,attack:attack,say:sayMode,setScale:setScale,
+   getScale:function(){return avatarScale;},
+   hide:function(h){wrap.classList.toggle("hide",!!h||inIsland);}};
+})();
+
+</script>
+<script>window.__MK_DICT={
+  "phrases": {
+    "Admission Enquiry": {
+      "hi": "प्रवेश पूछताछ",
+      "hinglish": "Admission ki jaankari"
+    },
+    "Notice Board": {
+      "hi": "सूचना पट्ट",
+      "hinglish": "Notice board"
+    },
+    "Annual Function": {
+      "hi": "वार्षिक समारोह",
+      "hinglish": "Saal ka function"
+    },
+    "Class I": {
+      "hi": "कक्षा 1",
+      "hinglish": "Class 1"
+    },
+    "Class II": {
+      "hi": "कक्षा 2",
+      "hinglish": "Class 2"
+    },
+    "Class III": {
+      "hi": "कक्षा 3",
+      "hinglish": "Class 3"
+    },
+    "Class IV": {
+      "hi": "कक्षा 4",
+      "hinglish": "Class 4"
+    },
+    "Class V": {
+      "hi": "कक्षा 5",
+      "hinglish": "Class 5"
+    },
+    "Class VI": {
+      "hi": "कक्षा 6",
+      "hinglish": "Class 6"
+    },
+    "Class VII": {
+      "hi": "कक्षा 7",
+      "hinglish": "Class 7"
+    },
+    "Class VIII": {
+      "hi": "कक्षा 8",
+      "hinglish": "Class 8"
+    },
+    "Class IX": {
+      "hi": "कक्षा 9",
+      "hinglish": "Class 9"
+    },
+    "Class X": {
+      "hi": "कक्षा 10",
+      "hinglish": "Class 10"
+    },
+    "Class XI": {
+      "hi": "कक्षा 11",
+      "hinglish": "Class 11"
+    },
+    "Class XII": {
+      "hi": "कक्षा 12",
+      "hinglish": "Class 12"
+    },
+    "Class XI – Science": {
+      "hi": "कक्षा 11 – विज्ञान",
+      "hinglish": "Class 11 – Science"
+    },
+    "Class XI – Commerce": {
+      "hi": "कक्षा 11 – वाणिज्य",
+      "hinglish": "Class 11 – Commerce"
+    },
+    "Class XI – Humanities": {
+      "hi": "कक्षा 11 – मानविकी",
+      "hinglish": "Class 11 – Humanities"
+    },
+    "Our Campus": {
+      "hi": "हमारा परिसर",
+      "hinglish": "Hamara campus"
+    },
+    "Classroom Learning": {
+      "hi": "कक्षा में पढ़ाई",
+      "hinglish": "Classroom me padhai"
+    },
+    "Science Laboratory": {
+      "hi": "विज्ञान प्रयोगशाला",
+      "hinglish": "Science ki lab"
+    },
+    "Latest Notices": {
+      "hi": "नवीनतम सूचनाएँ",
+      "hinglish": "Sabse nayi notices"
+    },
+    "Parent Name *": {
+      "hi": "अभिभावक का नाम *",
+      "hinglish": "Parent ka naam *"
+    },
+    "Mobile Number *": {
+      "hi": "मोबाइल नंबर *",
+      "hinglish": "Mobile number *"
+    },
+    "Student Name": {
+      "hi": "विद्यार्थी का नाम",
+      "hinglish": "Student ka naam"
+    },
+    "Select class": {
+      "hi": "कक्षा चुनें",
+      "hinglish": "Class chuno"
+    },
+    "Smart classroom": {
+      "hi": "स्मार्ट कक्षा",
+      "hinglish": "Smart classroom"
+    },
+    "Science laboratory": {
+      "hi": "विज्ञान प्रयोगशाला",
+      "hinglish": "Science ki lab"
+    },
+    "School library": {
+      "hi": "विद्यालय पुस्तकालय",
+      "hinglish": "School ki library"
+    },
+    "Computer lab": {
+      "hi": "कंप्यूटर प्रयोगशाला",
+      "hinglish": "Computer lab"
+    },
+    "Sports ground": {
+      "hi": "खेल का मैदान",
+      "hinglish": "Khel ka maidan"
+    },
+    "Annual function": {
+      "hi": "वार्षिक समारोह",
+      "hinglish": "Saal ka function"
+    },
+    "10-digit mobile number": {
+      "hi": "10 अंकों का मोबाइल नंबर",
+      "hinglish": "10 digit ka mobile number"
+    },
+    "Photo viewer": {
+      "hi": "फ़ोटो देखने वाला",
+      "hinglish": "Photo dekhne wala"
+    },
+    "Gallery photo": {
+      "hi": "गैलरी फ़ोटो",
+      "hinglish": "Gallery photo"
+    },
+    "Admissions Open 2027–28": {
+      "hi": "प्रवेश खुले हैं 2027–28",
+      "hinglish": "Admissions khule hain 2027–28"
+    },
+    "Nursery to Class XII": {
+      "hi": "नर्सरी से कक्षा 12 तक",
+      "hinglish": "Nursery se Class 12 tak"
+    },
+    "Apply for Admission": {
+      "hi": "प्रवेश के लिए आवेदन करें",
+      "hinglish": "Admission ke liye apply karo"
+    },
+    "Know Our School": {
+      "hi": "हमारे विद्यालय को जानें",
+      "hinglish": "Hamare school ko jaano"
+    },
+    "A school where discipline and curiosity grow together": {
+      "hi": "एक विद्यालय जहाँ अनुशासन और जिज्ञासा साथ-साथ बढ़ते हैं",
+      "hinglish": "Ek school jahan discipline aur jaanne ki ichha saath badhti hai"
+    },
+    "Experienced trained faculty": {
+      "hi": "अनुभवी प्रशिक्षित शिक्षक",
+      "hinglish": "Anubhavi trained teachers"
+    },
+    "Small class strength": {
+      "hi": "कक्षा में कम विद्यार्थी",
+      "hinglish": "Class me kam students"
+    },
+    "Regular tests & parent updates": {
+      "hi": "नियमित परीक्षा और अभिभावक अपडेट",
+      "hinglish": "Regular tests aur parent updates"
+    },
+    "Sports, art & cultural activities": {
+      "hi": "खेल, कला और सांस्कृतिक गतिविधियाँ",
+      "hinglish": "Khel, art aur cultural activities"
+    },
+    "Safe campus with CCTV": {
+      "hi": "CCTV के साथ सुरक्षित परिसर",
+      "hinglish": "CCTV ke saath surakshit campus"
+    },
+    "GPS-tracked school transport": {
+      "hi": "GPS से ट्रैक होने वाला विद्यालय परिवहन",
+      "hinglish": "GPS se track hone wala school transport"
+    },
+    "Years of Service": {
+      "hi": "सेवा के वर्ष",
+      "hinglish": "Seva ke saal"
+    },
+    "Teachers & Staff": {
+      "hi": "शिक्षक और कर्मचारी",
+      "hinglish": "Teachers aur staff"
+    },
+    "Board Result (Class X & XII)": {
+      "hi": "बोर्ड परिणाम (कक्षा 10 और 12)",
+      "hinglish": "Board result (Class 10 aur 12)"
+    },
+    "Classes & Curriculum": {
+      "hi": "कक्षाएँ और पाठ्यक्रम",
+      "hinglish": "Classes aur syllabus"
+    },
+    "Pre-Primary": {
+      "hi": "पूर्व-प्राथमिक",
+      "hinglish": "Pre-primary"
+    },
+    "Middle School": {
+      "hi": "माध्यमिक विद्यालय",
+      "hinglish": "Middle school"
+    },
+    "Secondary & Sr. Secondary": {
+      "hi": "माध्यमिक और उच्च माध्यमिक",
+      "hinglish": "Secondary aur senior secondary"
+    },
+    "Learning through play": {
+      "hi": "खेल के माध्यम से सीखना",
+      "hinglish": "Khel ke through seekhna"
+    },
+    "Activity rooms & play area": {
+      "hi": "गतिविधि कक्ष और खेल क्षेत्र",
+      "hinglish": "Activity rooms aur khelne ki jagah"
+    },
+    "Trained early-childhood teachers": {
+      "hi": "प्रशिक्षित प्रारंभिक बाल शिक्षक",
+      "hinglish": "Trained chhote bachchon ke teachers"
+    },
+    "Regular parent interaction": {
+      "hi": "अभिभावकों से नियमित बातचीत",
+      "hinglish": "Parents se regular baatcheet"
+    },
+    "Safe play and rest time": {
+      "hi": "सुरक्षित खेल और आराम का समय",
+      "hinglish": "Surakshit khel aur aaram ka time"
+    },
+    "Strong foundations": {
+      "hi": "मज़बूत नींव",
+      "hinglish": "Mazboot neev"
+    },
+    "Weekly tests & reading practice": {
+      "hi": "साप्ताहिक परीक्षा और पढ़ने का अभ्यास",
+      "hinglish": "Haftaawar test aur padhne ki practice"
+    },
+    "Handwriting & spoken English": {
+      "hi": "हस्तलेख और बोली जाने वाली अंग्रेज़ी",
+      "hinglish": "Handwriting aur boli jaane wali English"
+    },
+    "Games, yoga & cultural periods": {
+      "hi": "खेल, योग और सांस्कृतिक कालांश",
+      "hinglish": "Games, yoga aur cultural periods"
+    },
+    "Concepts that last": {
+      "hi": "टिकाऊ अवधारणाएँ",
+      "hinglish": "Pakki samajh"
+    },
+    "Laboratory-based learning": {
+      "hi": "प्रयोगशाला आधारित पढ़ाई",
+      "hinglish": "Lab par based padhai"
+    },
+    "Olympiad & NTSE foundation": {
+      "hi": "ओलंपियाड और NTSE की नींव",
+      "hinglish": "Olympiad aur NTSE ki neev"
+    },
+    "House system & leadership roles": {
+      "hi": "हाउस प्रणाली और नेतृत्व भूमिकाएँ",
+      "hinglish": "House system aur leadership roles"
+    },
+    "Board success & beyond": {
+      "hi": "बोर्ड सफलता और उससे आगे",
+      "hinglish": "Board safalta aur usse aage"
+    },
+    "Subject-specialist teachers": {
+      "hi": "विषय-विशेषज्ञ शिक्षक",
+      "hinglish": "Subject ke expert teachers"
+    },
+    "Monthly pre-board tests": {
+      "hi": "मासिक प्री-बोर्ड परीक्षा",
+      "hinglish": "Har mahine pre-board tests"
+    },
+    "Career & stream counselling": {
+      "hi": "करियर और स्ट्रीम परामर्श",
+      "hinglish": "Career aur stream ki salah"
+    },
+    "Campus & Facilities": {
+      "hi": "परिसर और सुविधाएँ",
+      "hinglish": "Campus aur suvidhaayein"
+    },
+    "Everything a student needs, on one campus": {
+      "hi": "विद्यार्थी को जो चाहिए, सब एक ही परिसर में",
+      "hinglish": "Student ko jo chahiye, sab ek hi campus me"
+    },
+    "Smart Classrooms": {
+      "hi": "स्मार्ट कक्षाएँ",
+      "hinglish": "Smart classrooms"
+    },
+    "Science Laboratories": {
+      "hi": "विज्ञान प्रयोगशालाएँ",
+      "hinglish": "Science ki labs"
+    },
+    "Computer Lab": {
+      "hi": "कंप्यूटर प्रयोगशाला",
+      "hinglish": "Computer lab"
+    },
+    "Sports Ground": {
+      "hi": "खेल का मैदान",
+      "hinglish": "Khel ka maidan"
+    },
+    "Activity Hall": {
+      "hi": "गतिविधि हॉल",
+      "hinglish": "Activity hall"
+    },
+    "Notices & Upcoming Events": {
+      "hi": "सूचनाएँ और आने वाले कार्यक्रम",
+      "hinglish": "Notices aur aane wale programmes"
+    },
+    "Admissions open 2027–28": {
+      "hi": "प्रवेश खुले हैं 2027–28",
+      "hinglish": "Admissions khule hain 2027–28"
+    },
+    "Parent–Teacher Meeting": {
+      "hi": "अभिभावक-शिक्षक बैठक",
+      "hinglish": "Parent-teacher meeting"
+    },
+    "Winter break": {
+      "hi": "शीतकालीन अवकाश",
+      "hinglish": "Sardiyon ki chhutti"
+    },
+    "Pre-board schedule": {
+      "hi": "प्री-बोर्ड समय-सारणी",
+      "hinglish": "Pre-board ka schedule"
+    },
+    "Upcoming Events": {
+      "hi": "आने वाले कार्यक्रम",
+      "hinglish": "Aane wale programmes"
+    },
+    "Annual Sports Meet": {
+      "hi": "वार्षिक खेल प्रतियोगिता",
+      "hinglish": "Saal ki khel pratiyogita"
+    },
+    "Republic Day": {
+      "hi": "गणतंत्र दिवस",
+      "hinglish": "Gantantra Diwas"
+    },
+    "Science Exhibition": {
+      "hi": "विज्ञान प्रदर्शनी",
+      "hinglish": "Science pradarshani"
+    },
+    "Smart School System": {
+      "hi": "स्मार्ट विद्यालय प्रणाली",
+      "hinglish": "Smart school system"
+    },
+    "Tap: Gate Entry": {
+      "hi": "टैप करें: गेट प्रवेश",
+      "hinglish": "Tap karo: Gate entry"
+    },
+    "Tap: Bus Boarding": {
+      "hi": "टैप करें: बस में चढ़ना",
+      "hinglish": "Tap karo: Bus me chadhna"
+    },
+    "Tap: Library": {
+      "hi": "टैप करें: पुस्तकालय",
+      "hinglish": "Tap karo: Library"
+    },
+    "Tap: School Exit": {
+      "hi": "टैप करें: विद्यालय से निकलना",
+      "hinglish": "Tap karo: School se nikalna"
+    },
+    "Smart Attendance": {
+      "hi": "स्मार्ट उपस्थिति",
+      "hinglish": "Smart attendance"
+    },
+    "Admission Process": {
+      "hi": "प्रवेश प्रक्रिया",
+      "hinglish": "Admission ka process"
+    },
+    "Campus Visit": {
+      "hi": "परिसर भ्रमण",
+      "hinglish": "Campus visit"
+    },
+    "Confirm Seat": {
+      "hi": "सीट पक्की करें",
+      "hinglish": "Seat pakki karo"
+    },
+    "Documents Required": {
+      "hi": "आवश्यक दस्तावेज़",
+      "hinglish": "Zaroori documents"
+    },
+    "Birth certificate (photocopy)": {
+      "hi": "जन्म प्रमाण पत्र (फ़ोटोकॉपी)",
+      "hinglish": "Janm praman patra (photocopy)"
+    },
+    "Aadhaar card — student and parents": {
+      "hi": "आधार कार्ड — विद्यार्थी और अभिभावक",
+      "hinglish": "Aadhaar card — student aur parents"
+    },
+    "Transfer certificate (Class II onwards)": {
+      "hi": "स्थानांतरण प्रमाण पत्र (कक्षा 2 से आगे)",
+      "hinglish": "Transfer certificate (Class 2 se aage)"
+    },
+    "4 passport-size photographs": {
+      "hi": "4 पासपोर्ट आकार की फ़ोटो",
+      "hinglish": "4 passport size photos"
+    },
+    "Minimum Age": {
+      "hi": "न्यूनतम आयु",
+      "hinglish": "Kam se kam umar"
+    },
+    "3 years": {
+      "hi": "3 वर्ष",
+      "hinglish": "3 saal"
+    },
+    "4 years": {
+      "hi": "4 वर्ष",
+      "hinglish": "4 saal"
+    },
+    "5 years": {
+      "hi": "5 वर्ष",
+      "hinglish": "5 saal"
+    },
+    "6 years": {
+      "hi": "6 वर्ष",
+      "hinglish": "6 saal"
+    },
+    "Request a call back": {
+      "hi": "वापस कॉल का अनुरोध करें",
+      "hinglish": "Wapas call ki request karo"
+    },
+    "Prefer to talk directly?": {
+      "hi": "सीधे बात करना पसंद करेंगे?",
+      "hinglish": "Seedhe baat karna pasand karoge?"
+    },
+    "Class Applying For *": {
+      "hi": "जिस कक्षा के लिए आवेदन कर रहे हैं *",
+      "hinglish": "Jis class ke liye apply kar rahe ho *"
+    },
+    "Your Question (optional)": {
+      "hi": "आपका प्रश्न (वैकल्पिक)",
+      "hinglish": "Aapka sawaal (optional)"
+    },
+    "Send Enquiry on WhatsApp": {
+      "hi": "WhatsApp पर पूछताछ भेजें",
+      "hinglish": "WhatsApp par jaankari bhejo"
+    },
+    "Parents Ask": {
+      "hi": "अभिभावक पूछते हैं",
+      "hinglish": "Parents poochhte hain"
+    },
+    "Frequently Asked Questions": {
+      "hi": "अक्सर पूछे जाने वाले प्रश्न",
+      "hinglish": "Aksar poochhe jaane wale sawaal"
+    },
+    "What are the school timings?": {
+      "hi": "विद्यालय का समय क्या है?",
+      "hinglish": "School ka time kya hai?"
+    },
+    "Is transport available on our route?": {
+      "hi": "क्या हमारे मार्ग पर परिवहन उपलब्ध है?",
+      "hinglish": "Kya hamare route par transport milega?"
+    },
+    "What is the fee structure?": {
+      "hi": "शुल्क संरचना क्या है?",
+      "hinglish": "Fees kitni hai?"
+    },
+    "Can we visit before admission?": {
+      "hi": "क्या हम प्रवेश से पहले आ सकते हैं?",
+      "hinglish": "Kya hum admission se pehle aa sakte hain?"
+    },
+    "How do parents receive updates?": {
+      "hi": "अभिभावकों को अपडेट कैसे मिलते हैं?",
+      "hinglish": "Parents ko updates kaise milte hain?"
+    },
+    "Contact Us": {
+      "hi": "संपर्क करें",
+      "hinglish": "Sampark karo"
+    },
+    "Visit the School": {
+      "hi": "विद्यालय आएँ",
+      "hinglish": "School aao"
+    },
+    "School Address": {
+      "hi": "विद्यालय का पता",
+      "hinglish": "School ka pata"
+    },
+    "Call & WhatsApp": {
+      "hi": "कॉल और WhatsApp",
+      "hinglish": "Call aur WhatsApp"
+    },
+    "Admission Helpline": {
+      "hi": "प्रवेश हेल्पलाइन",
+      "hinglish": "Admission helpline"
+    },
+    "Office Timings": {
+      "hi": "कार्यालय का समय",
+      "hinglish": "Office ka time"
+    },
+    "Monday to Saturday: 8 AM – 4 PM": {
+      "hi": "सोमवार से शनिवार: सुबह 8 – शाम 4",
+      "hinglish": "Somvaar se Shanivaar: Subah 8 – Shaam 4"
+    },
+    "Sunday & holidays: Closed": {
+      "hi": "रविवार और छुट्टियों में: बंद",
+      "hinglish": "Ravivaar aur chhuttiyon me: Band"
+    },
+    "Quick Links": {
+      "hi": "त्वरित लिंक",
+      "hinglish": "Jaldi khulne wale links"
+    },
+    "For Parents": {
+      "hi": "अभिभावकों के लिए",
+      "hinglish": "Parents ke liye"
+    },
+    "Smart Attendance & NFC ID": {
+      "hi": "स्मार्ट उपस्थिति और NFC ID",
+      "hinglish": "Smart attendance aur NFC ID"
+    },
+    "Contact & Timings": {
+      "hi": "संपर्क और समय",
+      "hinglish": "Sampark aur time"
+    },
+    "NFC Student ID": {
+      "hi": "NFC विद्यार्थी पहचान पत्र",
+      "hinglish": "NFC student ID"
+    },
+    "Homework & Exams": {
+      "hi": "गृहकार्य और परीक्षाएँ",
+      "hinglish": "Homework aur exams"
+    },
+    "Online Admission": {
+      "hi": "ऑनलाइन प्रवेश",
+      "hinglish": "Online admission"
+    },
+    "Library & Reading": {
+      "hi": "पुस्तकालय और पठन",
+      "hinglish": "Library aur padhna"
+    },
+    "Sports & Games": {
+      "hi": "खेल-कूद",
+      "hinglish": "Khel-kood"
+    },
+    "Visit the school": {
+      "hi": "विद्यालय आएँ",
+      "hinglish": "School aao"
+    },
+    "Search website demos": {
+      "hi": "वेबसाइट डेमो खोजें",
+      "hinglish": "Website demos dhundho"
+    },
+    "Mobile number or email": {
+      "hi": "मोबाइल नंबर या ईमेल",
+      "hinglish": "Mobile number ya email"
+    },
+    "Website demo": {
+      "hi": "वेबसाइट डेमो",
+      "hinglish": "Website demo"
+    },
+    "Place order": {
+      "hi": "ऑर्डर करें",
+      "hinglish": "Order karo"
+    },
+    "Price: Low to High": {
+      "hi": "कीमत: कम से ज़्यादा",
+      "hinglish": "Price: Kam se zyada"
+    },
+    "Price: High to Low": {
+      "hi": "कीमत: ज़्यादा से कम",
+      "hinglish": "Price: Zyada se kam"
+    },
+    "Scan the QR code": {
+      "hi": "QR कोड स्कैन करें",
+      "hinglish": "QR code scan karo"
+    },
+    "Kitchen screen": {
+      "hi": "रसोई स्क्रीन",
+      "hinglish": "Kitchen screen"
+    },
+    "Fresh · Fast · Yours": {
+      "hi": "ताज़ा · तेज़ · आपका",
+      "hinglish": "Taaza · Tez · Aapka"
+    },
+    "Table 5": {
+      "hi": "मेज़ 5",
+      "hinglish": "Table 5"
+    },
+    "Selected demos": {
+      "hi": "चुने हुए डेमो",
+      "hinglish": "Chune hue demos"
+    },
+    "Send on WhatsApp": {
+      "hi": "WhatsApp पर भेजें",
+      "hinglish": "WhatsApp par bhejo"
+    },
+    "List sent!": {
+      "hi": "सूची भेज दी गई!",
+      "hinglish": "List bhej di gayi!"
+    },
+    "Your selected demos are on WhatsApp.": {
+      "hi": "आपके चुने हुए डेमो WhatsApp पर हैं।",
+      "hinglish": "Aapke chune hue demos WhatsApp par hain."
+    },
+    "Custom Preview": {
+      "hi": "कस्टम पूर्वावलोकन",
+      "hinglish": "Custom preview"
+    },
+    "Hello, Guest": {
+      "hi": "नमस्ते, अतिथि",
+      "hinglish": "Namaste, Guest"
+    },
+    "Login to see your saved demos & offers": {
+      "hi": "अपने सहेजे डेमो और ऑफ़र देखने के लिए लॉगिन करें",
+      "hinglish": "Apne saved demos aur offers dekhne ke liye login karo"
+    },
+    "Continue as guest — no login needed": {
+      "hi": "अतिथि के रूप में जारी रखें — लॉगिन ज़रूरी नहीं",
+      "hinglish": "Guest ke roop me jaari rakho — login zaroori nahi"
+    },
+    "Logged in": {
+      "hi": "लॉगिन हो गया",
+      "hinglish": "Login ho gaya"
+    },
+    "Saved demos & offers unlocked": {
+      "hi": "सहेजे डेमो और ऑफ़र खुल गए",
+      "hinglish": "Saved demos aur offers khul gaye"
+    },
+    "Follow us": {
+      "hi": "हमें फ़ॉलो करें",
+      "hinglish": "Humein follow karo"
+    },
+    "WhatsApp us": {
+      "hi": "हमें WhatsApp करें",
+      "hinglish": "Humein WhatsApp karo"
+    },
+    "About us": {
+      "hi": "हमारे बारे में",
+      "hinglish": "Hamare baare me"
+    },
+    "Marketing Manager": {
+      "hi": "विपणन प्रबंधक",
+      "hinglish": "Marketing Manager"
+    },
+    "Search website demos…": {
+      "hi": "वेबसाइट डेमो खोजें…",
+      "hinglish": "Website demos dhundho…"
+    },
+    "Switch to dark mode": {
+      "hi": "डार्क मोड पर जाएँ",
+      "hinglish": "Dark mode par jao"
+    },
+    "Your profile": {
+      "hi": "आपकी प्रोफ़ाइल",
+      "hinglish": "Aapki profile"
+    },
+    "Website plans": {
+      "hi": "वेबसाइट योजनाएँ",
+      "hinglish": "Website plans"
+    },
+    "Business category": {
+      "hi": "व्यवसाय श्रेणी",
+      "hinglish": "Business category"
+    },
+    "Saved demos": {
+      "hi": "सहेजे हुए डेमो",
+      "hinglish": "Saved demos"
+    },
+    "Demo live preview": {
+      "hi": "डेमो लाइव पूर्वावलोकन",
+      "hinglish": "Demo live preview"
+    },
+    "Live preview": {
+      "hi": "लाइव पूर्वावलोकन",
+      "hinglish": "Live preview"
+    },
+    "Pull to refresh": {
+      "hi": "ताज़ा करने के लिए खींचें",
+      "hinglish": "Refresh karne ke liye kheecho"
+    },
+    "Pull down to refresh": {
+      "hi": "ताज़ा करने के लिए नीचे खींचें",
+      "hinglish": "Refresh karne ke liye neeche kheecho"
+    },
+    "view all": {
+      "hi": "सभी देखें",
+      "hinglish": "sab dekho"
+    },
+    "WEBSITE + TABLE QR MENU": {
+      "hi": "वेबसाइट + टेबल QR मेनू",
+      "hinglish": "Website + Table QR Menu"
+    },
+    "Scan. Order. Kitchen live.": {
+      "hi": "स्कैन करें। ऑर्डर करें। रसोई लाइव।",
+      "hinglish": "Scan karo. Order karo. Kitchen live."
+    },
+    "NO WAITER NEEDED": {
+      "hi": "वेटर की ज़रूरत नहीं",
+      "hinglish": "Waiter ki zaroorat nahi"
+    },
+    "Table number comes automatically": {
+      "hi": "मेज़ नंबर अपने आप आ जाता है",
+      "hinglish": "Table number apne aap aa jata hai"
+    },
+    "OFFERS + EASY MENU": {
+      "hi": "ऑफ़र + आसान मेनू",
+      "hinglish": "Offers + Aasan menu"
+    },
+    "Change menu & prices anytime": {
+      "hi": "मेनू और कीमतें कभी भी बदलें",
+      "hinglish": "Menu aur prices kabhi bhi badlo"
+    },
+    "BOOKING + GOOGLE": {
+      "hi": "बुकिंग + Google",
+      "hinglish": "Booking + Google"
+    },
+    "Bookings, map & Google SEO": {
+      "hi": "बुकिंग, मानचित्र और Google SEO",
+      "hinglish": "Bookings, map aur Google SEO"
+    },
+    "EVERY BUSINESS": {
+      "hi": "हर व्यवसाय",
+      "hinglish": "Har business"
+    },
+    "Cafes, hotels, shops & more": {
+      "hi": "कैफ़े, होटल, दुकानें और बहुत कुछ",
+      "hinglish": "Cafes, hotels, dukaanen aur bahut kuch"
+    },
+    "Other Business": {
+      "hi": "अन्य व्यवसाय",
+      "hinglish": "Doosra business"
+    },
+    "City (optional)": {
+      "hi": "शहर (वैकल्पिक)",
+      "hinglish": "Sheher (optional)"
+    },
+    "Email (optional)": {
+      "hi": "ईमेल (वैकल्पिक)",
+      "hinglish": "Email (optional)"
+    },
+    "Timing (optional)": {
+      "hi": "समय (वैकल्पिक)",
+      "hinglish": "Time (optional)"
+    },
+    "10 digit number": {
+      "hi": "10 अंकों का नंबर",
+      "hinglish": "10 digit number"
+    },
+    "Your full name": {
+      "hi": "आपका पूरा नाम",
+      "hinglish": "Aapka poora naam"
+    },
+    "Child's name": {
+      "hi": "बच्चे का नाम",
+      "hinglish": "Bachche ka naam"
+    },
+    "Full name": {
+      "hi": "पूरा नाम",
+      "hinglish": "Poora naam"
+    },
+    "Guest name": {
+      "hi": "अतिथि का नाम",
+      "hinglish": "Guest ka naam"
+    },
+    "Phone (WhatsApp)": {
+      "hi": "फ़ोन (WhatsApp)",
+      "hinglish": "Phone (WhatsApp)"
+    },
+    "Room type": {
+      "hi": "कमरे का प्रकार",
+      "hinglish": "Kamre ka type"
+    },
+    "Deluxe Room": {
+      "hi": "डीलक्स कमरा",
+      "hinglish": "Deluxe room"
+    },
+    "Family Room": {
+      "hi": "परिवारिक कमरा",
+      "hinglish": "Family room"
+    },
+    "Check-in date": {
+      "hi": "चेक-इन तिथि",
+      "hinglish": "Check-in ki date"
+    },
+    "Check-out date": {
+      "hi": "चेक-आउट तिथि",
+      "hinglish": "Check-out ki date"
+    },
+    "ID proof": {
+      "hi": "पहचान प्रमाण",
+      "hinglish": "ID proof"
+    },
+    "Check in online": {
+      "hi": "ऑनलाइन चेक-इन करें",
+      "hinglish": "Online check-in karo"
+    },
+    "Online Check-In": {
+      "hi": "ऑनलाइन चेक-इन",
+      "hinglish": "Online check-in"
+    },
+    "Your sky stay awaits": {
+      "hi": "आपका शानदार प्रवास प्रतीक्षा कर रहा है",
+      "hinglish": "Aapka shandaar stay intezaar kar raha hai"
+    },
+    "Verify ID": {
+      "hi": "पहचान सत्यापित करें",
+      "hinglish": "ID verify karo"
+    },
+    "Digital Key": {
+      "hi": "डिजिटल चाबी",
+      "hinglish": "Digital chaabi"
+    },
+    "Live Staff Screen": {
+      "hi": "लाइव कर्मचारी स्क्रीन",
+      "hinglish": "Live staff screen"
+    },
+    "Room requests appear here live.": {
+      "hi": "कमरे के अनुरोध यहाँ लाइव दिखते हैं।",
+      "hinglish": "Kamre ki requests yahan live dikhti hain."
+    },
+    "Room Service": {
+      "hi": "कमरा सेवा",
+      "hinglish": "Room service"
+    },
+    "GST Invoice on WhatsApp": {
+      "hi": "WhatsApp पर GST चालान",
+      "hinglish": "WhatsApp par GST invoice"
+    },
+    "Send GST invoice on WhatsApp": {
+      "hi": "WhatsApp पर GST चालान भेजें",
+      "hinglish": "WhatsApp par GST invoice bhejo"
+    },
+    "Owner Dashboard": {
+      "hi": "मालिक डैशबोर्ड",
+      "hinglish": "Owner dashboard"
+    },
+    "Rooms booked today": {
+      "hi": "आज बुक हुए कमरे",
+      "hinglish": "Aaj book hue kamre"
+    },
+    "Check-ins pending": {
+      "hi": "लंबित चेक-इन",
+      "hinglish": "Pending check-ins"
+    },
+    "Room requests open": {
+      "hi": "खुले कमरा अनुरोध",
+      "hinglish": "Khule room requests"
+    },
+    "Google rating": {
+      "hi": "Google रेटिंग",
+      "hinglish": "Google rating"
+    },
+    "Guest Feedback": {
+      "hi": "अतिथि प्रतिक्रिया",
+      "hinglish": "Guest feedback"
+    },
+    "Send privately to the owner": {
+      "hi": "मालिक को निजी रूप से भेजें",
+      "hinglish": "Owner ko privately bhejo"
+    },
+    "Write a Google review": {
+      "hi": "Google समीक्षा लिखें",
+      "hinglish": "Google review likho"
+    },
+    "Tell the owner privately what went wrong...": {
+      "hi": "मालिक को निजी रूप से बताएँ क्या गलत हुआ...",
+      "hinglish": "Owner ko privately batao kya galat hua..."
+    },
+    "Open Now": {
+      "hi": "अभी खुला है",
+      "hinglish": "Abhi khula hai"
+    },
+    "Demo Website — Sample Details": {
+      "hi": "डेमो वेबसाइट — नमूना विवरण",
+      "hinglish": "Demo website — Sample details"
+    },
+    "Registered Pharmacist Available": {
+      "hi": "पंजीकृत फ़ार्मासिस्ट उपलब्ध",
+      "hinglish": "Registered pharmacist uplabdh"
+    },
+    "Weekly Stock Updated": {
+      "hi": "साप्ताहिक स्टॉक अपडेट",
+      "hinglish": "Haftaawar stock update"
+    },
+    "Home Delivery": {
+      "hi": "घर पर डिलीवरी",
+      "hinglish": "Ghar par delivery"
+    },
+    "WhatsApp Order": {
+      "hi": "WhatsApp ऑर्डर",
+      "hinglish": "WhatsApp order"
+    },
+    "Call Store": {
+      "hi": "दुकान पर कॉल करें",
+      "hinglish": "Dukaan par call karo"
+    },
+    "Get Directions": {
+      "hi": "दिशा-निर्देश पाएँ",
+      "hinglish": "Rasta dekho"
+    },
+    "Licence & Store Details": {
+      "hi": "लाइसेंस और दुकान विवरण",
+      "hinglish": "Licence aur dukaan ki details"
+    },
+    "Store Name": {
+      "hi": "दुकान का नाम",
+      "hinglish": "Dukaan ka naam"
+    },
+    "Licence Valid Till": {
+      "hi": "लाइसेंस वैधता",
+      "hinglish": "Licence kab tak valid hai"
+    },
+    "Issued By": {
+      "hi": "जारीकर्ता",
+      "hinglish": "Jaari karne wala"
+    },
+    "Registered Pharmacist": {
+      "hi": "पंजीकृत फ़ार्मासिस्ट",
+      "hinglish": "Registered pharmacist"
+    },
+    "Counter QR Code": {
+      "hi": "काउंटर QR कोड",
+      "hinglish": "Counter QR code"
+    },
+    "Search Medicines & Weekly Stock": {
+      "hi": "दवाइयाँ और साप्ताहिक स्टॉक खोजें",
+      "hinglish": "Davaaiyaan aur haftaawar stock dhundho"
+    },
+    "Stock last updated:": {
+      "hi": "स्टॉक अंतिम अपडेट:",
+      "hinglish": "Stock aakhri update:"
+    },
+    "Sample MRP": {
+      "hi": "नमूना MRP",
+      "hinglish": "Sample MRP"
+    },
+    "Popular Categories": {
+      "hi": "लोकप्रिय श्रेणियाँ",
+      "hinglish": "Lokpriya categories"
+    },
+    "Upload Prescription (Demo)": {
+      "hi": "प्रिस्क्रिप्शन अपलोड करें (डेमो)",
+      "hinglish": "Prescription upload karo (Demo)"
+    },
+    "Tap to upload prescription photo": {
+      "hi": "प्रिस्क्रिप्शन फ़ोटो अपलोड करने के लिए टैप करें",
+      "hinglish": "Prescription photo upload karne ke liye tap karo"
+    },
+    "Refill Reminder (Demo)": {
+      "hi": "पुनः भरने का अनुस्मारक (डेमो)",
+      "hinglish": "Dobara bharne ka reminder (Demo)"
+    },
+    "Set Reminder on WhatsApp": {
+      "hi": "WhatsApp पर अनुस्मारक लगाएँ",
+      "hinglish": "WhatsApp par reminder lagao"
+    },
+    "More Services": {
+      "hi": "और सेवाएँ",
+      "hinglish": "Aur services"
+    },
+    "Free BP & Sugar Check": {
+      "hi": "मुफ़्त BP और शुगर जाँच",
+      "hinglish": "Muft BP aur sugar jaanch"
+    },
+    "Vaccines & Cold Chain": {
+      "hi": "टीके और कोल्ड चेन",
+      "hinglish": "Teeke aur cold chain"
+    },
+    "Senior Citizen Discount": {
+      "hi": "वरिष्ठ नागरिक छूट",
+      "hinglish": "Buzurgon ke liye chhoot"
+    },
+    "Emergency Support": {
+      "hi": "आपातकालीन सहायता",
+      "hinglish": "Emergency madad"
+    },
+    "Order on WhatsApp": {
+      "hi": "WhatsApp पर ऑर्डर करें",
+      "hinglish": "WhatsApp par order karo"
+    },
+    "Medicine name": {
+      "hi": "दवाई का नाम",
+      "hinglish": "Dawai ka naam"
+    },
+    "No medicine found. WhatsApp us — we will arrange it for you.": {
+      "hi": "कोई दवाई नहीं मिली। हमें WhatsApp करें — हम आपके लिए व्यवस्था करेंगे।",
+      "hinglish": "Koi dawai nahi mili. Humein WhatsApp karo — hum aapke liye arrange karenge."
+    },
+    "Your neighbourhood pharmacy — genuine medicines, weekly stock updates & home delivery": {
+      "hi": "आपके मोहल्ले की फ़ार्मेसी — असली दवाइयाँ, साप्ताहिक स्टॉक अपडेट और घर डिलीवरी",
+      "hinglish": "Aapke mohalle ki pharmacy — asli davaaiyaan, haftaawar stock update aur ghar delivery"
+    },
+    "Print this QR and paste it on the shop counter.": {
+      "hi": "इस QR को छापकर दुकान के काउंटर पर लगाएँ।",
+      "hinglish": "Is QR ko print karke dukaan ke counter par lagao."
+    },
+    "Free delivery within 3 km on orders above ₹299. Same-day delivery for orders before 8 PM.": {
+      "hi": "₹299 से ऊपर के ऑर्डर पर 3 km के अंदर मुफ़्त डिलीवरी। रात 8 बजे से पहले के ऑर्डर उसी दिन डिलीवरी।",
+      "hinglish": "₹299 se upar ke order par 3 km ke andar muft delivery. Raat 8 baje se pehle ke order usi din delivery."
+    },
+    "Extra discount for senior citizens on monthly medicines.": {
+      "hi": "मासिक दवाइयों पर वरिष्ठ नागरिकों के लिए अतिरिक्त छूट।",
+      "hinglish": "Mahine ki davaaiyon par buzurgon ke liye extra chhoot."
+    },
+    "Call us at night for urgent medicine needs — we try our best to help.": {
+      "hi": "ज़रूरी दवाई के लिए रात में हमें कॉल करें — हम पूरी कोशिश करेंगे।",
+      "hinglish": "Zaroori dawai ke liye raat me humein call karo — hum poori koshish karenge."
+    },
+    "Try the AI enquiry": {
+      "hi": "AI पूछताछ आज़माएँ",
+      "hinglish": "AI enquiry try karo"
+    },
+    "What the school system does": {
+      "hi": "विद्यालय प्रणाली क्या करती है",
+      "hinglish": "School system kya karta hai"
+    },
+    "AI admission enquiry": {
+      "hi": "AI प्रवेश पूछताछ",
+      "hinglish": "AI admission enquiry"
+    },
+    "Admission management": {
+      "hi": "प्रवेश प्रबंधन",
+      "hinglish": "Admission management"
+    },
+    "Homework updates": {
+      "hi": "गृहकार्य अपडेट",
+      "hinglish": "Homework updates"
+    },
+    "Exam & worksheet reminders": {
+      "hi": "परीक्षा और वर्कशीट अनुस्मारक",
+      "hinglish": "Exam aur worksheet reminders"
+    },
+    "Notices & school diary": {
+      "hi": "सूचनाएँ और विद्यालय डायरी",
+      "hinglish": "Notices aur school diary"
+    },
+    "Results, subject-wise": {
+      "hi": "विषयवार परिणाम",
+      "hinglish": "Subject-wise results"
+    },
+    "Automatic fee reminders": {
+      "hi": "स्वचालित शुल्क अनुस्मारक",
+      "hinglish": "Apne aap fee reminders"
+    },
+    "Attendance & absent alert": {
+      "hi": "उपस्थिति और अनुपस्थिति अलर्ट",
+      "hinglish": "Attendance aur absent alert"
+    },
+    "AI Admission Enquiry on WhatsApp": {
+      "hi": "WhatsApp पर AI प्रवेश पूछताछ",
+      "hinglish": "WhatsApp par AI admission enquiry"
+    },
+    "School Admission Desk": {
+      "hi": "विद्यालय प्रवेश डेस्क",
+      "hinglish": "School admission desk"
+    },
+    "Admission Management": {
+      "hi": "प्रवेश प्रबंधन",
+      "hinglish": "Admission management"
+    },
+    "Enquiry comes in": {
+      "hi": "पूछताछ आती है",
+      "hinglish": "Enquiry aati hai"
+    },
+    "Details collected": {
+      "hi": "विवरण लिया गया",
+      "hinglish": "Details le li gayi"
+    },
+    "Form filled online": {
+      "hi": "फ़ॉर्म ऑनलाइन भरा गया",
+      "hinglish": "Form online bhara gaya"
+    },
+    "Team notified": {
+      "hi": "टीम को सूचना दी गई",
+      "hinglish": "Team ko bata diya gaya"
+    },
+    "Parent name": {
+      "hi": "अभिभावक का नाम",
+      "hinglish": "Parent ka naam"
+    },
+    "Parent WhatsApp number": {
+      "hi": "अभिभावक WhatsApp नंबर",
+      "hinglish": "Parent ka WhatsApp number"
+    },
+    "Submit admission form": {
+      "hi": "प्रवेश फ़ॉर्म जमा करें",
+      "hinglish": "Admission form jama karo"
+    },
+    "Call pending": {
+      "hi": "कॉल लंबित",
+      "hinglish": "Call pending hai"
+    },
+    "Seat confirmed": {
+      "hi": "सीट पक्की हो गई",
+      "hinglish": "Seat pakki ho gayi"
+    },
+    "Documents awaited": {
+      "hi": "दस्तावेज़ों की प्रतीक्षा",
+      "hinglish": "Documents ka intezaar"
+    },
+    "Homework Updates": {
+      "hi": "गृहकार्य अपडेट",
+      "hinglish": "Homework updates"
+    },
+    "Upload & send to all parents": {
+      "hi": "अपलोड करें और सभी अभिभावकों को भेजें",
+      "hinglish": "Upload karo aur sab parents ko bhejo"
+    },
+    "Exam & Worksheet Reminders": {
+      "hi": "परीक्षा और वर्कशीट अनुस्मारक",
+      "hinglish": "Exam aur worksheet reminders"
+    },
+    "Weekly Worksheets": {
+      "hi": "साप्ताहिक वर्कशीट",
+      "hinglish": "Haftaawar worksheets"
+    },
+    "Send exam reminder": {
+      "hi": "परीक्षा अनुस्मारक भेजें",
+      "hinglish": "Exam reminder bhejo"
+    },
+    "Send worksheet reminder": {
+      "hi": "वर्कशीट अनुस्मारक भेजें",
+      "hinglish": "Worksheet reminder bhejo"
+    },
+    "Half-Yearly Exams": {
+      "hi": "अर्धवार्षिक परीक्षाएँ",
+      "hinglish": "Half-yearly exams"
+    },
+    "Send date sheet": {
+      "hi": "डेट शीट भेजें",
+      "hinglish": "Date sheet bhejo"
+    },
+    "School Notices & Diary": {
+      "hi": "विद्यालय सूचनाएँ और डायरी",
+      "hinglish": "School notices aur diary"
+    },
+    "Send a Notice": {
+      "hi": "सूचना भेजें",
+      "hinglish": "Notice bhejo"
+    },
+    "Class Attendance & Absent Alert": {
+      "hi": "कक्षा उपस्थिति और अनुपस्थिति अलर्ट",
+      "hinglish": "Class attendance aur absent alert"
+    },
+    "Choose class": {
+      "hi": "कक्षा चुनें",
+      "hinglish": "Class chuno"
+    },
+    "Submit attendance — alert absent parents": {
+      "hi": "उपस्थिति जमा करें — अनुपस्थित अभिभावकों को अलर्ट करें",
+      "hinglish": "Attendance jama karo — absent parents ko alert karo"
+    },
+    "Results — Subject-Wise Marks": {
+      "hi": "परिणाम — विषयवार अंक",
+      "hinglish": "Results — Subject-wise marks"
+    },
+    "Report Card by Roll Number": {
+      "hi": "रोल नंबर से रिपोर्ट कार्ड",
+      "hinglish": "Roll number se report card"
+    },
+    "Show marks & download PDF": {
+      "hi": "अंक देखें और PDF डाउनलोड करें",
+      "hinglish": "Marks dekho aur PDF download karo"
+    },
+    "Subject-Wise Marks": {
+      "hi": "विषयवार अंक",
+      "hinglish": "Subject-wise marks"
+    },
+    "Automatic Fee Reminders": {
+      "hi": "स्वचालित शुल्क अनुस्मारक",
+      "hinglish": "Apne aap fee reminders"
+    },
+    "7 days before": {
+      "hi": "7 दिन पहले",
+      "hinglish": "7 din pehle"
+    },
+    "3 days before": {
+      "hi": "3 दिन पहले",
+      "hinglish": "3 din pehle"
+    },
+    "On the due date": {
+      "hi": "नियत तिथि पर",
+      "hinglish": "Due date par"
+    },
+    "Digital receipt": {
+      "hi": "डिजिटल रसीद",
+      "hinglish": "Digital receipt"
+    },
+    "Fee Reminder + UPI Payment + Digital Receipt": {
+      "hi": "शुल्क अनुस्मारक + UPI भुगतान + डिजिटल रसीद",
+      "hinglish": "Fee reminder + UPI payment + Digital receipt"
+    },
+    "Send fee reminder": {
+      "hi": "शुल्क अनुस्मारक भेजें",
+      "hinglish": "Fee reminder bhejo"
+    },
+    "Pay fees via UPI": {
+      "hi": "UPI से शुल्क भरें",
+      "hinglish": "UPI se fees bharo"
+    },
+    "Download digital receipt": {
+      "hi": "डिजिटल रसीद डाउनलोड करें",
+      "hinglish": "Digital receipt download karo"
+    },
+    "Parent Services": {
+      "hi": "अभिभावक सेवाएँ",
+      "hinglish": "Parent services"
+    },
+    "Classes & Gallery": {
+      "hi": "कक्षाएँ और गैलरी",
+      "hinglish": "Classes aur gallery"
+    },
+    "Activity-based learning": {
+      "hi": "गतिविधि आधारित पढ़ाई",
+      "hinglish": "Activity par based padhai"
+    },
+    "Smart classes, labs": {
+      "hi": "स्मार्ट कक्षाएँ, प्रयोगशालाएँ",
+      "hinglish": "Smart classes, labs"
+    },
+    "Science, Commerce, Arts": {
+      "hi": "विज्ञान, वाणिज्य, कला",
+      "hinglish": "Science, Commerce, Arts"
+    },
+    "Campus gallery": {
+      "hi": "परिसर गैलरी",
+      "hinglish": "Campus gallery"
+    },
+    "School Office": {
+      "hi": "विद्यालय कार्यालय",
+      "hinglish": "School office"
+    },
+    "Chat on WhatsApp": {
+      "hi": "WhatsApp पर चैट करें",
+      "hinglish": "WhatsApp par chat karo"
+    },
+    "See the live menu": {
+      "hi": "लाइव मेनू देखें",
+      "hinglish": "Live menu dekho"
+    },
+    "Kitchen Live Screen": {
+      "hi": "रसोई लाइव स्क्रीन",
+      "hinglish": "Kitchen live screen"
+    },
+    "Table QR": {
+      "hi": "टेबल QR",
+      "hinglish": "Table QR"
+    },
+    "Tap to simulate a table scan": {
+      "hi": "टेबल स्कैन आज़माने के लिए टैप करें",
+      "hinglish": "Table scan try karne ke liye tap karo"
+    },
+    "Cafe Menu": {
+      "hi": "कैफ़े मेनू",
+      "hinglish": "Cafe menu"
+    },
+    "Kitchen Live": {
+      "hi": "रसोई लाइव",
+      "hinglish": "Kitchen live"
+    },
+    "Table QR ordering": {
+      "hi": "टेबल QR से ऑर्डर",
+      "hinglish": "Table QR se order"
+    },
+    "Live kitchen screen": {
+      "hi": "लाइव रसोई स्क्रीन",
+      "hinglish": "Live kitchen screen"
+    },
+    "One-tap waiter": {
+      "hi": "एक टैप वेटर",
+      "hinglish": "Ek tap waiter"
+    },
+    "POS, billing & KOT": {
+      "hi": "POS, बिलिंग और KOT",
+      "hinglish": "POS, billing aur KOT"
+    },
+    "Live Menu": {
+      "hi": "लाइव मेनू",
+      "hinglish": "Live menu"
+    },
+    "TODAY'S SPECIAL": {
+      "hi": "आज का विशेष",
+      "hinglish": "Aaj ka special"
+    },
+    "Today's Special": {
+      "hi": "आज का विशेष",
+      "hinglish": "Aaj ka special"
+    },
+    "One-Tap Waiter": {
+      "hi": "एक टैप वेटर",
+      "hinglish": "Ek tap waiter"
+    },
+    "POS, Billing & KOT": {
+      "hi": "POS, बिलिंग और KOT",
+      "hinglish": "POS, billing aur KOT"
+    },
+    "Today at the counter": {
+      "hi": "आज काउंटर पर",
+      "hinglish": "Aaj counter par"
+    },
+    "Orders today": {
+      "hi": "आज के ऑर्डर",
+      "hinglish": "Aaj ke orders"
+    },
+    "Tables busy": {
+      "hi": "व्यस्त मेज़ें",
+      "hinglish": "Busy tables"
+    },
+    "Best seller": {
+      "hi": "सबसे ज़्यादा बिकने वाला",
+      "hinglish": "Sabse zyada bikne wala"
+    },
+    "Kitchen average": {
+      "hi": "रसोई औसत समय",
+      "hinglish": "Kitchen ka average time"
+    },
+    "14 minutes": {
+      "hi": "14 मिनट",
+      "hinglish": "14 minute"
+    },
+    "Split the bill between": {
+      "hi": "बिल बाँटें",
+      "hinglish": "Bill baanto"
+    },
+    "No order yet": {
+      "hi": "अभी कोई ऑर्डर नहीं",
+      "hinglish": "Abhi koi order nahi"
+    },
+    "How was it?": {
+      "hi": "कैसा था?",
+      "hinglish": "Kaisa tha?"
+    },
+    "View bag": {
+      "hi": "बैग देखें",
+      "hinglish": "Bag dekho"
+    },
+    "Your bag": {
+      "hi": "आपका बैग",
+      "hinglish": "Aapka bag"
+    },
+    "Your cart": {
+      "hi": "आपकी टोकरी",
+      "hinglish": "Aapka cart"
+    },
+    "Add to cart": {
+      "hi": "टोकरी में डालें",
+      "hinglish": "Cart me daalo"
+    },
+    "Add to bag": {
+      "hi": "बैग में डालें",
+      "hinglish": "Bag me daalo"
+    },
+    "Order placed!": {
+      "hi": "ऑर्डर हो गया!",
+      "hinglish": "Order ho gaya!"
+    },
+    "Back to menu": {
+      "hi": "मेनू पर वापस",
+      "hinglish": "Menu par wapas"
+    },
+    "Live orders from the tables": {
+      "hi": "मेज़ों से लाइव ऑर्डर",
+      "hinglish": "Tables se live orders"
+    },
+    "Today's offer": {
+      "hi": "आज का ऑफ़र",
+      "hinglish": "Aaj ka offer"
+    },
+    "Menu categories": {
+      "hi": "मेनू श्रेणियाँ",
+      "hinglish": "Menu categories"
+    },
+    "Menu items": {
+      "hi": "मेनू आइटम",
+      "hinglish": "Menu items"
+    },
+    "Open kitchen screen": {
+      "hi": "रसोई स्क्रीन खोलें",
+      "hinglish": "Kitchen screen kholo"
+    },
+    "How it works": {
+      "hi": "यह कैसे काम करता है",
+      "hinglish": "Ye kaise kaam karta hai"
+    },
+    "Close kitchen screen": {
+      "hi": "रसोई स्क्रीन बंद करें",
+      "hinglish": "Kitchen screen band karo"
+    },
+    "Waiting for orders…": {
+      "hi": "ऑर्डर की प्रतीक्षा…",
+      "hinglish": "Orders ka intezaar…"
+    },
+    "QR code scanned": {
+      "hi": "QR कोड स्कैन हो गया",
+      "hinglish": "QR code scan ho gaya"
+    },
+    "Order from the menu": {
+      "hi": "मेनू से ऑर्डर करें",
+      "hinglish": "Menu se order karo"
+    },
+    "Kitchen gets your order": {
+      "hi": "रसोई को आपका ऑर्डर मिलता है",
+      "hinglish": "Kitchen ko aapka order milta hai"
+    },
+    "Your order will arrive in": {
+      "hi": "आपका ऑर्डर आएगा",
+      "hinglish": "Aapka order aayega"
+    },
+    "15 minutes": {
+      "hi": "15 मिनट",
+      "hinglish": "15 minute"
+    },
+    "Pure Veg": {
+      "hi": "शुद्ध शाकाहारी",
+      "hinglish": "Pure veg"
+    },
+    "144 items": {
+      "hi": "144 आइटम",
+      "hinglish": "144 items"
+    },
+    "0 items": {
+      "hi": "0 आइटम",
+      "hinglish": "0 items"
+    },
+    "We use small browser storage for cart and preferences.": {
+      "hi": "हम टोकरी और पसंद के लिए छोटा ब्राउज़र स्टोरेज उपयोग करते हैं।",
+      "hinglish": "Hum cart aur pasand ke liye chhota browser storage use karte hain."
+    },
+    "For further inquiry, contact Aryan Saini: +91 7073902309": {
+      "hi": "अधिक जानकारी के लिए संपर्क करें Aryan Saini: +91 7073902309",
+      "hinglish": "Aur jaankari ke liye sampark karo Aryan Saini: +91 7073902309"
+    },
+    "Hi! I'm the MenuKart penguin — tap me!": {
+      "hi": "नमस्ते! मैं MenuKart पेंगुइन हूँ — मुझे टैप करें!",
+      "hinglish": "Namaste! Main MenuKart penguin hoon — mujhe tap karo!"
+    },
+    "Search pizza, burger, shakes...": {
+      "hi": "पिज़्ज़ा, बर्गर, शेक खोजें...",
+      "hinglish": "Pizza, burger, shakes dhundho..."
+    },
+    "Search pizza, paneer, shake, dosa...": {
+      "hi": "पिज़्ज़ा, पनीर, शेक, डोसा खोजें...",
+      "hinglish": "Pizza, paneer, shake, dosa dhundho..."
+    },
+    "Your name (optional)": {
+      "hi": "आपका नाम (वैकल्पिक)",
+      "hinglish": "Aapka naam (optional)"
+    },
+    "Note for kitchen (less spicy...)": {
+      "hi": "रसोई के लिए नोट (कम तीखा...)",
+      "hinglish": "Kitchen ke liye note (kam teekha...)"
+    },
+    "Example: What is the fee and bus route for Class V?": {
+      "hi": "उदाहरण: कक्षा 5 की फ़ीस और बस मार्ग क्या है?",
+      "hinglish": "Example: Class 5 ki fees aur bus route kya hai?"
+    },
+    "Fill the form below, call us, or visit the school office.": {
+      "hi": "नीचे फ़ॉर्म भरें, हमें कॉल करें, या विद्यालय कार्यालय आएँ।",
+      "hinglish": "Neeche form bharo, humein call karo, ya school office aao."
+    },
+    "See classrooms, labs and meet our teachers with your child.": {
+      "hi": "कक्षाएँ, प्रयोगशालाएँ देखें और अपने बच्चे के साथ हमारे शिक्षकों से मिलें।",
+      "hinglish": "Classrooms, labs dekho aur apne bachche ke saath hamare teachers se milo."
+    },
+    "Submit documents and the admission form to confirm the seat.": {
+      "hi": "सीट पक्की करने के लिए दस्तावेज़ और प्रवेश फ़ॉर्म जमा करें।",
+      "hinglish": "Seat pakki karne ke liye documents aur admission form jama karo."
+    },
+    "Important circulars for parents, updated by the school office.": {
+      "hi": "अभिभावकों के लिए महत्वपूर्ण परिपत्र, विद्यालय कार्यालय द्वारा अपडेट किए गए।",
+      "hinglish": "Parents ke liye zaroori circulars, school office dwara update kiye gaye."
+    },
+    "We would be happy to show you around the campus.": {
+      "hi": "हमें आपको परिसर दिखाकर खुशी होगी।",
+      "hinglish": "Humein aapko campus dikhakar khushi hogi."
+    },
+    "Office: 8 AM – 4 PM": {
+      "hi": "कार्यालय: सुबह 8 – शाम 4",
+      "hinglish": "Office: Subah 8 – Shaam 4"
+    },
+    "Admissions open for the new session.": {
+      "hi": "नए सत्र के लिए प्रवेश खुले हैं।",
+      "hinglish": "Naye session ke liye admissions khule hain."
+    },
+    "Timing: 8 AM – 2 PM, Mon–Sat": {
+      "hi": "समय: सुबह 8 – दोपहर 2, सोम–शनि",
+      "hinglish": "Time: Subah 8 – Dopahar 2, Som–Shani"
+    },
+    "Everything a parent needs, one tap away.": {
+      "hi": "अभिभावक को जो चाहिए, एक टैप दूर।",
+      "hinglish": "Parent ko jo chahiye, ek tap door."
+    },
+    "No app download and no waiting to call a waiter. Every table gets its own QR code.": {
+      "hi": "ऐप डाउनलोड नहीं और वेटर बुलाने का इंतज़ार नहीं। हर मेज़ का अपना QR कोड।",
+      "hinglish": "App download nahi aur waiter bulane ka intezaar nahi. Har table ka apna QR code."
+    },
+    "Offers, search and categories are built in. Update items and prices whenever you want.": {
+      "hi": "ऑफ़र, खोज और श्रेणियाँ अंदर हैं। आइटम और कीमतें जब चाहें बदलें।",
+      "hinglish": "Offers, search aur categories andar hain. Items aur prices jab chaho badlo."
+    },
+    "Customers scan the table QR, see the menu and order — the order appears live on the kitchen phone.": {
+      "hi": "ग्राहक टेबल QR स्कैन करते हैं, मेनू देखते हैं और ऑर्डर करते हैं — ऑर्डर रसोई फ़ोन पर लाइव दिखता है।",
+      "hinglish": "Customer table QR scan karte hain, menu dekhte hain aur order karte hain — order kitchen phone par live dikhta hai."
+    },
+    "From booking to checkout,": {
+      "hi": "बुकिंग से चेकआउट तक,",
+      "hinglish": "Booking se checkout tak,"
+    },
+    "all on the phone.": {
+      "hi": "सब फ़ोन पर।",
+      "hinglish": "sab phone par."
+    },
+    "Check in from home with your ID — no queue at reception.": {
+      "hi": "अपनी ID से घर से चेक-इन करें — रिसेप्शन पर कोई कतार नहीं।",
+      "hinglish": "Apni ID se ghar se check-in karo — reception par koi line nahi."
+    },
+    "One tap from the room QR — the request lands straight on the staff screen.": {
+      "hi": "कमरे के QR से एक टैप — अनुरोध सीधे कर्मचारी स्क्रीन पर पहुँचता है।",
+      "hinglish": "Kamre ke QR se ek tap — request seedhe staff screen par pahunchti hai."
+    },
+    "From admission to results,": {
+      "hi": "प्रवेश से परिणाम तक,",
+      "hinglish": "Admission se results tak,"
+    },
+    "everything on WhatsApp.": {
+      "hi": "सब WhatsApp पर।",
+      "hinglish": "sab WhatsApp par."
+    },
+    "Parents ask about fees, classes and facilities on WhatsApp — AI replies instantly, day or night.": {
+      "hi": "अभिभावक WhatsApp पर फ़ीस, कक्षाओं और सुविधाओं के बारे में पूछते हैं — AI तुरंत जवाब देता है, दिन हो या रात।",
+      "hinglish": "Parents WhatsApp par fees, classes aur suvidhaon ke baare me poochhte hain — AI turant jawab deta hai, din ho ya raat."
+    },
+    "Scan. Order.": {
+      "hi": "स्कैन करें। ऑर्डर करें।",
+      "hinglish": "Scan karo. Order karo."
+    },
+    "Kitchen gets it live.": {
+      "hi": "रसोई को लाइव मिलता है।",
+      "hinglish": "Kitchen ko live milta hai."
+    },
+    "Guests scan this at the table.": {
+      "hi": "अतिथि इसे मेज़ पर स्कैन करते हैं।",
+      "hinglish": "Guests ise table par scan karte hain."
+    },
+    "Order straight from your table": {
+      "hi": "अपनी मेज़ से सीधे ऑर्डर करें",
+      "hinglish": "Apni table se seedhe order karo"
+    },
+    "Special prices on thalis and combos": {
+      "hi": "थाली और कॉम्बो पर विशेष कीमतें",
+      "hinglish": "Thali aur combos par khaas prices"
+    },
+    "Buy 1 Get 1 Free Shakes": {
+      "hi": "1 शेक खरीदें 1 मुफ़्त पाएँ",
+      "hinglish": "1 shake khareedo 1 muft pao"
+    },
+    "Add item": {
+      "hi": "आइटम जोड़ें",
+      "hinglish": "Item jodo"
+    },
+    "Remove item": {
+      "hi": "आइटम हटाएँ",
+      "hinglish": "Item hatao"
+    },
+    "View cart": {
+      "hi": "टोकरी देखें",
+      "hinglish": "Cart dekho"
+    },
+    "Checkout now": {
+      "hi": "अभी चेकआउट करें",
+      "hinglish": "Abhi checkout karo"
+    },
+    "Order now": {
+      "hi": "अभी ऑर्डर करें",
+      "hinglish": "Abhi order karo"
+    },
+    "Book now": {
+      "hi": "अभी बुक करें",
+      "hinglish": "Abhi book karo"
+    },
+    "Book a table": {
+      "hi": "मेज़ बुक करें",
+      "hinglish": "Table book karo"
+    },
+    "Book a room": {
+      "hi": "कमरा बुक करें",
+      "hinglish": "Kamra book karo"
+    },
+    "Check availability": {
+      "hi": "उपलब्धता देखें",
+      "hinglish": "Availability dekho"
+    },
+    "Pay now": {
+      "hi": "अभी भुगतान करें",
+      "hinglish": "Abhi payment karo"
+    },
+    "Pay online": {
+      "hi": "ऑनलाइन भुगतान करें",
+      "hinglish": "Online payment karo"
+    },
+    "Cash on delivery": {
+      "hi": "डिलीवरी पर नकद",
+      "hinglish": "Delivery par cash"
+    },
+    "Free delivery": {
+      "hi": "मुफ़्त डिलीवरी",
+      "hinglish": "Muft delivery"
+    },
+    "Delivery charge": {
+      "hi": "डिलीवरी शुल्क",
+      "hinglish": "Delivery charge"
+    },
+    "Grand total": {
+      "hi": "कुल योग",
+      "hinglish": "Kul total"
+    },
+    "Sub total": {
+      "hi": "उप-योग",
+      "hinglish": "Sub total"
+    },
+    "Order summary": {
+      "hi": "ऑर्डर सारांश",
+      "hinglish": "Order summary"
+    },
+    "Order confirmed": {
+      "hi": "ऑर्डर पक्का हो गया",
+      "hinglish": "Order pakka ho gaya"
+    },
+    "Order cancelled": {
+      "hi": "ऑर्डर रद्द हो गया",
+      "hinglish": "Order cancel ho gaya"
+    },
+    "Track order": {
+      "hi": "ऑर्डर ट्रैक करें",
+      "hinglish": "Order track karo"
+    },
+    "Estimated time": {
+      "hi": "अनुमानित समय",
+      "hinglish": "Andaaz se time"
+    },
+    "Special offer": {
+      "hi": "विशेष ऑफ़र",
+      "hinglish": "Khaas offer"
+    },
+    "Limited offer": {
+      "hi": "सीमित ऑफ़र",
+      "hinglish": "Limited offer"
+    },
+    "Best offers": {
+      "hi": "सबसे अच्छे ऑफ़र",
+      "hinglish": "Sabse achhe offers"
+    },
+    "View offers": {
+      "hi": "ऑफ़र देखें",
+      "hinglish": "Offers dekho"
+    },
+    "Apply coupon": {
+      "hi": "कूपन लगाएँ",
+      "hinglish": "Coupon lagao"
+    },
+    "Coupon code": {
+      "hi": "कूपन कोड",
+      "hinglish": "Coupon code"
+    },
+    "Search here": {
+      "hi": "यहाँ खोजें",
+      "hinglish": "Yahan dhundho"
+    },
+    "No results found": {
+      "hi": "कोई परिणाम नहीं मिला",
+      "hinglish": "Koi result nahi mila"
+    },
+    "Try again": {
+      "hi": "फिर कोशिश करें",
+      "hinglish": "Phir koshish karo"
+    },
+    "Loading please wait": {
+      "hi": "लोड हो रहा है, कृपया प्रतीक्षा करें",
+      "hinglish": "Load ho raha hai, kripya intezaar karo"
+    },
+    "Please wait": {
+      "hi": "कृपया प्रतीक्षा करें",
+      "hinglish": "Kripya intezaar karo"
+    },
+    "Thank you": {
+      "hi": "धन्यवाद",
+      "hinglish": "Dhanyavaad"
+    },
+    "Thank you for your order": {
+      "hi": "आपके ऑर्डर के लिए धन्यवाद",
+      "hinglish": "Aapke order ke liye dhanyavaad"
+    },
+    "Welcome back": {
+      "hi": "वापस स्वागत है",
+      "hinglish": "Wapas swagat hai"
+    },
+    "Sign in": {
+      "hi": "साइन इन करें",
+      "hinglish": "Sign in karo"
+    },
+    "Sign up": {
+      "hi": "साइन अप करें",
+      "hinglish": "Sign up karo"
+    },
+    "Forgot password": {
+      "hi": "पासवर्ड भूल गए",
+      "hinglish": "Password bhool gaye"
+    },
+    "Create account": {
+      "hi": "खाता बनाएँ",
+      "hinglish": "Account banao"
+    },
+    "My account": {
+      "hi": "मेरा खाता",
+      "hinglish": "Mera account"
+    },
+    "My orders": {
+      "hi": "मेरे ऑर्डर",
+      "hinglish": "Mere orders"
+    },
+    "My bookings": {
+      "hi": "मेरी बुकिंग",
+      "hinglish": "Meri bookings"
+    },
+    "Edit profile": {
+      "hi": "प्रोफ़ाइल बदलें",
+      "hinglish": "Profile badlo"
+    },
+    "Change password": {
+      "hi": "पासवर्ड बदलें",
+      "hinglish": "Password badlo"
+    },
+    "Terms and conditions": {
+      "hi": "नियम और शर्तें",
+      "hinglish": "Niyam aur shartein"
+    },
+    "Privacy policy": {
+      "hi": "गोपनीयता नीति",
+      "hinglish": "Privacy policy"
+    },
+    "Refund policy": {
+      "hi": "धनवापसी नीति",
+      "hinglish": "Refund policy"
+    },
+    "Cancellation policy": {
+      "hi": "रद्दीकरण नीति",
+      "hinglish": "Cancellation policy"
+    },
+    "Customer support": {
+      "hi": "ग्राहक सहायता",
+      "hinglish": "Customer support"
+    },
+    "Help centre": {
+      "hi": "सहायता केंद्र",
+      "hinglish": "Madad centre"
+    },
+    "Opening hours": {
+      "hi": "खुलने का समय",
+      "hinglish": "Khulne ka time"
+    },
+    "Closing time": {
+      "hi": "बंद होने का समय",
+      "hinglish": "Band hone ka time"
+    },
+    "Open all days": {
+      "hi": "सभी दिन खुला",
+      "hinglish": "Sab din khula"
+    },
+    "Call now": {
+      "hi": "अभी कॉल करें",
+      "hinglish": "Abhi call karo"
+    },
+    "Get directions": {
+      "hi": "दिशा-निर्देश पाएँ",
+      "hinglish": "Rasta dekho"
+    },
+    "Share location": {
+      "hi": "स्थान साझा करें",
+      "hinglish": "Location share karo"
+    },
+    "Fee structure": {
+      "hi": "शुल्क संरचना",
+      "hinglish": "Fees ki jaankari"
+    },
+    "Admission open": {
+      "hi": "प्रवेश खुले हैं",
+      "hinglish": "Admission khule hain"
+    },
+    "Admission form": {
+      "hi": "प्रवेश फ़ॉर्म",
+      "hinglish": "Admission form"
+    },
+    "Apply now": {
+      "hi": "अभी आवेदन करें",
+      "hinglish": "Abhi apply karo"
+    },
+    "Download form": {
+      "hi": "फ़ॉर्म डाउनलोड करें",
+      "hinglish": "Form download karo"
+    },
+    "Upload document": {
+      "hi": "दस्तावेज़ अपलोड करें",
+      "hinglish": "Document upload karo"
+    },
+    "Student login": {
+      "hi": "विद्यार्थी लॉगिन",
+      "hinglish": "Student login"
+    },
+    "Parent login": {
+      "hi": "अभिभावक लॉगिन",
+      "hinglish": "Parent login"
+    },
+    "Teacher login": {
+      "hi": "शिक्षक लॉगिन",
+      "hinglish": "Teacher login"
+    },
+    "Attendance report": {
+      "hi": "उपस्थिति रिपोर्ट",
+      "hinglish": "Attendance report"
+    },
+    "Mark attendance": {
+      "hi": "उपस्थिति लगाएँ",
+      "hinglish": "Attendance lagao"
+    },
+    "Absent today": {
+      "hi": "आज अनुपस्थित",
+      "hinglish": "Aaj absent"
+    },
+    "Present today": {
+      "hi": "आज उपस्थित",
+      "hinglish": "Aaj present"
+    },
+    "Exam schedule": {
+      "hi": "परीक्षा समय-सारणी",
+      "hinglish": "Exam schedule"
+    },
+    "Result declared": {
+      "hi": "परिणाम घोषित",
+      "hinglish": "Result aa gaya"
+    },
+    "Report card": {
+      "hi": "रिपोर्ट कार्ड",
+      "hinglish": "Report card"
+    },
+    "Fee receipt": {
+      "hi": "शुल्क रसीद",
+      "hinglish": "Fees ki receipt"
+    },
+    "Pay fees": {
+      "hi": "शुल्क भरें",
+      "hinglish": "Fees bharo"
+    },
+    "Due date": {
+      "hi": "नियत तिथि",
+      "hinglish": "Due date"
+    },
+    "Bus route": {
+      "hi": "बस मार्ग",
+      "hinglish": "Bus route"
+    },
+    "School timing": {
+      "hi": "विद्यालय का समय",
+      "hinglish": "School ka time"
+    },
+    "Office hours": {
+      "hi": "कार्यालय समय",
+      "hinglish": "Office time"
+    },
+    "Room booking": {
+      "hi": "कमरा बुकिंग",
+      "hinglish": "Kamra booking"
+    },
+    "Room service": {
+      "hi": "कमरा सेवा",
+      "hinglish": "Room service"
+    },
+    "Check in": {
+      "hi": "चेक-इन करें",
+      "hinglish": "Check-in karo"
+    },
+    "Check out": {
+      "hi": "चेक-आउट करें",
+      "hinglish": "Check-out karo"
+    },
+    "Guest details": {
+      "hi": "अतिथि विवरण",
+      "hinglish": "Guest ki details"
+    },
+    "Booking confirmed": {
+      "hi": "बुकिंग पक्की हो गई",
+      "hinglish": "Booking pakki ho gayi"
+    },
+    "Booking cancelled": {
+      "hi": "बुकिंग रद्द हो गई",
+      "hinglish": "Booking cancel ho gayi"
+    },
+    "Medicine search": {
+      "hi": "दवाई खोज",
+      "hinglish": "Dawai dhundho"
+    },
+    "Upload prescription": {
+      "hi": "प्रिस्क्रिप्शन अपलोड करें",
+      "hinglish": "Prescription upload karo"
+    },
+    "Home delivery available": {
+      "hi": "घर डिलीवरी उपलब्ध",
+      "hinglish": "Ghar delivery uplabdh"
+    },
+    "In stock": {
+      "hi": "स्टॉक में है",
+      "hinglish": "Stock me hai"
+    },
+    "Out of stock": {
+      "hi": "स्टॉक खत्म",
+      "hinglish": "Stock khatam"
+    },
+    "Low stock": {
+      "hi": "कम स्टॉक",
+      "hinglish": "Kam stock"
+    },
+    "Order medicine": {
+      "hi": "दवाई ऑर्डर करें",
+      "hinglish": "Dawai order karo"
+    },
+    "Refill reminder": {
+      "hi": "पुनः भरने का अनुस्मारक",
+      "hinglish": "Dobara bharne ka reminder"
+    },
+    "Today's menu": {
+      "hi": "आज का मेनू",
+      "hinglish": "Aaj ka menu"
+    },
+    "Chef special": {
+      "hi": "शेफ़ विशेष",
+      "hinglish": "Chef special"
+    },
+    "Most ordered": {
+      "hi": "सबसे ज़्यादा ऑर्डर किया गया",
+      "hinglish": "Sabse zyada order kiya gaya"
+    },
+    "Search menu": {
+      "hi": "मेनू खोजें",
+      "hinglish": "Menu dhundho"
+    },
+    "Veg only": {
+      "hi": "केवल शाकाहारी",
+      "hinglish": "Sirf veg"
+    },
+    "Non veg": {
+      "hi": "मांसाहारी",
+      "hinglish": "Non veg"
+    },
+    "Spicy food": {
+      "hi": "तीखा खाना",
+      "hinglish": "Teekha khana"
+    },
+    "Less spicy": {
+      "hi": "कम तीखा",
+      "hinglish": "Kam teekha"
+    },
+    "Extra cheese": {
+      "hi": "अतिरिक्त चीज़",
+      "hinglish": "Extra cheese"
+    },
+    "Table number": {
+      "hi": "मेज़ नंबर",
+      "hinglish": "Table number"
+    },
+    "Call waiter": {
+      "hi": "वेटर बुलाएँ",
+      "hinglish": "Waiter bulao"
+    },
+    "Ask for bill": {
+      "hi": "बिल माँगें",
+      "hinglish": "Bill maango"
+    },
+    "Drinking water": {
+      "hi": "पीने का पानी",
+      "hinglish": "Peene ka paani"
+    },
+    "Fresh towels": {
+      "hi": "ताज़े तौलिए",
+      "hinglish": "Taaze tauliye"
+    },
+    "WiFi help": {
+      "hi": "WiFi सहायता",
+      "hinglish": "WiFi madad"
+    },
+    "Language option": {
+      "hi": "भाषा विकल्प",
+      "hinglish": "Bhasha ka option"
+    },
+    "Choose language": {
+      "hi": "भाषा चुनें",
+      "hinglish": "Bhasha chuno"
+    },
+    "Day mode": {
+      "hi": "दिन मोड",
+      "hinglish": "Day mode"
+    },
+    "Night mode": {
+      "hi": "रात मोड",
+      "hinglish": "Night mode"
+    },
+    "Dark mode": {
+      "hi": "डार्क मोड",
+      "hinglish": "Dark mode"
+    },
+    "Light mode": {
+      "hi": "लाइट मोड",
+      "hinglish": "Light mode"
+    },
+    "Mobile view": {
+      "hi": "मोबाइल दृश्य",
+      "hinglish": "Mobile view"
+    },
+    "Desktop view": {
+      "hi": "डेस्कटॉप दृश्य",
+      "hinglish": "Desktop view"
+    }
+  },
+  "words": {
+    "Home": {
+      "hi": "घर",
+      "hinglish": "Ghar"
+    },
+    "Menu": {
+      "hi": "मेनू",
+      "hinglish": "Menu"
+    },
+    "About": {
+      "hi": "बारे में",
+      "hinglish": "Baare me"
+    },
+    "Contact": {
+      "hi": "संपर्क",
+      "hinglish": "Sampark"
+    },
+    "Gallery": {
+      "hi": "गैलरी",
+      "hinglish": "Gallery"
+    },
+    "Facilities": {
+      "hi": "सुविधाएँ",
+      "hinglish": "Suvidhaayein"
+    },
+    "Academics": {
+      "hi": "शिक्षा",
+      "hinglish": "Padhai"
+    },
+    "Admissions": {
+      "hi": "प्रवेश",
+      "hinglish": "Admissions"
+    },
+    "Admission": {
+      "hi": "प्रवेश",
+      "hinglish": "Admission"
+    },
+    "Notices": {
+      "hi": "सूचनाएँ",
+      "hinglish": "Notices"
+    },
+    "Notice": {
+      "hi": "सूचना",
+      "hinglish": "Notice"
+    },
+    "Events": {
+      "hi": "कार्यक्रम",
+      "hinglish": "Programmes"
+    },
+    "Event": {
+      "hi": "कार्यक्रम",
+      "hinglish": "Programme"
+    },
+    "Students": {
+      "hi": "विद्यार्थी",
+      "hinglish": "Students"
+    },
+    "Student": {
+      "hi": "विद्यार्थी",
+      "hinglish": "Student"
+    },
+    "Teachers": {
+      "hi": "शिक्षक",
+      "hinglish": "Teachers"
+    },
+    "Teacher": {
+      "hi": "शिक्षक",
+      "hinglish": "Teacher"
+    },
+    "Principal": {
+      "hi": "प्रधानाचार्य",
+      "hinglish": "Principal"
+    },
+    "Parents": {
+      "hi": "अभिभावक",
+      "hinglish": "Parents"
+    },
+    "Parent": {
+      "hi": "अभिभावक",
+      "hinglish": "Parent"
+    },
+    "Class": {
+      "hi": "कक्षा",
+      "hinglish": "Class"
+    },
+    "Classes": {
+      "hi": "कक्षाएँ",
+      "hinglish": "Classes"
+    },
+    "Nursery": {
+      "hi": "नर्सरी",
+      "hinglish": "Nursery"
+    },
+    "School": {
+      "hi": "विद्यालय",
+      "hinglish": "School"
+    },
+    "College": {
+      "hi": "महाविद्यालय",
+      "hinglish": "College"
+    },
+    "Library": {
+      "hi": "पुस्तकालय",
+      "hinglish": "Library"
+    },
+    "Laboratory": {
+      "hi": "प्रयोगशाला",
+      "hinglish": "Lab"
+    },
+    "Classroom": {
+      "hi": "कक्षा-कक्ष",
+      "hinglish": "Classroom"
+    },
+    "Classrooms": {
+      "hi": "कक्षा-कक्ष",
+      "hinglish": "Classrooms"
+    },
+    "Campus": {
+      "hi": "परिसर",
+      "hinglish": "Campus"
+    },
+    "Attendance": {
+      "hi": "उपस्थिति",
+      "hinglish": "Attendance"
+    },
+    "Present": {
+      "hi": "उपस्थित",
+      "hinglish": "Present"
+    },
+    "Absent": {
+      "hi": "अनुपस्थित",
+      "hinglish": "Absent"
+    },
+    "Homework": {
+      "hi": "गृहकार्य",
+      "hinglish": "Homework"
+    },
+    "Exam": {
+      "hi": "परीक्षा",
+      "hinglish": "Exam"
+    },
+    "Exams": {
+      "hi": "परीक्षाएँ",
+      "hinglish": "Exams"
+    },
+    "Result": {
+      "hi": "परिणाम",
+      "hinglish": "Result"
+    },
+    "Results": {
+      "hi": "परिणाम",
+      "hinglish": "Results"
+    },
+    "Marks": {
+      "hi": "अंक",
+      "hinglish": "Marks"
+    },
+    "Fees": {
+      "hi": "शुल्क",
+      "hinglish": "Fees"
+    },
+    "Fee": {
+      "hi": "शुल्क",
+      "hinglish": "Fee"
+    },
+    "Transport": {
+      "hi": "परिवहन",
+      "hinglish": "Transport"
+    },
+    "Bus": {
+      "hi": "बस",
+      "hinglish": "Bus"
+    },
+    "Sports": {
+      "hi": "खेल",
+      "hinglish": "Khel"
+    },
+    "Games": {
+      "hi": "खेल",
+      "hinglish": "Games"
+    },
+    "Reading": {
+      "hi": "पठन",
+      "hinglish": "Padhna"
+    },
+    "Science": {
+      "hi": "विज्ञान",
+      "hinglish": "Science"
+    },
+    "Maths": {
+      "hi": "गणित",
+      "hinglish": "Maths"
+    },
+    "English": {
+      "hi": "अंग्रेज़ी",
+      "hinglish": "English"
+    },
+    "Hindi": {
+      "hi": "हिंदी",
+      "hinglish": "Hindi"
+    },
+    "Sanskrit": {
+      "hi": "संस्कृत",
+      "hinglish": "Sanskrit"
+    },
+    "Computer": {
+      "hi": "कंप्यूटर",
+      "hinglish": "Computer"
+    },
+    "Physics": {
+      "hi": "भौतिकी",
+      "hinglish": "Physics"
+    },
+    "Chemistry": {
+      "hi": "रसायन विज्ञान",
+      "hinglish": "Chemistry"
+    },
+    "Biology": {
+      "hi": "जीव विज्ञान",
+      "hinglish": "Biology"
+    },
+    "Commerce": {
+      "hi": "वाणिज्य",
+      "hinglish": "Commerce"
+    },
+    "Humanities": {
+      "hi": "मानविकी",
+      "hinglish": "Humanities"
+    },
+    "Arts": {
+      "hi": "कला",
+      "hinglish": "Arts"
+    },
+    "Curriculum": {
+      "hi": "पाठ्यक्रम",
+      "hinglish": "Syllabus"
+    },
+    "Syllabus": {
+      "hi": "पाठ्यक्रम",
+      "hinglish": "Syllabus"
+    },
+    "Timetable": {
+      "hi": "समय-सारणी",
+      "hinglish": "Timetable"
+    },
+    "Holiday": {
+      "hi": "छुट्टी",
+      "hinglish": "Chhutti"
+    },
+    "Holidays": {
+      "hi": "छुट्टियाँ",
+      "hinglish": "Chhuttiyaan"
+    },
+    "Function": {
+      "hi": "समारोह",
+      "hinglish": "Function"
+    },
+    "Exhibition": {
+      "hi": "प्रदर्शनी",
+      "hinglish": "Pradarshani"
+    },
+    "Enquiry": {
+      "hi": "पूछताछ",
+      "hinglish": "Enquiry"
+    },
+    "Form": {
+      "hi": "फ़ॉर्म",
+      "hinglish": "Form"
+    },
+    "Documents": {
+      "hi": "दस्तावेज़",
+      "hinglish": "Documents"
+    },
+    "Document": {
+      "hi": "दस्तावेज़",
+      "hinglish": "Document"
+    },
+    "Certificate": {
+      "hi": "प्रमाण पत्र",
+      "hinglish": "Certificate"
+    },
+    "Photographs": {
+      "hi": "फ़ोटो",
+      "hinglish": "Photos"
+    },
+    "Age": {
+      "hi": "आयु",
+      "hinglish": "Umar"
+    },
+    "Years": {
+      "hi": "वर्ष",
+      "hinglish": "Saal"
+    },
+    "Year": {
+      "hi": "वर्ष",
+      "hinglish": "Saal"
+    },
+    "Question": {
+      "hi": "प्रश्न",
+      "hinglish": "Sawaal"
+    },
+    "Questions": {
+      "hi": "प्रश्न",
+      "hinglish": "Sawaal"
+    },
+    "Answers": {
+      "hi": "उत्तर",
+      "hinglish": "Jawaab"
+    },
+    "Address": {
+      "hi": "पता",
+      "hinglish": "Pata"
+    },
+    "Timings": {
+      "hi": "समय",
+      "hinglish": "Time"
+    },
+    "Timing": {
+      "hi": "समय",
+      "hinglish": "Time"
+    },
+    "Office": {
+      "hi": "कार्यालय",
+      "hinglish": "Office"
+    },
+    "Helpline": {
+      "hi": "हेल्पलाइन",
+      "hinglish": "Helpline"
+    },
+    "Location": {
+      "hi": "स्थान",
+      "hinglish": "Location"
+    },
+    "Locations": {
+      "hi": "स्थान",
+      "hinglish": "Locations"
+    },
+    "Call": {
+      "hi": "कॉल",
+      "hinglish": "Call"
+    },
+    "WhatsApp": {
+      "hi": "व्हाट्सएप",
+      "hinglish": "WhatsApp"
+    },
+    "Instagram": {
+      "hi": "इंस्टाग्राम",
+      "hinglish": "Instagram"
+    },
+    "Privacy": {
+      "hi": "गोपनीयता",
+      "hinglish": "Privacy"
+    },
+    "OK": {
+      "hi": "ठीक है",
+      "hinglish": "Theek hai"
+    },
+    "Close": {
+      "hi": "बंद करें",
+      "hinglish": "Band karo"
+    },
+    "Open": {
+      "hi": "खोलें",
+      "hinglish": "Kholo"
+    },
+    "Send": {
+      "hi": "भेजें",
+      "hinglish": "Bhejo"
+    },
+    "Copy": {
+      "hi": "कॉपी",
+      "hinglish": "Copy"
+    },
+    "Done": {
+      "hi": "हो गया",
+      "hinglish": "Ho gaya"
+    },
+    "Cancel": {
+      "hi": "रद्द करें",
+      "hinglish": "Cancel karo"
+    },
+    "Save": {
+      "hi": "सहेजें",
+      "hinglish": "Save karo"
+    },
+    "Delete": {
+      "hi": "हटाएँ",
+      "hinglish": "Hatao"
+    },
+    "Edit": {
+      "hi": "बदलें",
+      "hinglish": "Badlo"
+    },
+    "Search": {
+      "hi": "खोजें",
+      "hinglish": "Dhundho"
+    },
+    "Sort": {
+      "hi": "क्रमबद्ध करें",
+      "hinglish": "Sort karo"
+    },
+    "Categories": {
+      "hi": "श्रेणियाँ",
+      "hinglish": "Categories"
+    },
+    "Category": {
+      "hi": "श्रेणी",
+      "hinglish": "Category"
+    },
+    "Offers": {
+      "hi": "ऑफ़र",
+      "hinglish": "Offers"
+    },
+    "Offer": {
+      "hi": "ऑफ़र",
+      "hinglish": "Offer"
+    },
+    "Price": {
+      "hi": "कीमत",
+      "hinglish": "Price"
+    },
+    "Prices": {
+      "hi": "कीमतें",
+      "hinglish": "Prices"
+    },
+    "Total": {
+      "hi": "कुल",
+      "hinglish": "Total"
+    },
+    "Cart": {
+      "hi": "टोकरी",
+      "hinglish": "Cart"
+    },
+    "Bag": {
+      "hi": "बैग",
+      "hinglish": "Bag"
+    },
+    "Order": {
+      "hi": "ऑर्डर",
+      "hinglish": "Order"
+    },
+    "Orders": {
+      "hi": "ऑर्डर",
+      "hinglish": "Orders"
+    },
+    "Kitchen": {
+      "hi": "रसोई",
+      "hinglish": "Kitchen"
+    },
+    "Waiter": {
+      "hi": "वेटर",
+      "hinglish": "Waiter"
+    },
+    "Table": {
+      "hi": "मेज़",
+      "hinglish": "Table"
+    },
+    "Tables": {
+      "hi": "मेज़ें",
+      "hinglish": "Tables"
+    },
+    "Cafe": {
+      "hi": "कैफ़े",
+      "hinglish": "Cafe"
+    },
+    "Hotel": {
+      "hi": "होटल",
+      "hinglish": "Hotel"
+    },
+    "Pharmacy": {
+      "hi": "फ़ार्मेसी",
+      "hinglish": "Pharmacy"
+    },
+    "Medicine": {
+      "hi": "दवाई",
+      "hinglish": "Dawai"
+    },
+    "Medicines": {
+      "hi": "दवाइयाँ",
+      "hinglish": "Davaaiyaan"
+    },
+    "Prescription": {
+      "hi": "प्रिस्क्रिप्शन",
+      "hinglish": "Prescription"
+    },
+    "Stock": {
+      "hi": "स्टॉक",
+      "hinglish": "Stock"
+    },
+    "Delivery": {
+      "hi": "डिलीवरी",
+      "hinglish": "Delivery"
+    },
+    "Discount": {
+      "hi": "छूट",
+      "hinglish": "Chhoot"
+    },
+    "Emergency": {
+      "hi": "आपातकाल",
+      "hinglish": "Emergency"
+    },
+    "Services": {
+      "hi": "सेवाएँ",
+      "hinglish": "Services"
+    },
+    "Service": {
+      "hi": "सेवा",
+      "hinglish": "Service"
+    },
+    "Licence": {
+      "hi": "लाइसेंस",
+      "hinglish": "Licence"
+    },
+    "Store": {
+      "hi": "दुकान",
+      "hinglish": "Dukaan"
+    },
+    "Shop": {
+      "hi": "दुकान",
+      "hinglish": "Dukaan"
+    },
+    "Pack": {
+      "hi": "पैक",
+      "hinglish": "Pack"
+    },
+    "Room": {
+      "hi": "कमरा",
+      "hinglish": "Kamra"
+    },
+    "Rooms": {
+      "hi": "कमरे",
+      "hinglish": "Kamre"
+    },
+    "Guest": {
+      "hi": "अतिथि",
+      "hinglish": "Guest"
+    },
+    "Guests": {
+      "hi": "अतिथि",
+      "hinglish": "Guests"
+    },
+    "Booking": {
+      "hi": "बुकिंग",
+      "hinglish": "Booking"
+    },
+    "Bookings": {
+      "hi": "बुकिंग",
+      "hinglish": "Bookings"
+    },
+    "Reception": {
+      "hi": "रिसेप्शन",
+      "hinglish": "Reception"
+    },
+    "Staff": {
+      "hi": "कर्मचारी",
+      "hinglish": "Staff"
+    },
+    "Owner": {
+      "hi": "मालिक",
+      "hinglish": "Owner"
+    },
+    "Dashboard": {
+      "hi": "डैशबोर्ड",
+      "hinglish": "Dashboard"
+    },
+    "Feedback": {
+      "hi": "प्रतिक्रिया",
+      "hinglish": "Feedback"
+    },
+    "Review": {
+      "hi": "समीक्षा",
+      "hinglish": "Review"
+    },
+    "Reviews": {
+      "hi": "समीक्षाएँ",
+      "hinglish": "Reviews"
+    },
+    "Rating": {
+      "hi": "रेटिंग",
+      "hinglish": "Rating"
+    },
+    "Invoice": {
+      "hi": "चालान",
+      "hinglish": "Invoice"
+    },
+    "Bill": {
+      "hi": "बिल",
+      "hinglish": "Bill"
+    },
+    "Billing": {
+      "hi": "बिलिंग",
+      "hinglish": "Billing"
+    },
+    "Payment": {
+      "hi": "भुगतान",
+      "hinglish": "Payment"
+    },
+    "Pay": {
+      "hi": "भुगतान करें",
+      "hinglish": "Payment karo"
+    },
+    "Cash": {
+      "hi": "नकद",
+      "hinglish": "Cash"
+    },
+    "Online": {
+      "hi": "ऑनलाइन",
+      "hinglish": "Online"
+    },
+    "Login": {
+      "hi": "लॉगिन",
+      "hinglish": "Login"
+    },
+    "Logout": {
+      "hi": "लॉगआउट",
+      "hinglish": "Logout"
+    },
+    "Password": {
+      "hi": "पासवर्ड",
+      "hinglish": "Password"
+    },
+    "Profile": {
+      "hi": "प्रोफ़ाइल",
+      "hinglish": "Profile"
+    },
+    "Mobile": {
+      "hi": "मोबाइल",
+      "hinglish": "Mobile"
+    },
+    "Desktop": {
+      "hi": "डेस्कटॉप",
+      "hinglish": "Desktop"
+    },
+    "Day": {
+      "hi": "दिन",
+      "hinglish": "Din"
+    },
+    "Night": {
+      "hi": "रात",
+      "hinglish": "Raat"
+    },
+    "Language": {
+      "hi": "भाषा",
+      "hinglish": "Bhasha"
+    },
+    "Demo": {
+      "hi": "डेमो",
+      "hinglish": "Demo"
+    },
+    "Demos": {
+      "hi": "डेमो",
+      "hinglish": "Demos"
+    },
+    "Website": {
+      "hi": "वेबसाइट",
+      "hinglish": "Website"
+    },
+    "Websites": {
+      "hi": "वेबसाइटें",
+      "hinglish": "Websites"
+    },
+    "Features": {
+      "hi": "विशेषताएँ",
+      "hinglish": "Features"
+    },
+    "Feature": {
+      "hi": "विशेषता",
+      "hinglish": "Feature"
+    },
+    "Standard": {
+      "hi": "मानक",
+      "hinglish": "Standard"
+    },
+    "Premium": {
+      "hi": "प्रीमियम",
+      "hinglish": "Premium"
+    },
+    "Basic": {
+      "hi": "मूल",
+      "hinglish": "Basic"
+    },
+    "Selected": {
+      "hi": "चुना हुआ",
+      "hinglish": "Chuna hua"
+    },
+    "Saved": {
+      "hi": "सहेजा हुआ",
+      "hinglish": "Saved"
+    },
+    "Custom": {
+      "hi": "कस्टम",
+      "hinglish": "Custom"
+    },
+    "Preview": {
+      "hi": "पूर्वावलोकन",
+      "hinglish": "Preview"
+    },
+    "Founder": {
+      "hi": "संस्थापक",
+      "hinglish": "Founder"
+    },
+    "Manager": {
+      "hi": "प्रबंधक",
+      "hinglish": "Manager"
+    },
+    "Marketing": {
+      "hi": "विपणन",
+      "hinglish": "Marketing"
+    },
+    "Business": {
+      "hi": "व्यवसाय",
+      "hinglish": "Business"
+    },
+    "Salon": {
+      "hi": "सैलून",
+      "hinglish": "Salon"
+    },
+    "Clinic": {
+      "hi": "क्लीनिक",
+      "hinglish": "Clinic"
+    },
+    "Coaching": {
+      "hi": "कोचिंग",
+      "hinglish": "Coaching"
+    },
+    "City": {
+      "hi": "शहर",
+      "hinglish": "Sheher"
+    },
+    "Email": {
+      "hi": "ईमेल",
+      "hinglish": "Email"
+    },
+    "Name": {
+      "hi": "नाम",
+      "hinglish": "Naam"
+    },
+    "Number": {
+      "hi": "नंबर",
+      "hinglish": "Number"
+    },
+    "Phone": {
+      "hi": "फ़ोन",
+      "hinglish": "Phone"
+    },
+    "Date": {
+      "hi": "तिथि",
+      "hinglish": "Date"
+    },
+    "Time": {
+      "hi": "समय",
+      "hinglish": "Time"
+    },
+    "Today": {
+      "hi": "आज",
+      "hinglish": "Aaj"
+    },
+    "Tomorrow": {
+      "hi": "कल",
+      "hinglish": "Kal"
+    },
+    "Yesterday": {
+      "hi": "कल",
+      "hinglish": "Kal"
+    },
+    "Monday": {
+      "hi": "सोमवार",
+      "hinglish": "Somvaar"
+    },
+    "Tuesday": {
+      "hi": "मंगलवार",
+      "hinglish": "Mangalvaar"
+    },
+    "Wednesday": {
+      "hi": "बुधवार",
+      "hinglish": "Budhvaar"
+    },
+    "Thursday": {
+      "hi": "गुरुवार",
+      "hinglish": "Guruvaar"
+    },
+    "Friday": {
+      "hi": "शुक्रवार",
+      "hinglish": "Shukravaar"
+    },
+    "Saturday": {
+      "hi": "शनिवार",
+      "hinglish": "Shanivaar"
+    },
+    "Sunday": {
+      "hi": "रविवार",
+      "hinglish": "Ravivaar"
+    },
+    "January": {
+      "hi": "जनवरी",
+      "hinglish": "January"
+    },
+    "February": {
+      "hi": "फ़रवरी",
+      "hinglish": "February"
+    },
+    "March": {
+      "hi": "मार्च",
+      "hinglish": "March"
+    },
+    "April": {
+      "hi": "अप्रैल",
+      "hinglish": "April"
+    },
+    "May": {
+      "hi": "मई",
+      "hinglish": "May"
+    },
+    "June": {
+      "hi": "जून",
+      "hinglish": "June"
+    },
+    "July": {
+      "hi": "जुलाई",
+      "hinglish": "July"
+    },
+    "August": {
+      "hi": "अगस्त",
+      "hinglish": "August"
+    },
+    "September": {
+      "hi": "सितंबर",
+      "hinglish": "September"
+    },
+    "October": {
+      "hi": "अक्टूबर",
+      "hinglish": "October"
+    },
+    "November": {
+      "hi": "नवंबर",
+      "hinglish": "November"
+    },
+    "December": {
+      "hi": "दिसंबर",
+      "hinglish": "December"
+    },
+    "Jan": {
+      "hi": "जन",
+      "hinglish": "Jan"
+    },
+    "Feb": {
+      "hi": "फ़र",
+      "hinglish": "Feb"
+    },
+    "Dec": {
+      "hi": "दिस",
+      "hinglish": "Dec"
+    },
+    "Morning": {
+      "hi": "सुबह",
+      "hinglish": "Subah"
+    },
+    "Afternoon": {
+      "hi": "दोपहर",
+      "hinglish": "Dopahar"
+    },
+    "Evening": {
+      "hi": "शाम",
+      "hinglish": "Shaam"
+    },
+    "Welcome": {
+      "hi": "स्वागत",
+      "hinglish": "Swagat"
+    },
+    "Hello": {
+      "hi": "नमस्ते",
+      "hinglish": "Namaste"
+    },
+    "Thanks": {
+      "hi": "धन्यवाद",
+      "hinglish": "Dhanyavaad"
+    },
+    "Please": {
+      "hi": "कृपया",
+      "hinglish": "Kripya"
+    },
+    "Yes": {
+      "hi": "हाँ",
+      "hinglish": "Haan"
+    },
+    "No": {
+      "hi": "नहीं",
+      "hinglish": "Nahi"
+    },
+    "New": {
+      "hi": "नया",
+      "hinglish": "Naya"
+    },
+    "Old": {
+      "hi": "पुराना",
+      "hinglish": "Purana"
+    },
+    "Free": {
+      "hi": "मुफ़्त",
+      "hinglish": "Muft"
+    },
+    "Available": {
+      "hi": "उपलब्ध",
+      "hinglish": "Uplabdh"
+    },
+    "Unavailable": {
+      "hi": "अनुपलब्ध",
+      "hinglish": "Uplabdh nahi"
+    },
+    "Popular": {
+      "hi": "लोकप्रिय",
+      "hinglish": "Lokpriya"
+    },
+    "Special": {
+      "hi": "विशेष",
+      "hinglish": "Khaas"
+    },
+    "Fresh": {
+      "hi": "ताज़ा",
+      "hinglish": "Taaza"
+    },
+    "Fast": {
+      "hi": "तेज़",
+      "hinglish": "Tez"
+    },
+    "Pure": {
+      "hi": "शुद्ध",
+      "hinglish": "Pure"
+    },
+    "Veg": {
+      "hi": "शाकाहारी",
+      "hinglish": "Veg"
+    },
+    "Food": {
+      "hi": "खाना",
+      "hinglish": "Khana"
+    },
+    "Items": {
+      "hi": "आइटम",
+      "hinglish": "Items"
+    },
+    "Item": {
+      "hi": "आइटम",
+      "hinglish": "Item"
+    },
+    "Pizza": {
+      "hi": "पिज़्ज़ा",
+      "hinglish": "Pizza"
+    },
+    "Burger": {
+      "hi": "बर्गर",
+      "hinglish": "Burger"
+    },
+    "Paneer": {
+      "hi": "पनीर",
+      "hinglish": "Paneer"
+    },
+    "Dosa": {
+      "hi": "डोसा",
+      "hinglish": "Dosa"
+    },
+    "Thali": {
+      "hi": "थाली",
+      "hinglish": "Thali"
+    },
+    "Shake": {
+      "hi": "शेक",
+      "hinglish": "Shake"
+    },
+    "Shakes": {
+      "hi": "शेक",
+      "hinglish": "Shakes"
+    },
+    "Coffee": {
+      "hi": "कॉफ़ी",
+      "hinglish": "Coffee"
+    },
+    "Tea": {
+      "hi": "चाय",
+      "hinglish": "Chai"
+    },
+    "Water": {
+      "hi": "पानी",
+      "hinglish": "Paani"
+    },
+    "Towels": {
+      "hi": "तौलिए",
+      "hinglish": "Tauliye"
+    },
+    "Key": {
+      "hi": "चाबी",
+      "hinglish": "Chaabi"
+    },
+    "Details": {
+      "hi": "विवरण",
+      "hinglish": "Details"
+    },
+    "Verify": {
+      "hi": "सत्यापित करें",
+      "hinglish": "Verify karo"
+    },
+    "Confirmed": {
+      "hi": "पक्का हो गया",
+      "hinglish": "Pakka ho gaya"
+    },
+    "Pending": {
+      "hi": "लंबित",
+      "hinglish": "Pending"
+    },
+    "Completed": {
+      "hi": "पूरा हो गया",
+      "hinglish": "Poora ho gaya"
+    },
+    "Download": {
+      "hi": "डाउनलोड",
+      "hinglish": "Download"
+    },
+    "Upload": {
+      "hi": "अपलोड",
+      "hinglish": "Upload"
+    },
+    "Submit": {
+      "hi": "जमा करें",
+      "hinglish": "Jama karo"
+    },
+    "Apply": {
+      "hi": "आवेदन करें",
+      "hinglish": "Apply karo"
+    },
+    "Visit": {
+      "hi": "आएँ",
+      "hinglish": "Aao"
+    },
+    "Know": {
+      "hi": "जानें",
+      "hinglish": "Jaano"
+    },
+    "Learn": {
+      "hi": "सीखें",
+      "hinglish": "Seekho"
+    },
+    "Learning": {
+      "hi": "सीखना",
+      "hinglish": "Seekhna"
+    },
+    "Play": {
+      "hi": "खेल",
+      "hinglish": "Khel"
+    },
+    "Activity": {
+      "hi": "गतिविधि",
+      "hinglish": "Activity"
+    },
+    "Activities": {
+      "hi": "गतिविधियाँ",
+      "hinglish": "Activities"
+    },
+    "Safe": {
+      "hi": "सुरक्षित",
+      "hinglish": "Surakshit"
+    },
+    "Safety": {
+      "hi": "सुरक्षा",
+      "hinglish": "Suraksha"
+    },
+    "Discipline": {
+      "hi": "अनुशासन",
+      "hinglish": "Discipline"
+    },
+    "Curiosity": {
+      "hi": "जिज्ञासा",
+      "hinglish": "Jaanne ki ichha"
+    },
+    "Experienced": {
+      "hi": "अनुभवी",
+      "hinglish": "Anubhavi"
+    },
+    "Trained": {
+      "hi": "प्रशिक्षित",
+      "hinglish": "Trained"
+    },
+    "Regular": {
+      "hi": "नियमित",
+      "hinglish": "Regular"
+    },
+    "Weekly": {
+      "hi": "साप्ताहिक",
+      "hinglish": "Haftaawar"
+    },
+    "Monthly": {
+      "hi": "मासिक",
+      "hinglish": "Mahine ka"
+    },
+    "Daily": {
+      "hi": "दैनिक",
+      "hinglish": "Roz ka"
+    },
+    "Annual": {
+      "hi": "वार्षिक",
+      "hinglish": "Saal ka"
+    },
+    "Upcoming": {
+      "hi": "आने वाला",
+      "hinglish": "Aane wala"
+    },
+    "Latest": {
+      "hi": "नवीनतम",
+      "hinglish": "Sabse naya"
+    },
+    "Important": {
+      "hi": "महत्वपूर्ण",
+      "hinglish": "Zaroori"
+    },
+    "Required": {
+      "hi": "आवश्यक",
+      "hinglish": "Zaroori"
+    },
+    "Optional": {
+      "hi": "वैकल्पिक",
+      "hinglish": "Optional"
+    },
+    "Minimum": {
+      "hi": "न्यूनतम",
+      "hinglish": "Kam se kam"
+    },
+    "Maximum": {
+      "hi": "अधिकतम",
+      "hinglish": "Zyada se zyada"
+    },
+    "Limited": {
+      "hi": "सीमित",
+      "hinglish": "Limited"
+    },
+    "Seats": {
+      "hi": "सीटें",
+      "hinglish": "Seats"
+    },
+    "Seat": {
+      "hi": "सीट",
+      "hinglish": "Seat"
+    },
+    "Session": {
+      "hi": "सत्र",
+      "hinglish": "Session"
+    },
+    "Board": {
+      "hi": "बोर्ड",
+      "hinglish": "Board"
+    },
+    "Foundation": {
+      "hi": "नींव",
+      "hinglish": "Neev"
+    },
+    "Leadership": {
+      "hi": "नेतृत्व",
+      "hinglish": "Leadership"
+    },
+    "Career": {
+      "hi": "करियर",
+      "hinglish": "Career"
+    },
+    "Counselling": {
+      "hi": "परामर्श",
+      "hinglish": "Salah"
+    },
+    "Modern": {
+      "hi": "आधुनिक",
+      "hinglish": "Modern"
+    },
+    "Digital": {
+      "hi": "डिजिटल",
+      "hinglish": "Digital"
+    },
+    "Smart": {
+      "hi": "स्मार्ट",
+      "hinglish": "Smart"
+    },
+    "Ground": {
+      "hi": "मैदान",
+      "hinglish": "Maidan"
+    },
+    "Hall": {
+      "hi": "हॉल",
+      "hinglish": "Hall"
+    },
+    "Books": {
+      "hi": "किताबें",
+      "hinglish": "Kitaabein"
+    },
+    "Book": {
+      "hi": "किताब",
+      "hinglish": "Kitaab"
+    },
+    "Newspapers": {
+      "hi": "समाचार पत्र",
+      "hinglish": "Akhbaar"
+    },
+    "Cricket": {
+      "hi": "क्रिकेट",
+      "hinglish": "Cricket"
+    },
+    "Football": {
+      "hi": "फ़ुटबॉल",
+      "hinglish": "Football"
+    },
+    "Kabaddi": {
+      "hi": "कबड्डी",
+      "hinglish": "Kabaddi"
+    },
+    "Athletics": {
+      "hi": "एथलेटिक्स",
+      "hinglish": "Athletics"
+    },
+    "Music": {
+      "hi": "संगीत",
+      "hinglish": "Music"
+    },
+    "Dance": {
+      "hi": "नृत्य",
+      "hinglish": "Dance"
+    },
+    "Quiz": {
+      "hi": "प्रश्नोत्तरी",
+      "hinglish": "Quiz"
+    },
+    "Debates": {
+      "hi": "वाद-विवाद",
+      "hinglish": "Debates"
+    },
+    "Art": {
+      "hi": "कला",
+      "hinglish": "Art"
+    },
+    "Yoga": {
+      "hi": "योग",
+      "hinglish": "Yoga"
+    },
+    "Handwriting": {
+      "hi": "हस्तलेख",
+      "hinglish": "Handwriting"
+    },
+    "Writing": {
+      "hi": "लेखन",
+      "hinglish": "Likhna"
+    },
+    "Speaking": {
+      "hi": "बोलना",
+      "hinglish": "Bolna"
+    },
+    "Listening": {
+      "hi": "सुनना",
+      "hinglish": "Sunna"
+    },
+    "Reminder": {
+      "hi": "अनुस्मारक",
+      "hinglish": "Reminder"
+    },
+    "Reminders": {
+      "hi": "अनुस्मारक",
+      "hinglish": "Reminders"
+    },
+    "Alert": {
+      "hi": "अलर्ट",
+      "hinglish": "Alert"
+    },
+    "Alerts": {
+      "hi": "अलर्ट",
+      "hinglish": "Alerts"
+    },
+    "Receipt": {
+      "hi": "रसीद",
+      "hinglish": "Receipt"
+    },
+    "Report": {
+      "hi": "रिपोर्ट",
+      "hinglish": "Report"
+    },
+    "Card": {
+      "hi": "कार्ड",
+      "hinglish": "Card"
+    },
+    "Roll": {
+      "hi": "रोल",
+      "hinglish": "Roll"
+    },
+    "Subject": {
+      "hi": "विषय",
+      "hinglish": "Subject"
+    },
+    "Subjects": {
+      "hi": "विषय",
+      "hinglish": "Subjects"
+    },
+    "Chapter": {
+      "hi": "अध्याय",
+      "hinglish": "Chapter"
+    },
+    "Worksheet": {
+      "hi": "वर्कशीट",
+      "hinglish": "Worksheet"
+    },
+    "Worksheets": {
+      "hi": "वर्कशीट",
+      "hinglish": "Worksheets"
+    },
+    "Diary": {
+      "hi": "डायरी",
+      "hinglish": "Diary"
+    },
+    "Circular": {
+      "hi": "परिपत्र",
+      "hinglish": "Circular"
+    },
+    "Circulars": {
+      "hi": "परिपत्र",
+      "hinglish": "Circulars"
+    },
+    "Link": {
+      "hi": "लिंक",
+      "hinglish": "Link"
+    },
+    "Links": {
+      "hi": "लिंक",
+      "hinglish": "Links"
+    },
+    "Quick": {
+      "hi": "त्वरित",
+      "hinglish": "Jaldi"
+    },
+    "Support": {
+      "hi": "सहायता",
+      "hinglish": "Madad"
+    },
+    "Help": {
+      "hi": "मदद",
+      "hinglish": "Madad"
+    },
+    "Settings": {
+      "hi": "सेटिंग",
+      "hinglish": "Settings"
+    },
+    "Back": {
+      "hi": "वापस",
+      "hinglish": "Wapas"
+    },
+    "Next": {
+      "hi": "अगला",
+      "hinglish": "Agla"
+    },
+    "Previous": {
+      "hi": "पिछला",
+      "hinglish": "Pichhla"
+    },
+    "Continue": {
+      "hi": "जारी रखें",
+      "hinglish": "Jaari rakho"
+    },
+    "Start": {
+      "hi": "शुरू करें",
+      "hinglish": "Shuru karo"
+    },
+    "Stop": {
+      "hi": "रोकें",
+      "hinglish": "Roko"
+    },
+    "Add": {
+      "hi": "जोड़ें",
+      "hinglish": "Jodo"
+    },
+    "Remove": {
+      "hi": "हटाएँ",
+      "hinglish": "Hatao"
+    },
+    "View": {
+      "hi": "देखें",
+      "hinglish": "Dekho"
+    },
+    "See": {
+      "hi": "देखें",
+      "hinglish": "Dekho"
+    },
+    "Show": {
+      "hi": "दिखाएँ",
+      "hinglish": "Dikhao"
+    },
+    "Hide": {
+      "hi": "छिपाएँ",
+      "hinglish": "Chhipao"
+    },
+    "Share": {
+      "hi": "साझा करें",
+      "hinglish": "Share karo"
+    },
+    "Follow": {
+      "hi": "फ़ॉलो करें",
+      "hinglish": "Follow karo"
+    },
+    "Subscribe": {
+      "hi": "सदस्यता लें",
+      "hinglish": "Subscribe karo"
+    },
+    "Register": {
+      "hi": "पंजीकरण करें",
+      "hinglish": "Register karo"
+    },
+    "Registered": {
+      "hi": "पंजीकृत",
+      "hinglish": "Registered"
+    },
+    "Pharmacist": {
+      "hi": "फ़ार्मासिस्ट",
+      "hinglish": "Pharmacist"
+    },
+    "Doctor": {
+      "hi": "डॉक्टर",
+      "hinglish": "Doctor"
+    },
+    "Patient": {
+      "hi": "मरीज़",
+      "hinglish": "Mareez"
+    },
+    "Health": {
+      "hi": "स्वास्थ्य",
+      "hinglish": "Sehat"
+    },
+    "Check": {
+      "hi": "जाँच",
+      "hinglish": "Jaanch"
+    },
+    "Sugar": {
+      "hi": "शुगर",
+      "hinglish": "Sugar"
+    },
+    "Vaccine": {
+      "hi": "टीका",
+      "hinglish": "Teeka"
+    },
+    "Vaccines": {
+      "hi": "टीके",
+      "hinglish": "Teeke"
+    },
+    "Senior": {
+      "hi": "वरिष्ठ",
+      "hinglish": "Buzurg"
+    },
+    "Citizen": {
+      "hi": "नागरिक",
+      "hinglish": "Naagrik"
+    },
+    "Neighbourhood": {
+      "hi": "मोहल्ला",
+      "hinglish": "Mohalla"
+    },
+    "Genuine": {
+      "hi": "असली",
+      "hinglish": "Asli"
+    },
+    "Counter": {
+      "hi": "काउंटर",
+      "hinglish": "Counter"
+    },
+    "Print": {
+      "hi": "छापें",
+      "hinglish": "Print karo"
+    },
+    "Paste": {
+      "hi": "लगाएँ",
+      "hinglish": "Lagao"
+    },
+    "Arrange": {
+      "hi": "व्यवस्था करें",
+      "hinglish": "Arrange karo"
+    }
+  }
+}
+;</script>
+<script>
+/* ===== v1.7: Language (Hinglish/English/Hindi), Voice, Penguin size, Admin ID ===== */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function toast17(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.add("show");clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove("show");},2800);}
+
+/* ---------- Language ---------- */
+var DICT=window.__MK_DICT||{phrases:{},words:{}};
+var EXTRA=[
+["Hello, Guest","Hello, Guest","नमस्ते, मेहमान"],["Login","Login","लॉगिन"],["Logout","Logout","लॉगआउट"],
+["Username ya mobile number","Username or mobile number","यूज़रनेम या मोबाइल नंबर"],["Username ya mobile number","Username or mobile number","यूज़रनेम या मोबाइल नंबर"],["Login karke saved demos aur offers dekho","Login to see your saved demos & offers","सहेजे डेमो और ऑफ़र देखने के लिए लॉगिन करें"],
+["Username ya mobile number, dono se login hoga","Login with username or mobile number","यूज़रनेम या मोबाइल नंबर से लॉगिन होगा"],
+["Continue as guest — no login needed","Continue as guest — no login needed","मेहमान के रूप में जारी रखें — लॉगिन ज़रूरी नहीं"],
+["Password change karo","Change password","पासवर्ड बदलें"],["Current password","Current password","मौजूदा पासवर्ड"],
+["Naya password","New password","नया पासवर्ड"],["Naya password set karo","Set new password","नया पासवर्ड सेट करें"],
+["Admin — logo ko add karo","Admin — add people","एडमिन — लोगों को जोड़ें"],
+["Bande ka naam","Person's name","व्यक्ति का नाम"],["Username (login ke liye)","Username (for login)","यूज़रनेम (लॉगिन के लिए)"],
+["Mobile number (login ke liye)","Mobile number (for login)","मोबाइल नंबर (लॉगिन के लिए)"],
+["Password set karo","Set password","पासवर्ड सेट करें"],["ID banao aur add karo","Create ID and add","आईडी बनाएं और जोड़ें"],
+["Demo dekhna","View demos","डेमो देखना"],["Custom Preview","Custom Preview","कस्टम प्रीव्यू"],
+["WhatsApp bhejna","Send on WhatsApp","व्हाट्सएप भेजना"],["Admin (max 2)","Admin (max 2)","एडमिन (अधिकतम 2)"],
+["Language — Bhasha","Language","भाषा"],
+["Poora app aur har demo chuni hui language me ho jayega. Choice yaad rahegi.","The whole app and every demo will switch to the chosen language. Your choice is remembered.","पूरा ऐप और हर डेमो चुनी हुई भाषा में हो जाएगा। चुनाव याद रहेगा।"],
+["Penguin size — chhota / bada","Penguin size — smaller / bigger","पेंगुइन का आकार — छोटा / बड़ा"],
+["Yahan se bhi size set karo, ya penguin ko do ungliyon se pinch karo. Size yaad rahega.","Set the size here, or pinch the penguin with two fingers. Size is remembered.","यहाँ से भी आकार सेट करें, या पेंगुइन को दो उंगलियों से पिंच करें। आकार याद रहेगा।"],
+["View — Mobile / Desktop","View — Mobile / Desktop","दृश्य — मोबाइल / डेस्कटॉप"],
+["Mobile = phone jaisa · Desktop = laptop jaisa chauda layout, screen me fit. Koi frame nahi. Choice yaad rahegi.","Mobile = phone-like · Desktop = laptop-like wide layout, fits the screen. No frame. Your choice is remembered.","मोबाइल = फ़ोन जैसा · डेस्कटॉप = लैपटॉप जैसा चौड़ा लेआउट, स्क्रीन में फिट। कोई फ्रेम नहीं। चुनाव याद रहेगा।"],
+["Day / Night mode","Day / Night mode","दिन / रात मोड"],
+["Day = light mode · Night = dark mode. Choice yaad rahegi.","Day = light mode · Night = dark mode. Your choice is remembered.","दिन = हल्का मोड · रात = गहरा मोड। चुनाव याद रहेगा।"],
+["Jitni detail bharoge, utni hi website customize hogi. Sab optional hai. 🎤 dabake bol ke bhi bhar sakte ho.","The more details you fill, the more the website customizes. Everything is optional. Tap 🎤 to fill by speaking.","जितनी जानकारी भरेंगे, उतनी ही वेबसाइट कस्टमाइज़ होगी। सब वैकल्पिक है। 🎤 दबाकर बोलकर भी भर सकते हैं।"],
+["Website kis ke liye hai?","Who is the website for?","वेबसाइट किसके लिए है?"],
+["Business / School ka naam (optional)","Business / School name (optional)","व्यवसाय / स्कूल का नाम (वैकल्पिक)"],
+["Tagline / slogan (optional)","Tagline / slogan (optional)","टैगलाइन / नारा (वैकल्पिक)"],
+["City (optional)","City (optional)","शहर (वैकल्पिक)"],["Poora address (optional)","Full address (optional)","पूरा पता (वैकल्पिक)"],
+["Mobile / WhatsApp number (optional)","Mobile / WhatsApp number (optional)","मोबाइल / व्हाट्सएप नंबर (वैकल्पिक)"],
+["Email (optional)","Email (optional)","ईमेल (वैकल्पिक)"],["Timing (optional)","Timing (optional)","समय (वैकल्पिक)"],
+["Owner / Principal ka naam (optional)","Owner / Principal name (optional)","मालिक / प्रधानाचार्य का नाम (वैकल्पिक)"],
+["Services / Items / Classes (optional, comma se alag karo)","Services / Items / Classes (optional, separate with commas)","सेवाएँ / आइटम / कक्षाएँ (वैकल्पिक, अल्पविराम से अलग करें)"],
+["Offer / Notice (optional)","Offer / Notice (optional)","ऑफ़र / सूचना (वैकल्पिक)"],
+["Apne baare mein (optional)","About yourself (optional)","अपने बारे में (वैकल्पिक)"],
+["Website banao aur dekho","Create website and view","वेबसाइट बनाएं और देखें"],
+["Kis ka custom banana hai?","Which design should we customize?","किसका कस्टम बनाना है?"],
+["Is category me ye options hain. Jo select karoge, usi website ka custom banega.","These options are in this category. The one you select will be customized.","इस श्रेणी में ये विकल्प हैं। जो चुनेंगे, उसी वेबसाइट का कस्टम बनेगा।"],
+["← Details par wapas","← Back to details","← जानकारी पर वापस"],
+["Demo kholo","Open demo","डेमो खोलें"],["WhatsApp bhejo","Send on WhatsApp","व्हाट्सएप भेजें"],
+["✨ Isi type ka apna Custom Preview banao","✨ Make your own Custom Preview like this","✨ इसी तरह का अपना कस्टम प्रीव्यू बनाएं"],
+["Selected demos","Selected demos","चुने हुए डेमो"],["Send on WhatsApp","Send on WhatsApp","व्हाट्सएप पर भेजें"],
+["List sent!","List sent!","सूची भेज दी गई!"],["Done","Done","हो गया"],
+["Follow us","Follow us","हमें फ़ॉलो करें"],["Locations","Locations","स्थान"],["About us","About us","हमारे बारे में"],
+["Home","Home","होम"],["Saved","Saved","सहेजे हुए"],["Selected","Selected","चुने हुए"],["Custom","Custom","कस्टम"],
+["Back","Back","वापस"],["view all","view all","सभी देखें"],["location:","location:","स्थान:"],
+["Search website demos…","Search website demos…","वेबसाइट डेमो खोजें…"],
+["Pull to refresh","Pull to refresh","ताज़ा करने के लिए खींचें"],["Refreshing…","Refreshing…","ताज़ा हो रहा है…"],
+["Almost there…","Almost there…","बस थोड़ा और…"],["Release — ropes will pull it up","Release — ropes will pull it up","छोड़ें — रस्सियाँ ऊपर खींचेंगी"],
+["Demo dikhau?","Shall I show a demo?","डेमो दिखाऊँ?"],["Shararat karu kya?","Shall I be naughty?","शरारत करूँ क्या?"],
+["Chalo khelte hain!","Let's play!","चलो खेलते हैं!"],["Mujhe uthake kahin bhi rakho!","Pick me up and put me anywhere!","मुझे उठाकर कहीं भी रखो!"],
+["Mujhe upar island par rakho!","Put me on the island above!","मुझे ऊपर आइलैंड पर रखो!"],
+["Long press karo, so jaunga!","Long press and I will sleep!","लंबा दबाओ, सो जाऊँगा!"],
+["Swipe karo, slide karunga!","Swipe and I will slide!","स्वाइप करो, स्लाइड करूँगा!"],
+["Pinch karke bada-chhota karo!","Pinch to make me bigger or smaller!","पिंच करके बड़ा-छोटा करो!"],
+["Corner par rakho, chhup jaunga!","Put me in a corner, I will hide!","कोने पर रखो, छिप जाऊँगा!"],
+["Good morning buddy!","Good morning buddy!","सुप्रभात दोस्त!"],["Good afternoon buddy!","Good afternoon buddy!","शुभ दोपहर दोस्त!"],
+["Good evening buddy!","Good evening buddy!","शुभ संध्या दोस्त!"],["Good night buddy! Der ho gayi hai!","Good night buddy! It is late!","शुभ रात्रि दोस्त! देर हो गई है!"],
+["Arre... chakkar!","Oh... I am dizzy!","अरे... चक्कर!"],["Yahin theek hoon!","I am fine here!","यहीं ठीक हूँ!"],
+["Bada ho gaya!","I got bigger!","बड़ा हो गया!"],["Chhota ho gaya!","I got smaller!","छोटा हो गया!"],
+["Desktop mode on!","Desktop mode on!","डेस्कटॉप मोड चालू!"],["Mobile mode on!","Mobile mode on!","मोबाइल मोड चालू!"],
+["Ye wala best hai!","This one is the best!","यह वाला सबसे अच्छा है!"],["Wapas aa gaya!","I am back!","वापस आ गया!"],
+["Island mein chhup gaya!","I hid in the island!","आइलैंड में छिप गया!"],
+["Chhodo, island mein chhup jaunga!","Let go, I will hide in the island!","छोड़ो, आइलैंड में छिप जाऊँगा!"],
+["Ye dekho, live preview!","Look, live preview!","यह देखो, लाइव प्रीव्यू!"],
+["Demos refreshed · Jhunjhunu","Demos refreshed · Jhunjhunu","डेमो ताज़ा हो गए · झुंझुनूं"],
+["Hi buddy!","Hi buddy!","नमस्ते दोस्त!"],["double tap to wake me up","double tap to wake me up","जगाने के लिए दो बार टैप करें"]
+];
+var maps={english:{},hinglish:{},hindi:{}};
+function addPair(en,hing,hi){
+  if(en){maps.hinglish[en]=hing;maps.hindi[en]=hi;}
+  if(hing){maps.english[hing]=en;maps.hindi[hing]=hi;}
+  if(hi){maps.english[hi]=en;maps.hinglish[hi]=hing;}
+}
+EXTRA.forEach(function(r){addPair(r[1],r[0],r[2]);});
+[DICT.phrases,DICT.words].forEach(function(sec){
+  Object.keys(sec||{}).forEach(function(en){var v=sec[en];addPair(en,v.hinglish,v.hi);});
+});
+var phraseKeys={};
+Object.keys(maps).forEach(function(lang){
+  phraseKeys[lang]=Object.keys(maps[lang]).filter(function(k){return k.length>2;})
+    .sort(function(a,b){return b.length-a.length;});
+});
+var lang="english"; /* default screenshot jaisa English; Profile se Hinglish/Hindi chuno */
+try{var _l=localStorage.getItem("menukartLang");if(_l==="english"||_l==="hindi"||_l==="hinglish")lang=_l;}catch(e){}
+var origText=new WeakMap(),origAttr=new WeakMap();
+function translateStr(s){
+  if(!s||!/[A-Za-z\u0900-\u097F]/.test(s))return s;
+  var lead=(s.match(/^\s*/)||[""])[0],trail=(s.match(/\s*$/)||[""])[0],core=s.trim();
+  var map=maps[lang];
+  if(map[core])return lead+map[core]+trail;
+  var out=core;
+  var keys=phraseKeys[lang];
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i];
+    if(k.indexOf(" ")<0&&k.length<4)continue;
+    if(out.indexOf(k)>=0)out=out.split(k).join(map[k]);
+  }
+  return lead+out+trail;
+}
+function translateDoc(doc){
+  if(!doc||!doc.body)return;
+  var walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var p=n.parentElement;
+    if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName))return;
+    if(!origText.has(n))origText.set(n,n.nodeValue);
+    var t=translateStr(origText.get(n));
+    if(n.nodeValue!==t)n.nodeValue=t;
+  });
+  doc.querySelectorAll("[placeholder],[aria-label],[title]").forEach(function(el){
+    if(!origAttr.has(el))origAttr.set(el,{});
+    var store=origAttr.get(el);
+    ["placeholder","aria-label","title"].forEach(function(a){
+      var v=el.getAttribute(a);if(!v)return;
+      if(!(a in store))store[a]=v;
+      var t=translateStr(store[a]);
+      if(v!==t)el.setAttribute(a,t);
+    });
+  });
+  try{doc.documentElement.lang=lang==="hindi"?"hi":"en";}catch(e){}
+}
+var applying=false;
+function applyLang(){
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    var on=b.getAttribute("data-lang")===lang;
+    b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  applying=true;
+  translateDoc(document);
+  var vf=$("viewerFrame");
+  try{if(vf&&vf.contentDocument)translateDoc(vf.contentDocument);}catch(e){}
+  setTimeout(function(){applying=false;},30);
+}
+document.querySelectorAll("[data-lang]").forEach(function(b){
+  b.addEventListener("click",function(){
+    lang=b.getAttribute("data-lang");
+    try{localStorage.setItem("menukartLang",lang);}catch(e){}
+    applyLang();
+    toast17(lang==="hindi"?"भाषा हिंदी हो गई":lang==="english"?"Language: English":"Language: Hinglish");
+  });
+});
+var moTimer=null;
+try{
+  new MutationObserver(function(){
+    if(applying)return;
+    clearTimeout(moTimer);moTimer=setTimeout(applyLang,180);
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+}catch(e){}
+var viewerFrame=$("viewerFrame");
+if(viewerFrame)viewerFrame.addEventListener("load",function(){
+  setTimeout(function(){try{translateDoc(viewerFrame.contentDocument);}catch(e){}},60);
+  setTimeout(function(){try{translateDoc(viewerFrame.contentDocument);}catch(e){}},700);
+});
+window.__mkApplyLang=applyLang;
+applyLang();
+
+/* ---------- Voice se detail bharna ---------- */
+function fillVoice(field,text){
+  var el=$(field);if(!el||!text)return;
+  if(field==="cpPhone"){var d=text.replace(/\D/g,"");if(d.length>10)d=d.slice(-10);el.value=d;}
+  else if(field==="cpEmail"){el.value=text.replace(/\s+/g,"").toLowerCase();}
+  else el.value=text.trim();
+  el.dispatchEvent(new Event("input",{bubbles:true}));
+  toast17("Bol ke bhar diya: "+el.value);
+}
+window.__mkVoiceResult=function(field,text){fillVoice(field,text);};
+window.__mkVoiceError=function(msg){toast17(msg||"Awaaz samajh nahi aayi, dobara bolo");};
+document.querySelectorAll("[data-voice]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var field=btn.getAttribute("data-voice");
+    if(window.MenuKartApp&&window.MenuKartApp.startVoice){
+      btn.classList.add("listening");
+      setTimeout(function(){btn.classList.remove("listening");},6000);
+      window.MenuKartApp.startVoice(field);
+      return;
+    }
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){toast17("Is browser me voice nahi chalta — app me try karo, ya type kar do");return;}
+    var rec=new SR();rec.lang="hi-IN";rec.interimResults=false;rec.maxAlternatives=1;
+    btn.classList.add("listening");toast17("Bolo, sun rahi hu…");
+    rec.onresult=function(e){fillVoice(field,e.results[0][0].transcript);};
+    rec.onerror=function(){toast17("Awaaz samajh nahi aayi, dobara bolo");};
+    rec.onend=function(){btn.classList.remove("listening");};
+    try{rec.start();}catch(e){btn.classList.remove("listening");}
+  });
+});
+
+/* ---------- Penguin size Profile se ---------- */
+var sizeInput=$("penguinSize"),sizeVal=$("penguinSizeVal");
+function syncSize(){
+  if(!sizeInput||!window.Penguin)return;
+  var pct=Math.round(window.Penguin.getScale()*100);
+  sizeInput.value=pct;sizeVal.textContent=pct+"%";
+}
+if(sizeInput){
+  sizeInput.addEventListener("input",function(){
+    var v=parseInt(sizeInput.value,10)||100;
+    sizeVal.textContent=v+"%";
+    if(window.Penguin)window.Penguin.setScale(v/100);
+  });
+  var av=$("avatarBtn");
+  if(av)av.addEventListener("click",function(){setTimeout(syncSize,60);});
+  syncSize();
+}
+
+/* ---------- Admin ID system (asal online backend) ---------- */
+var API=(location.protocol==="http:"||location.protocol==="https:")
+  ? location.origin+"/api" : "https://buddymenukart.pages.dev/api";
+var token=null,me=null;
+try{token=localStorage.getItem("menukartToken");}catch(e){}
+function api(path,opts){
+  opts=opts||{};
+  var headers={"Content-Type":"application/json"};
+  if(token)headers["Authorization"]="Bearer "+token;
+  return fetch(API+path,{method:opts.method||"GET",headers:headers,
+    body:opts.body?JSON.stringify(opts.body):undefined})
+  .then(function(r){
+    return r.text().then(function(t){
+      var j=null;try{j=JSON.parse(t);}catch(e){}
+      if(!r.ok)throw new Error((j&&(j.error||j.message))||("Server error "+r.status));
+      return j;
+    });
+  }).catch(function(e){
+    if(e&&/fetch|network|load/i.test(e.message||""))
+      throw new Error("Admin system ka online setup abhi baki hai — pehle backend jodna padega");
+    throw e;
+  });
+}
+function hasPerm(p){return !me||!me.permissions||me.permissions.indexOf(p)>=0;}
+function applyPerms(){
+  var custom=$("tabCustom");
+  if(custom)custom.classList.toggle("perm-off",!!me&&!hasPerm("custom"));
+  ["demoWaBtn","pvWa","viewerWa"].forEach(function(id){
+    var el=$(id);if(el)el.style.display=(me&&!hasPerm("whatsapp"))?"none":"";
+  });
+  document.querySelectorAll(".banner-wa").forEach(function(el){
+    el.style.display=(me&&!hasPerm("whatsapp"))?"none":"";
+  });
+  var isAdmin=!!(me&&hasPerm("admin"));
+  if($("adminSec"))$("adminSec").style.display=isAdmin?"":"none";
+  if($("changePassSec"))$("changePassSec").style.display=me?"":"none";
+  if(isAdmin)loadAdminUsers();
+}
+function showLogged(){
+  var name=me?(me.name||me.username||me.phone):"";
+  $("profileName").textContent="Hello, "+name;
+  $("profileSub").textContent=(me&&hasPerm("admin")?"Admin":"Logged in")+" · "+(me?((me.username?"@"+me.username+" · ":"")+me.phone):"");
+  $("loggedName").textContent="Logged in as "+name;
+  $("loggedSub").textContent=me?("Username: "+(me.username||"—")+" · Number: "+me.phone):"";
+  $("loginCard").style.display="none";
+  $("loggedCard").classList.add("show");
+  $("avatarBtn").classList.add("online");
+  applyPerms();
+}
+function showGuest(){
+  me=null;token=null;
+  try{localStorage.removeItem("menukartToken");}catch(e){}
+  $("profileName").textContent="Hello, Guest";
+  $("profileSub").textContent="MenuKart Solutions · Jhunjhunu";
+  $("loginCard").style.display="";
+  $("loggedCard").classList.remove("show");
+  $("avatarBtn").classList.remove("online");
+  applyPerms();
+}
+var loginForm=$("loginForm");
+if(loginForm)loginForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  var id=$("loginId").value.trim(),pass=$("loginPass").value;
+  if(!id||!pass){toast17("Username ya number aur password daalo");return;}
+  var btn=$("loginBtn");btn.classList.add("loading");btn.disabled=true;
+  api("/login",{method:"POST",body:{identifier:id,password:pass}})
+  .then(function(j){
+    token=j.token;me=j.user;
+    try{localStorage.setItem("menukartToken",token);}catch(e){}
+    showLogged();toast17("Welcome, "+(me.name||me.username)+"!");
+  })
+  .catch(function(err){toast17(err.message);})
+  .then(function(){btn.classList.remove("loading");btn.disabled=false;});
+});
+var guestBtn=$("guestBtn");
+if(guestBtn)guestBtn.addEventListener("click",function(){
+  document.getElementById("backdrop").click();
+  toast17("Guest mode — demos sab ke liye khule hain");
+});
+var logoutBtn=$("logoutBtn");
+if(logoutBtn)logoutBtn.addEventListener("click",function(){
+  api("/logout",{method:"POST"}).catch(function(){});
+  showGuest();$("loginPass").value="";toast17("Logged out");
+});
+function genPassword(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#";
+  var out="",arr=new Uint32Array(12);
+  (window.crypto||{}).getRandomValues?crypto.getRandomValues(arr):arr.forEach(function(_,i){arr[i]=Math.random()*1e9;});
+  for(var i=0;i<12;i++)out+=chars[arr[i]%chars.length];
+  return out;
+}
+if($("genPassBtn"))$("genPassBtn").addEventListener("click",function(){$("newPass").value=genPassword();});
+if($("auGenBtn"))$("auGenBtn").addEventListener("click",function(){$("auPass").value=genPassword();});
+var cpf=$("changePassForm");
+if(cpf)cpf.addEventListener("submit",function(e){
+  e.preventDefault();
+  var cur=$("curPass").value,nw=$("newPass").value.trim();
+  if(!cur||nw.length<6){toast17("Current password daalo, naya password kam se kam 6 akshar ka rakho");return;}
+  api("/change-password",{method:"POST",body:{currentPassword:cur,newPassword:nw}})
+  .then(function(){toast17("Password badal gaya!");$("curPass").value="";$("newPass").value="";})
+  .catch(function(err){toast17(err.message);});
+});
+function esc17(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var PERMS=[["view","Demo"],["custom","Custom"],["whatsapp","WhatsApp"],["admin","Admin"]];
+function loadAdminUsers(){
+  var box=$("adminUsers");if(!box)return;
+  api("/admin/users").then(function(j){
+    var users=j.users||[];
+    box.innerHTML="<h3 style='margin:0 0 10px;font-size:15px'>Add kiye hue log ("+users.length+")</h3>"+
+    users.map(function(u){
+      return '<div class="admin-user"><div><b>'+esc17(u.name||u.username)+'</b><small>@'+esc17(u.username)+" · "+esc17(u.phone)+(u.disabled?" · BAND":"")+"</small>"+
+      '<div class="perm-grid" style="margin:8px 0 0">'+PERMS.map(function(p){
+        return '<label><input type="checkbox" data-perm-user="'+u.id+'" value="'+p[0]+'"'+
+          ((u.permissions||[]).indexOf(p[0])>=0?" checked":"")+"> "+p[1]+"</label>";
+      }).join("")+"</div></div>"+
+      '<div class="acts"><button type="button" class="mini-btn" data-reset-user="'+u.id+'">Reset</button>'+
+      '<button type="button" class="mini-btn danger" data-toggle-user="'+u.id+'" data-disabled="'+(u.disabled?"1":"")+'">'+(u.disabled?"Chalu":"Band")+"</button></div></div>";
+    }).join("");
+    box.querySelectorAll("[data-perm-user]").forEach(function(cb){
+      cb.addEventListener("change",function(){
+        var uid=cb.getAttribute("data-perm-user");
+        var perms=[].slice.call(box.querySelectorAll('[data-perm-user="'+uid+'"]:checked')).map(function(x){return x.value;});
+        api("/admin/users/"+uid,{method:"PATCH",body:{permissions:perms}})
+        .then(function(){toast17("Permission badal gayi");})
+        .catch(function(err){toast17(err.message);loadAdminUsers();});
+      });
+    });
+    box.querySelectorAll("[data-toggle-user]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var uid=b.getAttribute("data-toggle-user"),dis=b.getAttribute("data-disabled")==="1";
+        api("/admin/users/"+uid,{method:"PATCH",body:{disabled:!dis}})
+        .then(function(){toast17(dis?"ID chalu ho gayi":"ID band kar di");loadAdminUsers();})
+        .catch(function(err){toast17(err.message);});
+      });
+    });
+    box.querySelectorAll("[data-reset-user]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var np=genPassword();
+        api("/admin/users/"+b.getAttribute("data-reset-user"),{method:"PATCH",body:{password:np}})
+        .then(function(){toast17("Naya password: "+np);})
+        .catch(function(err){toast17(err.message);});
+      });
+    });
+  }).catch(function(err){
+    box.innerHTML='<p class="view-note">'+esc17(err.message)+"</p>";
+  });
+}
+var aaf=$("adminAddForm");
+if(aaf)aaf.addEventListener("submit",function(e){
+  e.preventDefault();
+  var perms=[].slice.call(document.querySelectorAll("#auPerms input:checked")).map(function(x){return x.value;});
+  var body={name:$("auName").value.trim(),username:$("auUsername").value.trim(),
+    phone:$("auPhone").value.trim(),password:$("auPass").value,permissions:perms};
+  if(!body.username||!body.phone||body.password.length<6){
+    toast17("Username, number aur kam se kam 6 akshar ka password zaroori hai");return;
+  }
+  api("/admin/users",{method:"POST",body:body})
+  .then(function(){
+    toast17("ID ban gayi: @"+body.username);
+    aaf.reset();
+    document.querySelectorAll("#auPerms input").forEach(function(x){x.checked=x.value!=="admin";});
+    loadAdminUsers();
+  })
+  .catch(function(err){toast17(err.message);});
+});
+/* Custom tab permission gate */
+var tabCustom=$("tabCustom");
+if(tabCustom)tabCustom.addEventListener("click",function(e){
+  if(me&&!hasPerm("custom")){
+    e.stopImmediatePropagation();e.preventDefault();
+    toast17("Tumhe Custom Preview ki permission nahi hai");
+  }
+},true);
+if(token){
+  api("/me").then(function(j){me=j.user;showLogged();})
+  .catch(function(){showGuest();});
+}else applyPerms();
 })();
 
 </script>
@@ -2452,7 +6413,7 @@ var Penguin=(function(){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.6.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.7.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
