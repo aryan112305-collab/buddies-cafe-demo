@@ -925,7 +925,7 @@ html[data-view="desktop"] .site-top{left:118px}
           <span class="tick">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22a35a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
           </span>
-          <div><b id="loggedName">Logged in</b><small id="loggedSub">Login ho gaya</small></div>
+          <div><b id="loggedName">Logged in</b><small id="loggedSub">You are logged in</small></div>
           <button id="logoutBtn" type="button">Logout</button>
         </div>
 
@@ -969,38 +969,38 @@ html[data-view="desktop"] .site-top{left:118px}
 
 
         <div class="p-sec p-anim" id="changePassSec" style="display:none">
-          <h3>Password change karo</h3>
+          <h3>Change password</h3>
           <div class="login-card">
             <form id="changePassForm" novalidate>
               <input id="curPass" type="password" placeholder="Current password" autocomplete="current-password" aria-label="Current password">
               <div class="field-row" style="margin-bottom:10px">
-                <input id="newPass" type="text" placeholder="Naya password" autocomplete="new-password" aria-label="Naya password" style="margin:0">
+                <input id="newPass" type="text" placeholder="New password" autocomplete="new-password" aria-label="New password" style="margin:0">
                 <button type="button" class="mini-btn" id="genPassBtn" style="flex:0 0 auto">Generate</button>
               </div>
-              <button class="order-btn" type="submit">Naya password set karo</button>
+              <button class="order-btn" type="submit">Set new password</button>
             </form>
           </div>
         </div>
 
         <div class="p-sec p-anim" id="adminSec" style="display:none">
-          <h3>Admin — logo ko add karo</h3>
-          <p class="view-note" style="margin:0 0 10px">Sirf admin ID bana sakta hai. Admin total 2 rahenge. Jitni permission doge, banda utna hi kaam kar payega.</p>
+          <h3>Admin — add people</h3>
+          <p class="view-note" style="margin:0 0 10px">Only an admin can create IDs. There will be 2 admins in total. A person can do only the work you give permission for.</p>
           <div class="login-card">
             <form id="adminAddForm" novalidate>
-              <input id="auName" type="text" placeholder="Bande ka naam" aria-label="Bande ka naam">
-              <input id="auUsername" type="text" placeholder="Username (login ke liye)" autocomplete="off" aria-label="Username">
-              <input id="auPhone" type="tel" inputmode="tel" placeholder="Mobile number (optional, login ke liye)" aria-label="Mobile number">
+              <input id="auName" type="text" placeholder="Person's name" aria-label="Person's name">
+              <input id="auUsername" type="text" placeholder="Username (for login)" autocomplete="off" aria-label="Username">
+              <input id="auPhone" type="tel" inputmode="tel" placeholder="Mobile number (optional, for login)" aria-label="Mobile number">
               <div class="field-row" style="margin-bottom:10px">
-                <input id="auPass" type="text" placeholder="Password set karo" autocomplete="off" aria-label="Password" style="margin:0">
+                <input id="auPass" type="text" placeholder="Set password" autocomplete="off" aria-label="Password" style="margin:0">
                 <button type="button" class="mini-btn" id="auGenBtn" style="flex:0 0 auto">Generate</button>
               </div>
               <div class="perm-grid" id="auPerms">
-                <label><input type="checkbox" value="view_demos" checked> Demo dekhna</label>
+                <label><input type="checkbox" value="view_demos" checked> View demos</label>
                 <label><input type="checkbox" value="custom_preview" checked> Custom Preview</label>
-                <label><input type="checkbox" value="send_whatsapp" checked> WhatsApp bhejna</label>
+                <label><input type="checkbox" value="send_whatsapp" checked> Send on WhatsApp</label>
                 <label><input type="checkbox" value="admin_panel"> Admin (max 2)</label>
               </div>
-              <button class="order-btn" type="submit">ID banao aur add karo</button>
+              <button class="order-btn" type="submit">Create ID and add</button>
             </form>
           </div>
           <div id="adminUsers" style="margin-top:14px"></div>
@@ -1094,7 +1094,7 @@ html[data-view="desktop"] .site-top{left:118px}
       <div class="gate-card">
         <img id="gatePenguin" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="MenuKart penguin">
         <h2>MenuKart Solutions</h2>
-        <p>Login karke andar jao — username ya mobile number, dono se login hoga</p>
+        <p>Login to enter — username or mobile number, both work</p>
         <form id="gateLoginForm" novalidate>
           <input id="gateLoginId" type="text" placeholder="Username or mobile number" autocomplete="username" aria-label="Username or mobile number">
           <input id="gateLoginPass" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
@@ -6170,7 +6170,11 @@ function toast17(m){var t=$("toast");if(!t)return;t.textContent=m;t.classList.ad
 /* ---------- Language ---------- */
 var DICT=window.__MK_DICT||{phrases:{},words:{}};
 var EXTRA=[
-["Hello, Guest","Hello, Guest","नमस्ते, मेहमान"],["Login","Login","लॉगिन"],["Logout","Logout","लॉगआउट"],
+["Hello, Guest","Hello, Guest","नमस्ते, मेहमान"],
+["Added people","Added people","जोड़े गए लोग"],["Save changes","Save changes","बदलाव सहेजें"],
+["Off","Off","बंद करें"],["On","On","चालू करें"],["OFF","OFF","बंद"],
+["Type the new password","Type the new password","नया पासवर्ड लिखें"],
+["Only an admin can create IDs. There will be 2 admins in total. A person can do only the work you give permission for.","Only an admin can create IDs. There will be 2 admins in total. A person can do only the work you give permission for.","केवल एडमिन आईडी बना सकता है। कुल 2 एडमिन रहेंगे। व्यक्ति उतना ही काम कर पाएगा जितनी अनुमति देंगे।"],["Login","Login","लॉगिन"],["Logout","Logout","लॉगआउट"],
 ["Username ya mobile number","Username or mobile number","यूज़रनेम या मोबाइल नंबर"],["Username ya mobile number","Username or mobile number","यूज़रनेम या मोबाइल नंबर"],["Login karke saved demos aur offers dekho","Login to see your saved demos & offers","सहेजे डेमो और ऑफ़र देखने के लिए लॉगिन करें"],
 ["Username ya mobile number, dono se login hoga","Login with username or mobile number","यूज़रनेम या मोबाइल नंबर से लॉगिन होगा"],
 ["Continue as guest — no login needed","Continue as guest — no login needed","मेहमान के रूप में जारी रखें — लॉगिन ज़रूरी नहीं"],
@@ -6440,7 +6444,7 @@ var loginForm=$("loginForm");
 if(loginForm)loginForm.addEventListener("submit",function(e){
   e.preventDefault();
   var id=$("loginId").value.trim(),pass=$("loginPass").value;
-  if(!id||!pass){toast17("Username ya number aur password daalo");return;}
+  if(!id||!pass){toast17("Enter username or mobile number and password");return;}
   var btn=$("loginBtn");btn.classList.add("loading");btn.disabled=true;
   api("/login",{method:"POST",body:{identifier:id,password:pass}})
   .then(function(j){
@@ -6454,7 +6458,7 @@ if(loginForm)loginForm.addEventListener("submit",function(e){
 var guestBtn=$("guestBtn");
 if(guestBtn)guestBtn.addEventListener("click",function(){
   document.getElementById("backdrop").click();
-  toast17("Guest mode — demos sab ke liye khule hain");
+  toast17("Guest mode — demos are open for everyone");
 });
 var logoutBtn=$("logoutBtn");
 if(logoutBtn)logoutBtn.addEventListener("click",function(){
@@ -6474,9 +6478,9 @@ var cpf=$("changePassForm");
 if(cpf)cpf.addEventListener("submit",function(e){
   e.preventDefault();
   var cur=$("curPass").value,nw=$("newPass").value.trim();
-  if(!cur||nw.length<6){toast17("Current password daalo, naya password kam se kam 6 akshar ka rakho");return;}
+  if(!cur||nw.length<6){toast17("Enter your current password; keep the new password at least 6 characters");return;}
   api("/change-password",{method:"POST",body:{currentPassword:cur,newPassword:nw}})
-  .then(function(){toast17("Password badal gaya!");$("curPass").value="";$("newPass").value="";})
+  .then(function(){toast17("Password changed!");$("curPass").value="";$("newPass").value="";})
   .catch(function(err){toast17(err.message);});
 });
 function esc17(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -6485,38 +6489,100 @@ function loadAdminUsers(){
   var box=$("adminUsers");if(!box)return;
   api("/admin/users").then(function(j){
     var users=j.users||[];
-    box.innerHTML="<h3 style='margin:0 0 10px;font-size:15px'>Add kiye hue log ("+users.length+")</h3>"+
+    box.innerHTML="<h3 style='margin:0 0 10px;font-size:15px'>Added people ("+users.length+")</h3>"+
     users.map(function(u){
-      return '<div class="admin-user"><div><b>'+esc17(u.name||u.username)+'</b><small>@'+esc17(u.username)+(u.phone?" · "+esc17(u.phone):"")+(u.disabled?" · BAND":"")+"</small>"+
-      '<div class="perm-grid" style="margin:8px 0 0">'+PERMS.map(function(p){
-        return '<label><input type="checkbox" data-perm-user="'+u.id+'" value="'+p[0]+'"'+
-          ((u.permissions||[]).indexOf(p[0])>=0?" checked":"")+"> "+p[1]+"</label>";
-      }).join("")+"</div></div>"+
-      '<div class="acts"><button type="button" class="mini-btn" data-reset-user="'+u.id+'">Reset</button>'+
-      '<button type="button" class="mini-btn danger" data-toggle-user="'+u.id+'" data-disabled="'+(u.disabled?"1":"")+'">'+(u.disabled?"Chalu":"Band")+"</button></div></div>";
+      var primary=!!u.is_primary;
+      return '<div class="admin-user" data-user-row="'+u.id+'"><div style="flex:1;min-width:0"><b>'+esc17(u.name||u.username)+'</b>'+
+      (primary?' <span class="tag">PERMANENT ADMIN</span>':"")+
+      '<small style="display:block">@'+esc17(u.username)+(u.phone?" · "+esc17(u.phone):"")+(u.disabled?" · OFF":"")+"</small>"+
+      '<div class="perm-grid" style="margin:8px 0 0">'+PERMS.map(function(pp){
+        return '<label><input type="checkbox" data-perm-user="'+u.id+'" value="'+pp[0]+'"'+
+          ((u.permissions||[]).indexOf(pp[0])>=0?" checked":"")+(primary?" disabled":"")+"> "+pp[1]+"</label>";
+      }).join("")+"</div>"+
+      '<div class="perm-actions" data-perm-actions="'+u.id+'" style="display:none;margin-top:10px;gap:8px">'+
+        '<button type="button" class="mini-btn" data-perm-save="'+u.id+'" style="background:#ff6b35;color:#fff">Save changes</button>'+
+        '<button type="button" class="mini-btn" data-perm-cancel="'+u.id+'">Cancel</button></div>'+
+      '<div class="reset-box" data-reset-box="'+u.id+'" style="display:none;margin-top:10px">'+
+        '<div class="field-row"><input type="text" data-reset-input="'+u.id+'" placeholder="Type the new password" autocomplete="off" aria-label="New password" style="margin:0">'+
+        '<button type="button" class="mini-btn" data-reset-gen="'+u.id+'" style="flex:0 0 auto">Generate</button></div>'+
+        '<div style="display:flex;gap:8px;margin-top:8px">'+
+        '<button type="button" class="mini-btn" data-reset-confirm="'+u.id+'" style="background:#ff6b35;color:#fff">Confirm</button>'+
+        '<button type="button" class="mini-btn" data-reset-cancel="'+u.id+'">Cancel</button></div></div>'+
+      "</div>"+
+      '<div class="acts">'+(primary?"":'<button type="button" class="mini-btn" data-reset-user="'+u.id+'">Reset</button>'+
+      '<button type="button" class="mini-btn danger" data-toggle-user="'+u.id+'" data-disabled="'+(u.disabled?"1":"")+'">'+(u.disabled?"On":"Off")+"</button>")+"</div></div>";
     }).join("");
-    box.querySelectorAll("[data-perm-user]").forEach(function(cb){
-      cb.addEventListener("change",function(){
-        var uid=cb.getAttribute("data-perm-user");
-        var perms=[].slice.call(box.querySelectorAll('[data-perm-user="'+uid+'"]:checked')).map(function(x){return x.value;});
-        api("/admin/users/"+uid,{method:"PATCH",body:{permissions:perms}})
-        .then(function(){toast17("Permission badal gayi");})
+    /* permission tick badalte hi apply NAHI hoga: pehle Save changes /
+       Cancel aayega, Save par Confirm poochha jayega, tabhi lagega */
+    users.forEach(function(u){
+      if(u.is_primary)return;
+      var orig=(u.permissions||[]).slice();
+      var actions=box.querySelector('[data-perm-actions="'+u.id+'"]');
+      function current(){return [].slice.call(box.querySelectorAll('[data-perm-user="'+u.id+'"]:checked')).map(function(x){return x.value;});}
+      function dirty(){var c=current();return c.length!==orig.length||c.some(function(x){return orig.indexOf(x)<0;});}
+      box.querySelectorAll('[data-perm-user="'+u.id+'"]').forEach(function(cb){
+        cb.addEventListener("change",function(){
+          actions.style.display=dirty()?"flex":"none";
+        });
+      });
+      var saveBtn=box.querySelector('[data-perm-save="'+u.id+'"]');
+      var cancelBtn=box.querySelector('[data-perm-cancel="'+u.id+'"]');
+      if(cancelBtn)cancelBtn.addEventListener("click",function(){
+        box.querySelectorAll('[data-perm-user="'+u.id+'"]').forEach(function(cb){
+          cb.checked=orig.indexOf(cb.value)>=0;
+        });
+        actions.style.display="none";
+        toast17("Changes cancelled, previous permissions restored");
+      });
+      if(saveBtn)saveBtn.addEventListener("click",function(){
+        if(!window.confirm("Are you sure? Permissions for @"+u.username+" will change."))return;
+        api("/admin/users/"+u.id,{method:"PATCH",body:{permissions:current()}})
+        .then(function(){toast17("Permissions updated");loadAdminUsers();})
         .catch(function(err){toast17(err.message);loadAdminUsers();});
       });
     });
     box.querySelectorAll("[data-toggle-user]").forEach(function(b){
       b.addEventListener("click",function(){
         var uid=b.getAttribute("data-toggle-user"),dis=b.getAttribute("data-disabled")==="1";
+        if(!window.confirm(dis?"Are you sure? This ID will be turned on.":"Are you sure? This ID will be turned off."))return;
         api("/admin/users/"+uid,{method:"PATCH",body:{disabled:!dis}})
-        .then(function(){toast17(dis?"ID chalu ho gayi":"ID band kar di");loadAdminUsers();})
+        .then(function(){toast17(dis?"ID turned on":"ID turned off");loadAdminUsers();})
         .catch(function(err){toast17(err.message);});
       });
     });
+    /* Reset khud password nahi lagayega: pehle poochhega naya password
+       kya lagana hai (type karo ya Generate), Confirm par hi reset hoga */
     box.querySelectorAll("[data-reset-user]").forEach(function(b){
       b.addEventListener("click",function(){
-        var np=genPassword();
-        api("/admin/users/"+b.getAttribute("data-reset-user"),{method:"PATCH",body:{password:np}})
-        .then(function(){toast17("Naya password: "+np);})
+        var uid=b.getAttribute("data-reset-user");
+        var rbox=box.querySelector('[data-reset-box="'+uid+'"]');
+        if(rbox)rbox.style.display=rbox.style.display==="none"?"block":"none";
+      });
+    });
+    box.querySelectorAll("[data-reset-gen]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var inp=box.querySelector('[data-reset-input="'+b.getAttribute("data-reset-gen")+'"]');
+        if(inp)inp.value=genPassword();
+      });
+    });
+    box.querySelectorAll("[data-reset-cancel]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var uid=b.getAttribute("data-reset-cancel");
+        var rbox=box.querySelector('[data-reset-box="'+uid+'"]');
+        var inp=box.querySelector('[data-reset-input="'+uid+'"]');
+        if(inp)inp.value="";
+        if(rbox)rbox.style.display="none";
+      });
+    });
+    box.querySelectorAll("[data-reset-confirm]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var uid=b.getAttribute("data-reset-confirm");
+        var inp=box.querySelector('[data-reset-input="'+uid+'"]');
+        var np=inp?inp.value.trim():"";
+        if(np.length<8){toast17("Type a new password of at least 8 characters, or tap Generate");return;}
+        if(!window.confirm("Are you sure? The password for this ID will change."))return;
+        api("/admin/users/"+uid,{method:"PATCH",body:{password:np}})
+        .then(function(){toast17("Password reset done: "+np);loadAdminUsers();})
         .catch(function(err){toast17(err.message);});
       });
     });
@@ -6531,11 +6597,11 @@ if(aaf)aaf.addEventListener("submit",function(e){
   var body={name:$("auName").value.trim(),username:$("auUsername").value.trim(),
     phone:$("auPhone").value.trim(),password:$("auPass").value,permissions:perms};
   if(!body.username||body.password.length<8){
-    toast17("Username aur kam se kam 8 akshar ka password zaroori hai, number optional hai");return;
+    toast17("Username and a password of at least 8 characters are required; mobile number is optional");return;
   }
   api("/admin/users",{method:"POST",body:body})
   .then(function(){
-    toast17("ID ban gayi: @"+body.username);
+    toast17("ID created: @"+body.username);
     aaf.reset();
     document.querySelectorAll("#auPerms input").forEach(function(x){x.checked=x.value!=="admin_panel";});
     loadAdminUsers();

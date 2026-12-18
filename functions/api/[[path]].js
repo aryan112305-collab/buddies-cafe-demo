@@ -163,8 +163,9 @@ function hasPermission(user, permission) {
   return parsePermissions(user).includes(permission);
 }
 
-function publicUser(user) {
+function publicUser(user, primaryId) {
   return {
+    is_primary: !!primaryId && user.id === primaryId,
     id: user.id,
     username: user.username,
     phone: user.phone,
@@ -258,7 +259,10 @@ function ensureSchema(db) {
           expires_at INTEGER NOT NULL
         )`,
         `CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (user_id)`,
-        `CREATE TABLE IF NOT EXISTS login_attempts (
+        `CREATE TABLE IF NOT EXISTS settings (
+          key TEXT PRIMARY KEY,
+          value TEXT NOT NULL
+        )`,        `CREATE TABLE IF NOT EXISTS login_attempts (
           identifier TEXT PRIMARY KEY,
           failed_count INTEGER NOT NULL DEFAULT 0,
           locked_until INTEGER NOT NULL DEFAULT 0,
@@ -314,12 +318,59 @@ function ensureSchema(db) {
   return schemaReady;
 }
 
+// Pehla admin (bootstrap me sabse pehle bana) permanent hai: uski
+// permission/role koi nahi badal sakta, band/delete bhi nahi.
+async function primaryAdminId(db) {
+  const row = await db
+    .prepare(
+      "SELECT id FROM users WHERE created_by = 'bootstrap' ORDER BY rowid ASC LIMIT 1"
+    )
+    .first();
+  return row ? row.id : null;
+}
+
+// Dusri admin (ADMIN2) ka Admin tick ek baar galti se hat gaya tha
+// (tick badalte hi turant apply ho jata tha). Ek hi baar marammat:
+// ADMIN2 username wali ID admin na ho aur admin ki jagah khali ho to
+// use wapas admin banao. Flag ke baad dobara nahi chalega, taaki aage
+// jaan-bujh kar kiya badlaav ulta na ho.
+async function repairSecondAdminOnce(env) {
+  const db = env.DB;
+  const flag = await db
+    .prepare("SELECT value FROM settings WHERE key = 'admin2_repaired'")
+    .first();
+  if (flag) return;
+  const username = normalizeUsername(env.ADMIN2_USERNAME || "");
+  if (username) {
+    const user = await db
+      .prepare("SELECT * FROM users WHERE lower(username) = ?")
+      .bind(username.toLowerCase())
+      .first();
+    if (user && user.role !== "admin" && (await countAdmins(db)) < MAX_ADMINS) {
+      await db
+        .prepare(
+          "UPDATE users SET role = 'admin', permissions = ?, disabled = 0, updated_at = ? WHERE id = ?"
+        )
+        .bind(JSON.stringify(ALL_PERMISSIONS), nowMs(), user.id)
+        .run();
+    }
+  }
+  await db
+    .prepare(
+      "INSERT OR IGNORE INTO settings (key, value) VALUES ('admin2_repaired', '1')"
+    )
+    .run();
+}
+
 // Pehle 2 admin sirf tab bante hain jab users table bilkul khali ho,
 // aur sirf environment secrets se. Koi credential code me nahi hai.
 async function bootstrapAdminsIfNeeded(env) {
   const db = env.DB;
   const row = await db.prepare("SELECT COUNT(*) AS c FROM users").first();
-  if (row && row.c > 0) return { bootstrapped: true };
+  if (row && row.c > 0) {
+    await repairSecondAdminOnce(env);
+    return { bootstrapped: true };
+  }
 
   const seeds = [
     {
@@ -743,9 +794,10 @@ async function handleAdminListUsers(request, env) {
   const auth = await requireAdmin(request, env);
   if (auth.error) return auth.error;
   const result = await env.DB.prepare(
-    "SELECT * FROM users ORDER BY created_at ASC"
+    "SELECT * FROM users ORDER BY created_at ASC, rowid ASC"
   ).all();
-  const users = (result.results || []).map(publicUser);
+  const primaryId = await primaryAdminId(env.DB);
+  const users = (result.results || []).map((u) => publicUser(u, primaryId));
   return jsonResponse(request, 200, { ok: true, users });
 }
 
@@ -880,6 +932,16 @@ async function handleAdminPatchUser(request, env, targetId) {
   const target = await findUserById(env.DB, targetId);
   if (!target) {
     return errorResponse(request, 404, "USER_NOT_FOUND", "Ye ID mili nahi.");
+  }
+  // Pehla admin permanent hai: permission, role, band, username, number,
+  // password reset — koi badlaav API se bhi nahi hoga.
+  if (targetId === (await primaryAdminId(env.DB))) {
+    return errorResponse(
+      request,
+      403,
+      "PRIMARY_ADMIN_PROTECTED",
+      "Pehla admin permanent hai. Uski permission ya ID koi nahi badal sakta."
+    );
   }
 
   const updates = [];
@@ -1046,6 +1108,14 @@ async function handleAdminDeleteUser(request, env, targetId) {
   const target = await findUserById(env.DB, targetId);
   if (!target) {
     return errorResponse(request, 404, "USER_NOT_FOUND", "Ye ID mili nahi.");
+  }
+  if (targetId === (await primaryAdminId(env.DB))) {
+    return errorResponse(
+      request,
+      403,
+      "PRIMARY_ADMIN_PROTECTED",
+      "Pehla admin permanent hai. Uski ID delete nahi ho sakti."
+    );
   }
   if (target.id === auth.user.id) {
     return errorResponse(request, 400, "CANNOT_DELETE_SELF", "Apni khud ki ID delete nahi kar sakte.");
