@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- MenuKart website deploy 2026-12-18: custom preview optional details, close button, no colour option -->
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
@@ -1122,7 +1121,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.1.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.2.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
