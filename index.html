@@ -1033,7 +1033,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     if(type.indexOf("Cafe")===0)return dishById("cafe");
     return null; /* Shop/Salon/Clinic/Coaching/Other: poori website banti hai */
   }
-  var SAMPLE_NAMES=["Vidya Niketan","Green Valley Public School","Greenwood Public School","MenuKart Cafe","Buddies Cafe","MenuKart Hotel","MenuKart School","Sharma Medical Store","MenuKart Pharmacy"];
+  var SAMPLE_NAMES=["Vidya Niketan Senior Secondary School","Green Valley Public School","Greenwood Public School","Vidya Niketan","Green Valley","Greenwood","MenuKart Cafe","Buddies Cafe","MenuKart Hotel","MenuKart School","Sharma Medical Store","MenuKart Pharmacy"];
   function customizeFrame(det){
     try{
       var doc=viewerFrame.contentDocument;if(!doc||!doc.body)return;
@@ -1044,7 +1044,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
         var v=n.nodeValue,orig=v;
         if(det.name)SAMPLE_NAMES.forEach(function(sn){v=v.split(sn).join(det.name);});
         if(det.city)v=v.split("Jhunjhunu").join(det.city);
-        if(det.phone){v=v.split("+91 7073902309").join(det.phone);v=v.split("7073902309").join(det.phone.replace(/\D/g,"").slice(-10));v=v.split("9717131104").join(det.phone.replace(/\D/g,"").slice(-10));}
+        if(det.phone){v=v.split("+91 7073902309").join(det.phone);v=v.split("+91 70739 02309").join(det.phone);v=v.split("7073902309").join(det.phone.replace(/\D/g,"").slice(-10));v=v.split("9717131104").join(det.phone.replace(/\D/g,"").slice(-10));}
         if(v!==orig)n.nodeValue=v;
       });
       if(det.phone){
