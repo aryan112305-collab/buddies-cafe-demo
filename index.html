@@ -343,6 +343,39 @@
   .btn-spin{width:19px;height:19px;border-radius:50%;border:3px solid rgba(128,128,140,.4);border-top-color:currentColor;animation:spin .7s linear infinite;display:none}
   .order-btn.loading .btn-spin{display:block}
 
+
+  /* update points: preview / custom / drop / dance-wa */
+  .card.drop-target{outline:3px solid #ff6b35;outline-offset:2px;transform:scale(1.03)}
+  .custom-cta{width:100%;margin:14px 0 4px;padding:15px;border-radius:18px;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;font-weight:800;font-size:15px;box-shadow:0 12px 24px -10px rgba(225,48,108,.7)}
+  .custom-cta:active{transform:scale(.98)}
+  .feat-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+  .feat-list li{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:600;line-height:1.4}
+  .feat-list li::before{content:"✓";flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:#e7f7ee;color:#168a4c;display:grid;place-items:center;font-size:12px;font-weight:900}
+  html[data-theme="dark"] .feat-list li::before{background:#17301f;color:#4ade80}
+  .pv-hero{height:110px;border-radius:20px;display:grid;place-items:center;color:#fff;font-size:34px;font-weight:900;margin-bottom:14px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .btn-row .order-btn{height:50px;font-size:14.5px}
+  .wa-green{background:#25d366!important;color:#06351a!important}
+  .ghost-btn{width:100%;height:48px;border-radius:16px;background:var(--surface2);color:var(--ink);font-weight:700;font-size:14.5px;margin-top:10px}
+  #demoWaBtn{position:absolute;left:14px;right:14px;bottom:86px;z-index:59;display:none;align-items:center;gap:10px;background:#25d366;color:#06351a;border-radius:18px;padding:13px 15px;font-weight:800;font-size:14.5px;box-shadow:0 14px 28px -10px rgba(37,211,102,.8);text-decoration:none}
+  #demoWaBtn.show{display:flex;animation:pop .4s cubic-bezier(.22,1.6,.36,1) both}
+  #demoWaBtn .x{margin-left:auto;background:rgba(0,0,0,.14);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#06351a;flex:0 0 auto}
+  .cp-form{display:grid;gap:10px}
+  .cp-form label{font-size:12.5px;font-weight:700;color:var(--muted);display:grid;gap:5px}
+  .cp-form input,.cp-form select,.cp-form textarea{width:100%;box-sizing:border-box;padding:12px 13px;border-radius:13px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14.5px system-ui;outline:none}
+  .cp-form input:focus,.cp-form select:focus,.cp-form textarea:focus{border-color:#ff6b35}
+  .cp-colors{display:flex;gap:9px}
+  .cp-colors button{width:36px;height:36px;border-radius:50%;border:3px solid transparent}
+  .cp-colors button.sel{border-color:var(--ink);transform:scale(1.12)}
+  .cp-preview{border-radius:20px;overflow:hidden;border:1.5px solid var(--line);margin-top:14px;display:none}
+  .cp-preview.show{display:block}
+  .cp-head{padding:20px 16px;color:#fff}
+  .cp-head b{font-size:21px;display:block;line-height:1.2}
+  .cp-head small{opacity:.92;font-weight:600}
+  .cp-body{padding:14px 16px;background:var(--surface)}
+  .cp-body .svc{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+  .cp-body .svc span{background:var(--surface2);padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700}
+
   /* profile sheet */
   .p-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
   .p-head .avatar{width:56px;height:56px;margin:0}
@@ -471,7 +504,7 @@
 #penguinWrap:active{cursor:grabbing}
 #penguinWrap.hide{opacity:0;pointer-events:none}
 #penguinImg{width:118px;height:125px;object-fit:contain;display:block;position:absolute;left:0;bottom:0;z-index:2;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
-#penguinBubble{position:absolute;right:64px;top:-6px;max-width:170px;background:#111;color:#fff;font:600 12px/1.3 system-ui;padding:7px 10px;border-radius:14px 14px 4px 14px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;z-index:3}
+#penguinBubble{position:absolute;right:64px;top:-6px;width:max-content;max-width:200px;box-sizing:border-box;background:#111;color:#fff;font:600 12px/1.3 system-ui;padding:7px 10px;border-radius:14px 14px 4px 14px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-wrap:balance;overflow:hidden;pointer-events:none;z-index:3}
 html[data-theme="dark"] #penguinBubble{background:#fff;color:#111}
 #penguinWrap.bubble-left #penguinBubble{right:auto;left:64px;border-radius:14px 14px 14px 4px}
 #dhadam{position:absolute;z-index:61;font:900 26px system-ui;color:#ff5722;text-shadow:2px 2px 0 #fff;pointer-events:none;opacity:0;transform:rotate(-10deg)}
@@ -625,6 +658,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
             <a class="banner-wa" href="https://wa.me/917073902309?text=Namaste%2C%20mujhe%20apne%20business%20ke%20liye%20website%20chahiye" target="_blank" rel="noopener">WhatsApp</a>
           </section>
 
+          <button class="custom-cta" id="customCta" type="button">✨ Apni website ka Custom Preview banao</button>
           <section class="grid" id="grid" aria-live="polite"></section>
         </div>
       </div>
@@ -669,6 +703,65 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
         <h3>List sent!</h3>
         <p>Your selected demos are on WhatsApp.<br>We will reply from Jhunjhunu soon.</p>
         <button class="order-btn" id="doneBtn" style="margin-top:20px">Done</button>
+      </div>
+    </section>
+
+
+    <a id="demoWaBtn" href="#" target="_blank" rel="noopener"><span id="demoWaText">WhatsApp par bhejo</span><button class="x" id="demoWaClose" aria-label="Band karo" type="button">×</button></a>
+
+    <!-- demo preview sheet: sirf features, price nahi -->
+    <section class="sheet" id="previewSheet" aria-label="Demo preview">
+      <div class="grab"></div>
+      <div class="sheet-scroll">
+        <div class="pv-hero" id="pvHero">▶</div>
+        <h2 id="pvName">Demo</h2>
+        <p class="sub" id="pvType">Features</p>
+        <ul class="feat-list" id="pvFeatures"></ul>
+        <div class="btn-row">
+          <button class="order-btn" id="pvOpen" type="button">Demo kholo</button>
+          <button class="order-btn wa-green" id="pvWa" type="button">WhatsApp bhejo</button>
+        </div>
+        <button class="ghost-btn" id="pvCustom" type="button">✨ Isi type ka apna Custom Preview banao</button>
+      </div>
+    </section>
+
+    <!-- custom preview sheet: sabhi website types ke liye -->
+    <section class="sheet" id="customSheet" aria-label="Custom preview">
+      <div class="grab"></div>
+      <div class="sheet-scroll">
+        <h2>Custom Preview</h2>
+        <p class="sub">Thodi detail bharo, tumhari website waisi hi dikhegi</p>
+        <form class="cp-form" id="cpForm">
+          <label>Website kis ke liye hai?
+            <select id="cpType">
+              <option value="Cafe / Restaurant">Cafe / Restaurant</option>
+              <option value="Hotel">Hotel</option>
+              <option value="School">School</option>
+              <option value="Pharmacy / Medical Store">Pharmacy / Medical Store</option>
+              <option value="Shop / Store">Shop / Store</option>
+              <option value="Salon">Salon</option>
+              <option value="Clinic">Clinic</option>
+              <option value="Coaching">Coaching</option>
+              <option value="Other Business">Other Business</option>
+            </select></label>
+          <label>Business / School ka naam<input id="cpName" required placeholder="Jaise: Sharma Cafe" maxlength="60"></label>
+          <label>City<input id="cpCity" placeholder="Jaise: Jhunjhunu" maxlength="40"></label>
+          <label>Mobile / WhatsApp number<input id="cpPhone" inputmode="tel" placeholder="10 digit number" maxlength="15"></label>
+          <label>Services / Items (comma se alag karo)<textarea id="cpServices" rows="2" placeholder="Jaise: Pizza, Burger, Shake"></textarea></label>
+          <label>Colour chuno</label>
+          <div class="cp-colors" id="cpColors"></div>
+          <button class="order-btn" type="submit">Preview banao</button>
+        </form>
+        <div class="cp-preview" id="cpPreview">
+          <div class="cp-head" id="cpHead"><b id="cpPvName"></b><small id="cpPvSub"></small></div>
+          <div class="cp-body">
+            <b>Features</b>
+            <ul class="feat-list" id="cpPvFeatures"></ul>
+            <b>Services</b>
+            <div class="svc" id="cpPvServices"></div>
+            <button class="order-btn wa-green" id="cpWa" type="button" style="width:100%">Ye preview WhatsApp par bhejo</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -820,7 +913,10 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     {id:"hotel",name:"Hotel QR System", type:"Booking, check-in & room service", plan:"premium", num:"H", file:"hotel/", grad:"linear-gradient(140deg,#74c0fc,#1864ab)"},
     {id:"school",name:"School Automation", type:"Admission, fees & attendance", plan:"premium", num:"S", file:"school/", grad:"linear-gradient(140deg,#63e6be,#087f5b)"},
     {id:"kitchen",name:"Kitchen Live Screen", type:"Orders live with table number", plan:"premium", num:"K", file:"kitchen/", grad:"linear-gradient(140deg,#ffd43b,#e8590c)"},
-    {id:"live", name:"Live Order Demo", type:"Cart & order animation flow", plan:"premium", num:"▶", file:"live-demo/", grad:"linear-gradient(140deg,#ff6b6b,#862e9c)"}
+    {id:"live", name:"Live Order Demo", type:"Cart & order animation flow", plan:"premium", num:"▶", file:"live-demo/", grad:"linear-gradient(140deg,#ff6b6b,#862e9c)"},
+    {id:"school1",name:"School Website 1 · Vidya Niketan", type:"Professional school website", plan:"premium", num:"S1", file:"school-1/", grad:"linear-gradient(140deg,#1b2a5e,#c9a227)"},
+    {id:"school2",name:"School Website 2 · Green Valley", type:"School + NFC student ID", plan:"premium", num:"S2", file:"school-2/", grad:"linear-gradient(140deg,#1e7a46,#0b3d24)"},
+    {id:"school3",name:"School Website 3 · Greenwood", type:"School + smart attendance", plan:"premium", num:"S3", file:"school-3/", grad:"linear-gradient(140deg,#2f9e63,#14532d)"}
   ];
   var state={cat:null,query:"",favOnly:false,favs:{},cart:{},user:null};
   var grid=document.getElementById("grid"), badge=document.getElementById("badge"),
@@ -861,6 +957,87 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     },340);
   }
   document.getElementById("viewerBack").addEventListener("click",function(){closeDemo();Penguin.hide(false);});
+
+
+  /* ---- demo features (price kabhi nahi, sirf features) ---- */
+  function demoFeatures(d){
+    if(d.id.indexOf("school")===0||d.id==="school")return["Online admission form + application number","Notice one-tap alert parents ko WhatsApp par","Smart attendance + absent alert","NFC student ID: gate entry, bus, library","Fee reminder + digital receipt","Homework, exam reminder aur results"];
+    if(d.id==="hotel")return["Room booking + online ID check-in","Room QR: food, towel, staff bulana","Live staff screen","GST invoice WhatsApp par","Owner dashboard + feedback"];
+    if(d.id==="pharmacy")return["Licence + pharmacist details","Weekly medicine stock website par","Counter QR poster","WhatsApp par order + prescription","Refill reminder + home delivery"];
+    if(d.id==="kitchen")return["Orders live kitchen screen par","Table number automatic","New order flash alert"];
+    if(d.id==="live")return["Cart + order animation flow","Table QR se order","Kitchen live screen tak order"];
+    return["Table QR menu, bina app download","Scan karke seedha order","Order kitchen screen par live","Menu aur offers kabhi bhi badlo","WhatsApp ordering + Google Map","Google par dikhne ke liye SEO"];
+  }
+  function typeFeatures(t){
+    if(t.indexOf("School")===0)return demoFeatures({id:"school1"});
+    if(t.indexOf("Hotel")===0)return demoFeatures({id:"hotel"});
+    if(t.indexOf("Pharmacy")===0)return demoFeatures({id:"pharmacy"});
+    return["Tumhare naam aur colour ke saath website","WhatsApp par seedha order / enquiry","Call, location aur timing ek tap par","Photo gallery + offers","Google Map + Google SEO","Mobile par perfect dikhegi"];
+  }
+  function esc(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  var previewSheet=document.getElementById("previewSheet"),customSheet=document.getElementById("customSheet"),pvDemo=null;
+  function showSheet(sh){[cartSheet,profileSheet,previewSheet,customSheet].forEach(function(x){x.classList.remove("show","closing");});backdrop.classList.add("show");sh.classList.add("show");}
+  function openPreview(d){
+    if(!d)return;pvDemo=d;
+    document.getElementById("pvHero").style.background=d.grad;
+    document.getElementById("pvHero").textContent=d.num;
+    document.getElementById("pvName").textContent=d.name;
+    document.getElementById("pvType").textContent=d.type+" · Features";
+    document.getElementById("pvFeatures").innerHTML=demoFeatures(d).map(function(f){return "<li>"+esc(f)+"</li>";}).join("");
+    showSheet(previewSheet);
+  }
+  document.getElementById("pvOpen").addEventListener("click",function(){if(!pvDemo)return;closeSheets();openDemo(pvDemo,null);Penguin.hide(true);});
+  document.getElementById("pvWa").addEventListener("click",function(){if(pvDemo)sendDemoWa(pvDemo);});
+  document.getElementById("pvCustom").addEventListener("click",function(){openCustom(pvDemo);});
+  function sendDemoWa(d){
+    var msg="Namaste, mujhe ye website demo pasand aaya:\n- "+d.name+"\nFeatures:\n"+demoFeatures(d).map(function(f){return "• "+f;}).join("\n")+"\nIsi type ki website chahiye.";
+    window.open("https://wa.me/917073902309?text="+encodeURIComponent(msg),"_blank","noopener");
+  }
+  var demoWaBtn=document.getElementById("demoWaBtn");
+  function showDemoWa(d){
+    document.getElementById("demoWaText").textContent="💬 "+d.name+" WhatsApp par bhejo";
+    demoWaBtn.href="https://wa.me/917073902309?text="+encodeURIComponent("Namaste, mujhe ye website demo pasand aaya:\n- "+d.name+"\nIsi type ki website chahiye.");
+    demoWaBtn.classList.add("show");
+  }
+  document.getElementById("demoWaClose").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();demoWaBtn.classList.remove("show");});
+  /* custom preview */
+  var cpColor="#ff6b35",cpColorsEl=document.getElementById("cpColors");
+  ["#ff6b35","#e1306c","#1b2a5e","#1e7a46","#7048c9","#0b7285","#111111"].forEach(function(c,i){
+    var b=document.createElement("button");b.type="button";b.style.background=c;b.setAttribute("aria-label","Colour "+c);
+    if(i===0)b.classList.add("sel");
+    b.addEventListener("click",function(){cpColor=c;[].forEach.call(cpColorsEl.children,function(x){x.classList.remove("sel");});b.classList.add("sel");});
+    cpColorsEl.appendChild(b);
+  });
+  function openCustom(d){
+    if(d){
+      var t=document.getElementById("cpType");
+      if(d.id.indexOf("school")===0||d.id==="school")t.value="School";
+      else if(d.id==="hotel")t.value="Hotel";
+      else if(d.id==="pharmacy")t.value="Pharmacy / Medical Store";
+      else t.value="Cafe / Restaurant";
+    }
+    showSheet(customSheet);
+  }
+  document.getElementById("customCta").addEventListener("click",function(){openCustom(null);});
+  document.getElementById("cpForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var name=document.getElementById("cpName").value.trim();if(!name){toast("Naam bharo pehle");return;}
+    var type=document.getElementById("cpType").value,city=document.getElementById("cpCity").value.trim(),
+        phone=document.getElementById("cpPhone").value.trim(),
+        svc=document.getElementById("cpServices").value.split(",").map(function(x){return x.trim();}).filter(Boolean);
+    document.getElementById("cpHead").style.background="linear-gradient(140deg,"+cpColor+",#111827)";
+    document.getElementById("cpPvName").textContent=name;
+    document.getElementById("cpPvSub").textContent=type+(city?" · "+city:"")+(phone?" · "+phone:"");
+    document.getElementById("cpPvFeatures").innerHTML=typeFeatures(type).map(function(f){return "<li>"+esc(f)+"</li>";}).join("");
+    document.getElementById("cpPvServices").innerHTML=(svc.length?svc:["Website","WhatsApp Order","Gallery"]).map(function(x){return "<span>"+esc(x)+"</span>";}).join("");
+    var pv=document.getElementById("cpPreview");pv.classList.add("show");pv.scrollIntoView({behavior:"smooth",block:"nearest"});
+    toast("Custom preview ready!");
+    document.getElementById("cpWa").onclick=function(){
+      var msg="Namaste, mujhe apni website ka custom preview pasand aaya:\nNaam: "+name+"\nType: "+type+(city?"\nCity: "+city:"")+(phone?"\nMobile: "+phone:"")+(svc.length?"\nServices: "+svc.join(", "):"")+"\nIsi type ki website bana do.";
+      window.open("https://wa.me/917073902309?text="+encodeURIComponent(msg),"_blank","noopener");
+    };
+  });
+  window.MK={previewById:function(id){openPreview(dishById(id));}};
 
   function visible(){
     return DISHES.filter(function(d){
@@ -964,7 +1141,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       addBtn.classList.add("added");addBtn.textContent="✓";
       setTimeout(function(){addBtn.classList.remove("added");addBtn.textContent="+";},950);
       flyToBag(addBtn,d2.grad);
-      toast(d2.name+" selected");Penguin.react("khush");
+      toast(d2.name+" selected");Penguin.dance(d2.name);showDemoWa(d2);
     }
   });
 
@@ -1077,7 +1254,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     if(active)moveDot(active.id);
   });
   function openSheet(sheet){
-    [cartSheet,profileSheet].forEach(function(sh){
+    [cartSheet,profileSheet,previewSheet,customSheet].forEach(function(sh){
       sh.classList.remove("closing");
       sh.classList.toggle("show",sh===sheet);
     });
@@ -1111,7 +1288,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       if(!state.cart[d.id])return;
       count++;
       rows.push('<div class="cart-row"><span style="width:54px;height:54px;border-radius:14px;flex:0 0 auto;background:'+d.grad+'"></span>'+
-        '<div><div class="nm">'+d.name+'</div><div class="pr">'+(d.plan==="premium"?"Premium":"Standard")+' plan · '+d.type+'</div></div>'+
+        '<div><div class="nm">'+d.name+'</div><div class="pr">'+demoFeatures(d).slice(0,3).join(" · ")+'</div></div>'+
         '<div class="qty"><button data-dec="'+d.id+'" aria-label="Remove '+d.name+'">×</button></div></div>');
     });
     cartItems.innerHTML=rows.length?rows.join(""):
@@ -1526,9 +1703,34 @@ var Penguin=(function(){
    if(msgQueue[msgQueue.length-1]===t)return;
    msgQueue.push(t);pumpMsgs();
  }
+ /* Bubble fit: chhota message single line, bada message max 2 lines.
+    Width content ke hisaab se (max-content), screen ke andar clamp,
+    zarurat pade to font thoda chhota — ek bhi word bubble/screen ke bahar nahi. */
+ function fitBubble(){
+   var sr=screen.getBoundingClientRect();
+   bubble.style.transform="";bubble.style.fontSize="12px";
+   /* pehle single line try: chhota message ek line mein */
+   bubble.style.whiteSpace="nowrap";bubble.style.maxWidth="none";
+   var maxW=Math.min(230,sr.width-16);
+   if(bubble.scrollWidth+20>maxW){
+     /* bada message: wrap, max 2 lines, font chhota karke fit */
+     bubble.style.whiteSpace="normal";bubble.style.maxWidth=maxW+"px";
+     var size=12;
+     while(size>9&&bubble.scrollHeight>size*1.3*2+15){size-=0.5;bubble.style.fontSize=size+"px";}
+   }else{
+     bubble.style.maxWidth=maxW+"px";
+   }
+   /* bubble screen ke bahar kabhi nahi: shift karke andar lao */
+   var br=bubble.getBoundingClientRect(),shift=0;
+   if(br.left<sr.left+6)shift=(sr.left+6)-br.left;
+   else if(br.right>sr.right-6)shift=(sr.right-6)-br.right;
+   if(shift)bubble.style.transform="translateX("+shift+"px)";
+   var wr=wrap.getBoundingClientRect();
+   bubble.style.top=(wr.top-sr.top<8?(8-(wr.top-sr.top)):-6)+"px";
+ }
  function pumpMsgs(){
    if(msgShowing||!msgQueue.length)return;
-   msgShowing=true;bubble.textContent=msgQueue.shift();
+   msgShowing=true;bubble.textContent=msgQueue.shift();fitBubble();
    clearTimeout(msgTimer);
    msgTimer=setTimeout(function(){msgShowing=false;pumpMsgs();},MSG_MS);
  }
@@ -1565,6 +1767,7 @@ var Penguin=(function(){
    wrap.style.right="auto";wrap.style.bottom="auto";
    var sr=screen.getBoundingClientRect();
    wrap.classList.toggle("bubble-left",c.x+wrap.offsetWidth/2<sr.width/2);
+   fitBubble();
    if(save){try{localStorage.setItem("menukartPenguinPos",JSON.stringify(c));}catch(e){}}
    return c;
  }
@@ -1616,7 +1819,7 @@ var Penguin=(function(){
  function nearIsland(){
    var ir=island.getBoundingClientRect(),wr=wrap.getBoundingClientRect();
    var cx=wr.left+wr.width/2,cy=wr.top+wr.height/2;
-   return cy<ir.bottom+72&&cx>ir.left-72&&cx<ir.right+72;
+   return ir.width>0&&cy<ir.bottom+72&&cx>ir.left-72&&cx<ir.right+72;
  }
  function enterIsland(){
    var sr=screen.getBoundingClientRect(),wr=wrap.getBoundingClientRect(),ir=island.getBoundingClientRect();
@@ -1698,6 +1901,7 @@ var Penguin=(function(){
    wrap.style.left=x+"px";wrap.style.top=Math.max(56,Math.min(y,sr.height-wrap.offsetHeight))+"px";
    wrap.style.right="auto";wrap.style.bottom="auto";
    wrap.classList.toggle("bubble-left",side==="left");
+   fitBubble();
    say("Corner mein chhup gaya! Tap karo, bahar aa jaunga!");
  }
  function unpeek(){
@@ -1762,10 +1966,19 @@ var Penguin=(function(){
    if(Math.abs(dx)+Math.abs(dy)>6){drag.moved=true;clearTimeout(longTimer);}
    if(drag.moved&&!sleeping){applyPos(drag.ox+dx,drag.oy+dy,false);
      var near=nearIsland();island.classList.toggle("near",near);
-     if(near)say("Chhodo, island mein chhup jaunga!");}
+     if(near)say("Chhodo, island mein chhup jaunga!");
+    var card=cardUnderPenguin();
+    document.querySelectorAll(".card.drop-target").forEach(function(c){if(c!==card)c.classList.remove("drop-target");});
+    if(card&&!card.classList.contains("drop-target")){card.classList.add("drop-target");say("Chhodo, preview khol dunga!");}}
    e.preventDefault();
  });
- function endDrag(e){
+ function cardUnderPenguin(){
+    var wr=wrap.getBoundingClientRect(),cx=wr.left+wr.width/2,cy=wr.top+wr.height/2;
+    var els=document.elementsFromPoint(cx,cy);
+    for(var i=0;i<els.length;i++){var c=els[i].closest&&els[i].closest("[data-open]");if(c)return c;}
+    return null;
+  }
+  function endDrag(e){
    pointers.delete(e.pointerId);
    clearTimeout(longTimer);
    if(pinch){
@@ -1786,6 +1999,9 @@ var Penguin=(function(){
    if(wasMoved&&!sleeping){
      if(nearIsland()){enterIsland();return;}
      island.classList.remove("near");
+    var dropCard=cardUnderPenguin();
+    document.querySelectorAll(".card.drop-target").forEach(function(c){c.classList.remove("drop-target");});
+    if(dropCard&&window.MK){applyPos(wr.left-sr.left,wr.top-sr.top,true);say("Ye raha preview!");window.MK.previewById(dropCard.getAttribute("data-open"));return;}
      /* swipe slide: tez horizontal flick */
      if(dt<380&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){
        slideSwipe(dx>0?1:-1,wr.top-sr.top);return;
@@ -1845,7 +2061,18 @@ var Penguin=(function(){
    },560);
    anim.onfinish=function(){busy=false;state="idle";setImg("idle");cb&&cb();};
  }
- return{react:react,attack:attack,hide:function(h){wrap.classList.toggle("hide",!!h||inIsland);}};
+ function dance(name){
+   if(inIsland)return;
+   if(sleeping)wakeUp();if(peeking)unpeek();
+   state="khush";setImg("khush");say("Ye wala best hai!");
+   wrap.animate([
+     {transform:"translateY(0) rotate(0deg)"},{transform:"translateY(-26px) rotate(-8deg)"},
+     {transform:"translateY(0) rotate(8deg)"},{transform:"translateY(-20px) rotate(-8deg)"},
+     {transform:"translateY(0) rotate(0deg)"}],{duration:1100,easing:"ease-in-out",iterations:2});
+   clearTimeout(reactTimer);
+   reactTimer=setTimeout(function(){state="idle";setImg("idle");},10000);
+ }
+ return{react:react,dance:dance,attack:attack,hide:function(h){wrap.classList.toggle("hide",!!h||inIsland);}};
 })();
 
 </script>
@@ -1881,7 +2108,7 @@ var Penguin=(function(){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.0.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.1.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";

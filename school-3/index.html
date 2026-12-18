@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenwood Public School — Jhunjhunu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17202b;background:#f7f8fa}
+header{background:#0f5132;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:18px}header small{display:block;opacity:.85;font-weight:600}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;margin-left:14px}
+.hero{background:linear-gradient(140deg,#0f5132,#f59e0b);color:#fff;padding:44px 20px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:32px;line-height:1.15}.hero p{margin:0 auto 18px;max-width:560px;font-weight:600;opacity:.95}
+.btn{display:inline-block;background:#fff;color:#0f5132;font-weight:800;padding:13px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.wa{background:#25d366;color:#06351a}
+main{max-width:920px;margin:auto;padding:22px 16px 40px}
+section{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px rgba(20,30,50,.07)}
+h2{margin:0 0 12px;color:#0f5132;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:#f2f5f9;border-radius:14px;padding:14px;font-weight:700;font-size:14px;line-height:1.45}
+.card span{font-size:22px;display:block;margin-bottom:6px}
+label{display:grid;gap:5px;font-size:13px;font-weight:700;color:#5b6b7c;margin-bottom:10px}
+input,select{padding:12px;border:1.5px solid #dbe2ea;border-radius:12px;font:600 15px system-ui;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:10px 14px;border-radius:999px;background:#eef2f7;font-weight:800;cursor:pointer;border:0;font-size:14px}
+.chip.on{background:#0f5132;color:#fff}
+.idcard{max-width:340px;margin:auto;background:linear-gradient(140deg,#0f5132,#f59e0b);color:#fff;border-radius:20px;padding:20px;text-align:center}
+.idcard .ava{width:74px;height:74px;border-radius:50%;background:#fff;color:#0f5132;display:grid;place-items:center;font-size:30px;font-weight:900;margin:0 auto 10px}
+.log{background:#e7f7ee;border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px;margin-top:12px;display:none;line-height:1.6}
+footer{background:#0f5132;color:#fff;text-align:center;padding:22px;font-weight:600;font-size:14px;line-height:1.7}
+footer a{color:#fff}
+@media(max-width:640px){nav{display:none}.hero h1{font-size:26px}}
+</style></head><body>
+<header><div><b>Greenwood Public School</b><small>Jhunjhunu · Est. 1998</small></div>
+<nav><a href="#about">About</a><a href="#academics">Academics</a><a href="#admission">Admission</a><a href="#notice">Notice</a><a href="#contact">Contact</a></nav></header>
+<div class="hero"><h1>Greenwood Public School</h1><p>Admissions Open · Smart Attendance for Parents</p>
+<a class="btn" href="#admission">Apply for Admission</a>
+<a class="btn wa" href="https://wa.me/917073902309?text=Namaste%2C%20mujhe%20school%20website%20demo%20pasand%20aaya" target="_blank" rel="noopener">WhatsApp Enquiry</a></div>
+<main>
+<section id="about"><h2>About & Principal's Message</h2>
+<p style="line-height:1.7;font-weight:500">Welcome to Greenwood Public School, Jhunjhunu. We focus on strong academics, discipline, sports and values — with smart technology so parents always stay connected with their child's progress.</p>
+<p style="line-height:1.7;font-weight:500"><b>Principal:</b> "Every child can shine with the right guidance, regular attendance and parent support."</p></section>
+
+<section id="academics"><h2>Academics</h2><div class="grid">
+<div class="card"><span>🧸</span>Nursery – KG<br>Play-based learning</div>
+<div class="card"><span>📚</span>Class I – V<br>Strong foundation</div>
+<div class="card"><span>🔬</span>Class VI – X<br>Science, Maths, English focus</div>
+<div class="card"><span>🎓</span>Class XI – XII<br>Science / Commerce / Arts</div>
+<div class="card"><span>💻</span>Smart Classes<br>Computer & science labs</div>
+<div class="card"><span>🏏</span>Sports & Activities<br>Cricket, yoga, art, music</div>
+</div></section>
+
+<section id="admission"><h2>Online Admission</h2>
+<form id="admForm">
+<label>Student name<input id="sName" required placeholder="Student ka naam"></label>
+<label>Class<select id="sClass"><option>Nursery</option><option>Class I</option><option>Class V</option><option>Class IX</option><option>Class XI</option></select></label>
+<label>Parent mobile (WhatsApp)<input id="sPhone" inputmode="tel" placeholder="10 digit number"></label>
+<button class="btn" style="background:#0f5132;color:#fff" type="submit">Submit Admission Form</button>
+</form>
+<div class="log" id="admLog"></div>
+<p style="font-weight:600;color:#5b6b7c;line-height:1.6">Documents: birth certificate, Aadhaar copy, previous report card, 2 photos. Form bharte hi application number milega aur details WhatsApp par jayengi.</p></section>
+
+<section><h2>Smart Attendance</h2>
+<p style="font-weight:600;line-height:1.6">Teacher attendance mark kare, absent student ke parent ko turant WhatsApp alert jaye.</p>
+<div class="row" id="attRow"></div>
+<button class="btn wa" id="attBtn" style="margin-top:14px" type="button">Absent Alert WhatsApp Par Bhejo</button>
+<div class="log" id="attLog"></div></section>
+
+<section id="notice"><h2>Notice Board · One-Tap Alert</h2>
+<div class="grid">
+<div class="card">📢 PTM — Sunday, 10 AM</div><div class="card">🏖️ Holiday notice — festival break</div>
+<div class="card">🚌 Bus route timing update</div><div class="card">💳 Fee reminder — this month</div></div>
+<p style="font-weight:600;line-height:1.6">Ek tap mein ready notice sab parents ko WhatsApp par:</p>
+<div class="row">
+<button class="chip notice" data-n="PTM Sunday 10 AM hai. Sab parents samay par aayein.">PTM Alert</button>
+<button class="chip notice" data-n="Kal school ki chhutti hai.">Holiday Alert</button>
+<button class="chip notice" data-n="Bus aaj 15 minute late chalegi.">Bus Delay</button>
+<button class="chip notice" data-n="Is mahine ki fees jama kar dein, digital receipt WhatsApp par milegi.">Fee Reminder</button>
+</div><div class="log" id="noticeLog"></div></section>
+
+<section><h2>NFC Student ID Card</h2>
+<p style="font-weight:600;line-height:1.6">Student ID par NFC lagao — gate entry, bus boarding, library aur exit par tap karte hi parent ko WhatsApp alert. Attendance bhi automatic.</p>
+<div class="idcard"><div class="ava">A</div><b>Aarav Sharma</b><br>Class VIII · Roll 12<br><small>Greenwood Public School</small><br><br>📶 NFC Smart ID</div>
+<div class="row" style="justify-content:center;margin-top:16px">
+<button class="chip nfc" data-n="Gate Entry">Tap: Gate Entry</button>
+<button class="chip nfc" data-n="Bus Boarding">Tap: Bus Boarding</button>
+<button class="chip nfc" data-n="Library">Tap: Library</button>
+<button class="chip nfc" data-n="School Exit">Tap: School Exit</button>
+</div><div class="log" id="nfcLog"></div></section>
+
+<section><h2>Facilities, Fees & Results</h2><div class="grid">
+<div class="card"><span>🚌</span>GPS bus tracking</div><div class="card"><span>📖</span>Library</div>
+<div class="card"><span>🧪</span>Science lab</div><div class="card"><span>💳</span>Online fees + digital receipt</div>
+<div class="card"><span>📝</span>Homework & exam reminders</div><div class="card"><span>🏆</span>Subject-wise results on WhatsApp</div>
+</div></section>
+
+<section id="contact"><h2>Contact</h2>
+<p style="font-weight:600;line-height:1.8">Greenwood Public School, Jhunjhunu, Rajasthan<br>For further inquiry, contact Aryan Saini: +91 7073902309</p>
+<a class="btn wa" href="https://wa.me/917073902309" target="_blank" rel="noopener">WhatsApp Karo</a></section>
+</main>
+<footer>Greenwood Public School · Jhunjhunu<br>Sample demo website by MenuKart Solutions — naam, photo aur details real school ke hisaab se badal sakte hain.</footer>
+<script>
+var WA="https://wa.me/917073902309?text=";
+document.getElementById("admForm").addEventListener("submit",function(e){e.preventDefault();
+ var n=document.getElementById("sName").value.trim(),c=document.getElementById("sClass").value,p=document.getElementById("sPhone").value.trim();
+ var app="ADM"+Math.floor(1000+Math.random()*9000);
+ var log=document.getElementById("admLog");log.style.display="block";
+ log.innerHTML="✅ Admission form mil gaya!<br>Application Number: <b>"+app+"</b><br>"+n+" · "+c;
+ window.open(WA+encodeURIComponent("Namaste, admission enquiry:\nStudent: "+n+"\nClass: "+c+"\nMobile: "+p+"\nApplication: "+app),"_blank");});
+var students=["Aarav","Diya","Kabir","Meera","Rohan"],absent={};
+var row=document.getElementById("attRow");
+students.forEach(function(n){var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=n+" ✓ Present";
+ b.onclick=function(){absent[n]=!absent[n];b.classList.toggle("on",absent[n]);b.textContent=n+(absent[n]?" ✗ Absent":" ✓ Present");};row.appendChild(b);});
+document.getElementById("attBtn").onclick=function(){
+ var list=students.filter(function(n){return absent[n];});
+ var log=document.getElementById("attLog");log.style.display="block";
+ log.textContent=list.length?("Absent alert ready: "+list.join(", ")+" ke parents ko WhatsApp jayega."):"Sab present hain, koi alert nahi.";
+ if(list.length)window.open(WA+encodeURIComponent("Absent Alert: "+list.join(", ")+" aaj school nahi aaye."),"_blank");};
+document.querySelectorAll(".notice").forEach(function(b){b.onclick=function(){
+ var log=document.getElementById("noticeLog");log.style.display="block";log.textContent="📢 "+b.dataset.n;
+ window.open(WA+encodeURIComponent(b.dataset.n),"_blank");};});
+document.querySelectorAll(".nfc").forEach(function(b){b.onclick=function(){
+ var t=new Date().toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+ var log=document.getElementById("nfcLog");log.style.display="block";
+ log.innerHTML="📶 NFC Tap: <b>"+b.dataset.n+"</b> · "+t+"<br>Parent ko WhatsApp alert gaya: Aarav — "+b.dataset.n;};});
+</script></body></html>
