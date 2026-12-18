@@ -3,7 +3,8 @@
 //
 // Rules implemented here:
 // - No self-registration, no OTP. Only an admin can create IDs.
-// - Admin creates an ID with username (unique) + mobile number + password.
+// - Admin creates an ID with username (unique, required) + password;
+//   mobile number is optional (unique when present, null when absent).
 // - Login takes ONE identifier field (username OR mobile number) + password.
 // - Max 2 admins total. First 2 admins are seeded once, only when the users
 //   table is empty, from environment secrets (see admin-backend/README.md).
@@ -114,6 +115,14 @@ function normalizePhone(raw) {
   if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
   if (!/^\d{10}$/.test(digits)) return null;
   return digits;
+}
+
+// Optional phone: khali/missing -> null (theek hai), diya gaya lekin galat
+// format -> undefined (error). Phone ho to unique, na ho to null save hota hai.
+function normalizeOptionalPhone(raw) {
+  if (raw === undefined || raw === null || String(raw).trim() === "") return null;
+  const phone = normalizePhone(raw);
+  return phone === null ? undefined : phone;
 }
 
 // Username: 3-30 chars, letters/digits/dot/underscore/hyphen.
@@ -227,7 +236,7 @@ function ensureSchema(db) {
         `CREATE TABLE IF NOT EXISTS users (
           id TEXT PRIMARY KEY,
           username TEXT NOT NULL,
-          phone TEXT NOT NULL UNIQUE,
+          phone TEXT UNIQUE,
           name TEXT NOT NULL DEFAULT '',
           password_hash TEXT NOT NULL,
           password_salt TEXT NOT NULL,
@@ -259,6 +268,44 @@ function ensureSchema(db) {
       for (const sql of statements) {
         await db.prepare(sql).run();
       }
+      // Migration: purani table me phone NOT NULL tha. Phone ab optional hai,
+      // isliye aisi table ko nullable phone ke saath dobara banao (data rakho).
+      const tableRow = await db
+        .prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'")
+        .first();
+      if (tableRow && /phone\s+TEXT\s+NOT\s+NULL/i.test(tableRow.sql || "")) {
+        const rebuild = [
+          `CREATE TABLE users_new (
+            id TEXT PRIMARY KEY,
+            username TEXT NOT NULL,
+            phone TEXT UNIQUE,
+            name TEXT NOT NULL DEFAULT '',
+            password_hash TEXT NOT NULL,
+            password_salt TEXT NOT NULL,
+            password_iterations INTEGER NOT NULL,
+            role TEXT NOT NULL DEFAULT 'user',
+            permissions TEXT NOT NULL DEFAULT '[]',
+            disabled INTEGER NOT NULL DEFAULT 0,
+            failed_attempts INTEGER NOT NULL DEFAULT 0,
+            created_by TEXT,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL
+          )`,
+          `INSERT INTO users_new (id, username, phone, name, password_hash,
+             password_salt, password_iterations, role, permissions, disabled,
+             failed_attempts, created_by, created_at, updated_at)
+           SELECT id, username, phone, name, password_hash, password_salt,
+             password_iterations, role, permissions, disabled,
+             failed_attempts, created_by, created_at, updated_at FROM users`,
+          `DROP TABLE users`,
+          `ALTER TABLE users_new RENAME TO users`,
+          `CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_lower
+             ON users (lower(username))`,
+        ];
+        for (const sql of rebuild) {
+          await db.prepare(sql).run();
+        }
+      }
     })().catch((err) => {
       schemaReady = null; // agli request par dobara try ho
       throw err;
@@ -277,19 +324,23 @@ async function bootstrapAdminsIfNeeded(env) {
   const seeds = [
     {
       username: normalizeUsername(env.ADMIN1_USERNAME || ""),
-      phone: normalizePhone(env.ADMIN1_PHONE || ""),
+      phone: normalizeOptionalPhone(env.ADMIN1_PHONE || ""),
       password: env.ADMIN1_PASSWORD || "",
     },
     {
       username: normalizeUsername(env.ADMIN2_USERNAME || ""),
-      phone: normalizePhone(env.ADMIN2_PHONE || ""),
+      phone: normalizeOptionalPhone(env.ADMIN2_PHONE || ""),
       password: env.ADMIN2_PASSWORD || "",
     },
   ];
 
+  // Username + password dono admin ke liye zaroori; phone optional hai
+  // (dusre admin ka phone nahi hoga, sirf username kaafi hai).
   const secretsOk =
-    seeds.every((s) => s.username && s.phone && s.password.length > 0) &&
-    seeds[0].phone !== seeds[1].phone &&
+    seeds.every(
+      (s) => s.username && s.phone !== undefined && s.password.length > 0
+    ) &&
+    !(seeds[0].phone && seeds[1].phone && seeds[0].phone === seeds[1].phone) &&
     seeds[0].username.toLowerCase() !== seeds[1].username.toLowerCase();
 
   if (!secretsOk) {
@@ -706,9 +757,9 @@ async function handleAdminCreateUser(request, env) {
     return errorResponse(request, 400, "BAD_JSON", "Request sahi format me nahi hai.");
   }
 
-  // Admin ID banate time username + mobile number + password teeno set hote hain.
+  // Admin ID banate time username + password zaroori; mobile number optional.
   const username = normalizeUsername(body.username || "");
-  const phone = normalizePhone(body.phone || "");
+  const phone = normalizeOptionalPhone(body.phone);
   const password = typeof body.password === "string" ? body.password : "";
   const name = typeof body.name === "string" ? body.name.trim().slice(0, 80) : "";
 
@@ -720,12 +771,12 @@ async function handleAdminCreateUser(request, env) {
       "Username 3-30 character ka rakho (letters, number, dot, underscore, hyphen). Sirf number wala username nahi chalega."
     );
   }
-  if (!phone) {
+  if (phone === undefined) {
     return errorResponse(
       request,
       400,
       "BAD_PHONE",
-      "Sahi 10 digit ka mobile number daalo."
+      "Mobile number diya hai to sahi 10 digit ka daalo, ya khali chhod do."
     );
   }
   if (password.length < MIN_PASSWORD_LENGTH) {
@@ -761,11 +812,15 @@ async function handleAdminCreateUser(request, env) {
     );
   }
 
-  const duplicate = await env.DB.prepare(
-    "SELECT id FROM users WHERE phone = ? OR lower(username) = ?"
-  )
-    .bind(phone, username.toLowerCase())
-    .first();
+  const duplicate = phone
+    ? await env.DB.prepare(
+        "SELECT id FROM users WHERE phone = ? OR lower(username) = ?"
+      )
+        .bind(phone, username.toLowerCase())
+        .first()
+    : await env.DB.prepare("SELECT id FROM users WHERE lower(username) = ?")
+        .bind(username.toLowerCase())
+        .first();
   if (duplicate) {
     return errorResponse(
       request,
@@ -849,17 +904,20 @@ async function handleAdminPatchUser(request, env, targetId) {
   }
 
   if (body.phone !== undefined) {
-    const phone = normalizePhone(body.phone || "");
-    if (!phone) {
-      return errorResponse(request, 400, "BAD_PHONE", "Sahi 10 digit ka mobile number daalo.");
+    // Phone optional hai: null/khali bhejne se number hat jata hai.
+    const phone = normalizeOptionalPhone(body.phone);
+    if (phone === undefined) {
+      return errorResponse(request, 400, "BAD_PHONE", "Mobile number diya hai to sahi 10 digit ka daalo, ya khali chhod do.");
     }
-    const duplicate = await env.DB.prepare(
-      "SELECT id FROM users WHERE phone = ? AND id != ?"
-    )
-      .bind(phone, targetId)
-      .first();
-    if (duplicate) {
-      return errorResponse(request, 409, "ALREADY_EXISTS", "Ye mobile number pehle se kisi aur ID par hai.");
+    if (phone) {
+      const duplicate = await env.DB.prepare(
+        "SELECT id FROM users WHERE phone = ? AND id != ?"
+      )
+        .bind(phone, targetId)
+        .first();
+      if (duplicate) {
+        return errorResponse(request, 409, "ALREADY_EXISTS", "Ye mobile number pehle se kisi aur ID par hai.");
+      }
     }
     updates.push("phone = ?");
     values.push(phone);
@@ -1039,7 +1097,7 @@ export async function onRequest(context) {
         request,
         503,
         "BACKEND_NOT_SETUP",
-        "Backend setup baki hai: pehle 2 admin ke 6 secrets (ADMIN1_USERNAME, ADMIN1_PHONE, ADMIN1_PASSWORD, ADMIN2_USERNAME, ADMIN2_PHONE, ADMIN2_PASSWORD) Cloudflare Pages me set karke dobara deploy karo. Steps: menukart-app/admin-backend/README.md"
+        "Backend setup baki hai: pehle 2 admin ke 5 secrets (ADMIN1_USERNAME, ADMIN1_PHONE, ADMIN1_PASSWORD, ADMIN2_USERNAME, ADMIN2_PASSWORD; ADMIN2_PHONE optional hai) Cloudflare Pages me set karke dobara deploy karo. Steps: menukart-app/admin-backend/README.md"
       );
     }
 

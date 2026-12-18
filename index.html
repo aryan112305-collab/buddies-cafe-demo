@@ -934,7 +934,7 @@ html[data-view="desktop"] .site-top{left:118px}
             <form id="adminAddForm" novalidate>
               <input id="auName" type="text" placeholder="Bande ka naam" aria-label="Bande ka naam">
               <input id="auUsername" type="text" placeholder="Username (login ke liye)" autocomplete="off" aria-label="Username">
-              <input id="auPhone" type="tel" inputmode="tel" placeholder="Mobile number (login ke liye)" aria-label="Mobile number">
+              <input id="auPhone" type="tel" inputmode="tel" placeholder="Mobile number (optional, login ke liye)" aria-label="Mobile number">
               <div class="field-row" style="margin-bottom:10px">
                 <input id="auPass" type="text" placeholder="Password set karo" autocomplete="off" aria-label="Password" style="margin:0">
                 <button type="button" class="mini-btn" id="auGenBtn" style="flex:0 0 auto">Generate</button>
@@ -6006,7 +6006,7 @@ var EXTRA=[
 ["Naya password","New password","नया पासवर्ड"],["Naya password set karo","Set new password","नया पासवर्ड सेट करें"],
 ["Admin — logo ko add karo","Admin — add people","एडमिन — लोगों को जोड़ें"],
 ["Bande ka naam","Person's name","व्यक्ति का नाम"],["Username (login ke liye)","Username (for login)","यूज़रनेम (लॉगिन के लिए)"],
-["Mobile number (login ke liye)","Mobile number (for login)","मोबाइल नंबर (लॉगिन के लिए)"],
+["Mobile number (optional, login ke liye)","Mobile number (optional, for login)","मोबाइल नंबर (वैकल्पिक, लॉगिन के लिए)"],
 ["Password set karo","Set password","पासवर्ड सेट करें"],["ID banao aur add karo","Create ID and add","आईडी बनाएं और जोड़ें"],
 ["Demo dekhna","View demos","डेमो देखना"],["Custom Preview","Custom Preview","कस्टम प्रीव्यू"],
 ["WhatsApp bhejna","Send on WhatsApp","व्हाट्सएप भेजना"],["Admin (max 2)","Admin (max 2)","एडमिन (अधिकतम 2)"],
@@ -6242,9 +6242,9 @@ function applyPerms(){
 function showLogged(){
   var name=me?(me.name||me.username||me.phone):"";
   $("profileName").textContent="Hello, "+name;
-  $("profileSub").textContent=(me&&hasPerm("admin_panel")?"Admin":"Logged in")+" · "+(me?((me.username?"@"+me.username+" · ":"")+me.phone):"");
+  $("profileSub").textContent=(me&&hasPerm("admin_panel")?"Admin":"Logged in")+(me&&me.username?" · @"+me.username:"")+(me&&me.phone?" · "+me.phone:"");
   $("loggedName").textContent="Logged in as "+name;
-  $("loggedSub").textContent=me?("Username: "+(me.username||"—")+" · Number: "+me.phone):"";
+  $("loggedSub").textContent=me?("Username: "+(me.username||"—")+(me.phone?" · Number: "+me.phone:"")):"";
   $("loginCard").style.display="none";
   $("loggedCard").classList.add("show");
   $("avatarBtn").classList.add("online");
@@ -6311,7 +6311,7 @@ function loadAdminUsers(){
     var users=j.users||[];
     box.innerHTML="<h3 style='margin:0 0 10px;font-size:15px'>Add kiye hue log ("+users.length+")</h3>"+
     users.map(function(u){
-      return '<div class="admin-user"><div><b>'+esc17(u.name||u.username)+'</b><small>@'+esc17(u.username)+" · "+esc17(u.phone)+(u.disabled?" · BAND":"")+"</small>"+
+      return '<div class="admin-user"><div><b>'+esc17(u.name||u.username)+'</b><small>@'+esc17(u.username)+(u.phone?" · "+esc17(u.phone):"")+(u.disabled?" · BAND":"")+"</small>"+
       '<div class="perm-grid" style="margin:8px 0 0">'+PERMS.map(function(p){
         return '<label><input type="checkbox" data-perm-user="'+u.id+'" value="'+p[0]+'"'+
           ((u.permissions||[]).indexOf(p[0])>=0?" checked":"")+"> "+p[1]+"</label>";
@@ -6354,8 +6354,8 @@ if(aaf)aaf.addEventListener("submit",function(e){
   var perms=[].slice.call(document.querySelectorAll("#auPerms input:checked")).map(function(x){return x.value;});
   var body={name:$("auName").value.trim(),username:$("auUsername").value.trim(),
     phone:$("auPhone").value.trim(),password:$("auPass").value,permissions:perms};
-  if(!body.username||!body.phone||body.password.length<6){
-    toast17("Username, number aur kam se kam 6 akshar ka password zaroori hai");return;
+  if(!body.username||body.password.length<8){
+    toast17("Username aur kam se kam 8 akshar ka password zaroori hai, number optional hai");return;
   }
   api("/admin/users",{method:"POST",body:body})
   .then(function(){
@@ -6413,7 +6413,7 @@ if(token){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.7.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.8.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
