@@ -384,7 +384,7 @@ try{
   #dragPreview .dp-bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#111827;color:#fff;font:700 12.5px system-ui;white-space:nowrap;overflow:hidden}
   #dragPreview .dp-bar i{width:8px;height:8px;border-radius:50%;background:#25d366;flex:0 0 auto}
   #dragPreview .dp-frame-wrap{position:relative;height:calc(100% - 34px);overflow:hidden;background:#fff}
-  #dragPreview iframe{position:absolute;left:0;top:0;width:390px;height:640px;border:0;transform-origin:0 0;background:#fff;pointer-events:none}
+  #dragPreview img.dp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;background:#fff;pointer-events:none}
   #dragPreview .dp-loading{position:absolute;inset:0;display:grid;place-items:center;background:#f4f6f9;color:#5b6b7c;font:700 13px system-ui;z-index:2;transition:opacity .25s}
   #dragPreview .dp-loading.hide{opacity:0;pointer-events:none}
   #dragPreview .dp-loading .ring{width:36px;height:36px;border-radius:50%;border:4px solid #dbe4ec;border-top-color:#ff6b35;animation:spin .7s linear infinite;margin:0 auto 10px}
@@ -539,13 +539,13 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   .bizcat.active{background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff}
   .tab-custom .wand{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff6b35,#e1306c);box-shadow:0 10px 22px -8px rgba(225,48,108,.8);transition:transform .25s cubic-bezier(.22,1.5,.36,1)}
   .tab-custom.active .wand{transform:scale(1.12) rotate(-8deg)}
-  .preview .thumb{position:absolute;left:0;top:0;width:390px;height:600px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+  .preview .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none;background:#fff}
   .preview .num{z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.45)}
   .pick-list{display:grid;gap:10px;margin-top:6px}
   .pick-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;background:var(--bg);border-radius:18px;transition:transform .18s,background .3s}
   .pick-item:active{transform:scale(.97)}
   .pick-thumb{position:relative;flex:0 0 auto;width:86px;height:64px;border-radius:13px;overflow:hidden;background:#fff}
-  .pick-thumb iframe{position:absolute;left:0;top:0;width:390px;height:600px;border:0;transform-origin:0 0;transform:scale(.2205);pointer-events:none;background:#fff}
+  .pick-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
   .pick-item b{display:block;font-size:14.5px;line-height:1.3}
   .pick-item small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
   .pick-item .go{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800}
@@ -635,7 +635,7 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   html[data-theme="dark"] #updatePopup{background:rgba(10,8,14,.62)}
   #updatePopup.show{display:flex}
   .upd-wrap{position:relative;width:min(380px,100%);margin-top:74px}
-  .upd-penguin{position:absolute;left:50%;top:-118px;transform:translateX(-62%);width:132px;height:140px;object-fit:contain;z-index:2;filter:drop-shadow(0 10px 14px rgba(74,52,66,.25))}
+  .upd-penguin{position:absolute;left:50%;top:-132px;transform:translateX(-62%);width:124px;height:156px;object-fit:contain;object-position:bottom center;z-index:2;filter:drop-shadow(0 10px 14px rgba(74,52,66,.25))}
   .upd-bubble{position:absolute;left:calc(50% + 34px);top:-104px;z-index:3;background:#17171c;color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;padding:11px 14px;border-radius:16px;max-width:172px;box-shadow:0 12px 24px -10px rgba(20,16,28,.55)}
   .upd-bubble::after{content:"";position:absolute;left:16px;bottom:-7px;border:8px solid transparent;border-top-color:#17171c;border-bottom:0}
   .upd-card{position:relative;background:var(--surface);border-radius:30px;padding:34px 24px 18px;text-align:center;box-shadow:0 24px 54px -18px rgba(20,16,28,.4)}
@@ -803,7 +803,7 @@ html[data-view="desktop"] .site-top{left:118px}
     </nav>
 
     <div id="dynIsland" aria-label="Dynamic island, double tap karke penguin wapas lao"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""><span class="cam"></span></div><div id="islandHint" aria-hidden="true">double tap to wake me up</div>
-    <div id="dragPreview" aria-hidden="true"><div class="dp-bar"><i></i><span id="dragPreviewTitle">Live preview</span></div><div class="dp-frame-wrap"><div class="dp-loading" id="dragPreviewLoading"><div><div class="ring"></div>Live preview load ho raha hai…</div></div><iframe id="dragPreviewFrame" title="Demo live preview" tabindex="-1"></iframe></div></div>
+    <div id="dragPreview" aria-hidden="true"><div class="dp-bar"><i></i><span id="dragPreviewTitle">Preview</span></div><div class="dp-frame-wrap"><img class="dp-photo" id="dragPreviewPhoto" alt=""></div></div>
     <div id="penguinWrap" aria-label="MenuKart penguin, drag karke kahin bhi rakho"><div id="penguinBubble">Hi buddy!</div><img id="penguinImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="MenuKart penguin" draggable="false"></div><div id="dhadam">DHADAM!</div><div class="backdrop" id="backdrop"></div>
 
     <!-- cart sheet -->
@@ -1120,7 +1120,6 @@ html[data-view="desktop"] .site-top{left:118px}
   </div>
 </main>
 
-<script src="three.min.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1190,7 +1189,7 @@ html[data-view="desktop"] .site-top{left:118px}
     viewerSub.textContent=(demo.plan==="premium"?"Premium":"Standard")+" · "+demo.type;
     viewerLoading.classList.remove("hide");
     viewer.classList.remove("closing");viewer.classList.add("show");
-    viewerCustom=null;viewerRetried=false;thumbSuspended=true;
+    viewerCustom=null;viewerRetried=false;
     document.getElementById("viewerWa").classList.remove("show");
     viewerFrame.removeAttribute("srcdoc");
     viewerFrame.title=demo.name+" demo";
@@ -1199,7 +1198,7 @@ html[data-view="desktop"] .site-top{left:118px}
   }
   function closeDemo(){
     if(!viewerOpen)return;
-    viewerOpen=false;thumbSuspended=false;pumpThumbs();
+    viewerOpen=false;
     viewer.classList.remove("show");viewer.classList.add("closing");
     setTimeout(function(){
       viewer.classList.remove("closing");
@@ -1472,7 +1471,7 @@ html[data-view="desktop"] .site-top{left:118px}
       list.innerHTML='<button class="pick-item" type="button" data-pick=""><span class="pick-thumb" style="background:linear-gradient(140deg,#17365d,#0e7490)"></span><span><b>MenuKart Custom Website</b><small>'+esc(det.type)+' ke liye khaas bani website</small></span><span class="go">›</span></button>';
     }else{
       list.innerHTML=opts.map(function(d){
-        return '<button class="pick-item" type="button" data-pick="'+d.id+'"><span class="pick-thumb"><iframe data-src="'+d.file+'" tabindex="-1" aria-hidden="true" title=""></iframe></span><span><b>'+esc(d.name)+'</b><small>'+esc(d.type)+'</small></span><span class="go">›</span></button>';
+        return '<button class="pick-item" type="button" data-pick="'+d.id+'"><span class="pick-thumb"><img data-thumb="thumbs/'+d.id+'.jpg" loading="lazy" decoding="async" alt=""></span><span><b>'+esc(d.name)+'</b><small>'+esc(d.type)+'</small></span><span class="go">›</span></button>';
       }).join("");
       observeThumbs(list);
     }
@@ -1490,31 +1489,18 @@ html[data-view="desktop"] .site-top{left:118px}
     document.getElementById("cpPick").style.display="none";
     document.getElementById("cpForm").style.display="";
   });
-  /* penguin drag live preview */
-  var dragPreview=document.getElementById("dragPreview"),dragPreviewFrame=document.getElementById("dragPreviewFrame"),dpId=null;
-  var dpLoading=document.getElementById("dragPreviewLoading");
-  dragPreviewFrame.addEventListener("load",function(){
-    if(dpId&&dragPreviewFrame.getAttribute("src"))dpLoading.classList.add("hide");
-  });
-  function fitDragPreview(){
-    var w=dragPreview.clientWidth||272;
-    dragPreviewFrame.style.transform="scale("+(w/390)+")";
-  }
+  /* penguin drag preview: sirf andar ki photo, live load nahi (lag fix) */
+  var dragPreview=document.getElementById("dragPreview"),dragPreviewPhoto=document.getElementById("dragPreviewPhoto"),dpId=null;
   function sheetOpen(){return !!document.querySelector(".sheet.show,.viewer.show");}
   function showDragPreview(id){
     if(sheetOpen()){hideDragPreview();return;}
     var d=dishById(id);if(!d)return;
     if(dpId!==id){dpId=id;document.getElementById("dragPreviewTitle").textContent="👀 "+d.name;
-      dpLoading.classList.remove("hide");dragPreviewFrame.src=d.file;}
-    /* preview load ko pehle raasta do: peeche ke thumb load rok do,
-       warna khali dabba der tak dikhta tha */
-    thumbSuspended=true;
-    fitDragPreview();dragPreview.classList.add("show");
+      dragPreviewPhoto.setAttribute("data-thumb","thumbs/"+d.id+".jpg");}
+    dragPreview.classList.add("show");
   }
   function hideDragPreview(){
-    if(!dragPreview.classList.contains("show"))return;
     dragPreview.classList.remove("show");
-    if(!viewerOpen){thumbSuspended=false;pumpThumbs();}
   }
   window.MK={previewById:function(id){openPreview(dishById(id));},showDragPreview:showDragPreview,hideDragPreview:hideDragPreview};
 
@@ -1531,7 +1517,7 @@ html[data-view="desktop"] .site-top{left:118px}
     /* favourite demo hamesha upar pin; baaki order waisa hi (recent wala nahi) */
   }
 
-  var lastRenderKey="",loadedThumbs={};
+  var lastRenderKey="";
   function render(animate){
     var list=visible();
     var key=list.map(function(d){return d.id;}).join(",");
@@ -1566,53 +1552,16 @@ html[data-view="desktop"] .site-top{left:118px}
       return '<article class="card'+enter+'"'+delay+' data-open="'+d.id+'" role="link" tabindex="0" aria-label="Open '+d.name+' demo">'+
         (d.isNew?'<span class="new-badge">NEW</span>':"")+
         '<button class="heart'+fav+'" data-fav="'+d.id+'" aria-label="Save '+d.name+'" aria-pressed="'+!!state.favs[d.id]+'">'+heartSvg()+'</button>'+
-        '<div class="preview" style="background:'+d.grad+'"><iframe class="thumb" data-src="'+d.file+'"'+(loadedThumbs[d.file]?' src="'+d.file+'"':"")+' tabindex="-1" aria-hidden="true" title=""></iframe><span class="num" aria-hidden="true">'+d.num+'</span></div>'+
+        '<div class="preview" style="background:'+d.grad+'"><img class="thumb" data-thumb="thumbs/'+d.id+'.jpg" loading="lazy" decoding="async" alt=""><span class="num" aria-hidden="true">'+d.num+'</span></div>'+
         '<h3>'+d.name+'</h3><p class="type">'+d.type+'</p>'+
         '<div class="card-foot"><span class="plan-pill'+(d.plan==="premium"?" premium":"")+'">'+planName+'</span>'+
                 '<button class="add" data-add="'+d.id+'" aria-label="Select '+d.name+'">+</button></div></article>';
     }).join("");
     observeThumbs(grid);
   }
-  /* thumb iframes ek-ek karke (max 2 ek saath) load hon — saare ek saath
-     load karne se phone WebView me photo gayab/glitch hota tha */
-  var thumbQueue=[],thumbActive=0,thumbSuspended=false;
-  function pumpThumbs(){
-    while(!thumbSuspended&&thumbActive<2&&thumbQueue.length){
-      var f=thumbQueue.shift();
-      if(!f.isConnected||f.getAttribute("src"))continue;
-      thumbActive++;
-      var w=f.parentElement.clientWidth||165;
-      f.style.transform="scale("+(w/390)+")";
-      var done=false;
-      var finish=function(ok){
-        if(done)return;done=true;thumbActive--;
-        if(ok)loadedThumbs[f.getAttribute("data-src")]=true;
-        pumpThumbs();
-      };
-      f.addEventListener("load",function(){finish(true);},{once:true});
-      f.addEventListener("error",function(){finish(false);},{once:true});
-      setTimeout(function(){finish(!!f.getAttribute("src"));},8000);
-      f.src=f.getAttribute("data-src");
-    }
-  }
-  function queueThumb(f){
-    if(f.getAttribute("src")||f.dataset.queued)return;
-    f.dataset.queued="1";thumbQueue.push(f);pumpThumbs();
-  }
-  var thumbIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      thumbIO.unobserve(e.target);queueThumb(e.target);
-    });
-  },{root:document.getElementById("scroll"),rootMargin:"160px"}):null;
-  function observeThumbs(root){
-    root.querySelectorAll("iframe[data-src]").forEach(function(f){
-      var w=f.parentElement.clientWidth||165;
-      f.style.transform="scale("+(w/390)+")";
-      if(f.getAttribute("src"))return;
-      if(thumbIO)thumbIO.observe(f);else queueThumb(f);
-    });
-  }
+  /* card par sirf taiyaar photo hai — live thumb iframe hata diye (lag fix),
+     isliye thumb load queue ki zaroorat nahi */
+  function observeThumbs(root){}
   function renderSkeleton(){
     var s='<div class="skel"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>';
     grid.innerHTML=s+s+s+s;
@@ -1757,7 +1706,7 @@ html[data-view="desktop"] .site-top{left:118px}
   function restartBanner(){
     clearInterval(bannerTimer);
     if(reducedMotionEarly)return;
-    bannerTimer=setInterval(function(){goSlide(slideIdx+1);},3600);
+    bannerTimer=setInterval(function(){if(document.hidden||document.querySelector(".viewer.show,.sheet.show"))return;goSlide(slideIdx+1);},3600);
   }
   goSlide(0);restartBanner();
   var swipeX=null;
@@ -1787,12 +1736,11 @@ html[data-view="desktop"] .site-top{left:118px}
     var zv=document.getElementById("zoomVal");
     if(zv)zv.textContent=Math.round(deskZoom*100)+"%";
   }
-  function setZoom(z){
-    deskZoom=Math.max(1,Math.min(1.75,Math.round(z*4)/4));
-    try{localStorage.setItem("menukartZoom",String(deskZoom));}catch(e){}
+  function setZoom(z,smooth){
+    deskZoom=Math.max(1,Math.min(1.75,smooth?z:Math.round(z*4)/4));
+    if(!smooth){try{localStorage.setItem("menukartZoom",String(deskZoom));}catch(e){}}
     fitDesktopScale();
-    setTimeout(function(){document.querySelectorAll(".preview .thumb").forEach(function(f){
-      var w=f.parentElement.clientWidth;if(w)f.style.transform="scale("+(w/390)+")";});},60);
+    
   }
   var zoomInBtn=document.getElementById("zoomIn"),zoomOutBtn=document.getElementById("zoomOut");
   if(zoomInBtn)zoomInBtn.addEventListener("click",function(){setZoom(deskZoom+0.25);});
@@ -1817,10 +1765,10 @@ html[data-view="desktop"] .site-top{left:118px}
       if(pts.size===2&&pinchD>0){
         var a=[...pts.values()];
         var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
-        setZoom(pinchZ*d/pinchD);
+        setZoom(pinchZ*d/pinchD,true);
       }
     });
-    var end=function(e){pts.delete(e.pointerId);if(pts.size<2)pinchD=0;};
+    var end=function(e){pts.delete(e.pointerId);if(pts.size<2&&pinchD>0){pinchD=0;setZoom(deskZoom);}};
     scr.addEventListener("pointerup",end);
     scr.addEventListener("pointercancel",end);
   })();
@@ -1839,7 +1787,6 @@ html[data-view="desktop"] .site-top{left:118px}
     if(save){try{localStorage.setItem("menukartView",v);}catch(e){}}
     fitDesktopScale();
     requestAnimationFrame(function(){
-      document.querySelectorAll(".preview .thumb").forEach(function(f){var w=f.parentElement.clientWidth;if(w)f.style.transform="scale("+(w/390)+")";});
       requestAnimationFrame(function(){document.documentElement.classList.remove("view-switching");});
     });
   }
@@ -1971,8 +1918,10 @@ html[data-view="desktop"] .site-top{left:118px}
   }
 
   /* ----- the 3D scene: horizontal bansuri tied with two ropes ----- */
-  var H3=(function(){
-    if(!window.THREE)return null;
+  var H3=null;
+  function initH3(){
+    if(H3||!window.THREE)return;
+    H3=(function(){
     var renderer;
     try{
       renderer=new THREE.WebGLRenderer({canvas:fluteCanvas,alpha:true,antialias:true});
@@ -2121,8 +2070,17 @@ html[data-view="desktop"] .site-top{left:118px}
       show:function(){fluteCanvas.classList.add("on");},
       hide:function(){fluteCanvas.classList.remove("on");}
     };
-  })();
-  var Y_HIDDEN=H3?H3.Y_HIDDEN:4.56,Y_25=H3?H3.Y_25:1.98;
+    })();
+    if(H3){Y_HIDDEN=H3.Y_HIDDEN;Y_25=H3.Y_25;lastPose.y=Y_HIDDEN;}
+  }
+  /* three.min.js (846KB) app khulte hi parse karna lag ki ek wajah tha —
+     ab khaali samay me peeche se load hoga, pehla pull usse pehle aaye to
+     refresh bina bansuri ke bhi chalega */
+  setTimeout(function(){
+    var sc=document.createElement("script");sc.src="three.min.js";
+    sc.onload=initH3;document.head.appendChild(sc);
+  },3500);
+  var Y_HIDDEN=4.56,Y_25=1.98;
 
   /* ----- choreography: pull = website down + bansuri down to 25%;
      release = the two ropes pull the bansuri (and website) back up ----- */
@@ -6656,6 +6614,25 @@ if(token){
 </script>
 <script>
 (function(){
+  /* card/drag photo: thumbs/<id>.b64 -> data URI (sirf photo, live nahi) */
+  var cache={};
+  function loadThumb(img){
+    var src=img.getAttribute("data-thumb")||img.getAttribute("src")||"";
+    var m=src.match(/^thumbs\/([a-z0-9]+)\.jpg$/);if(!m)return;
+    var id=m[1];
+    if(cache[id]){img.src=cache[id];return;}
+    img.removeAttribute("data-thumb");
+    fetch("thumbs/"+id+".b64").then(function(r){return r.text();}).then(function(b64){
+      cache[id]="data:image/jpeg;base64,"+b64.trim();img.src=cache[id];
+    }).catch(function(){});
+  }
+  function scan(){document.querySelectorAll('img[data-thumb^="thumbs/"]').forEach(loadThumb);}
+  new MutationObserver(scan).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["data-thumb","src"]});
+  scan();
+})();
+</script>
+<script>
+(function(){
   ["idle","khush","naraz","chakkar"].forEach(function(kind){
     fetch("app/penguin-"+kind+".b64").then(function(r){return r.text();}).then(function(b64){
       var uri="data:image/webp;base64,"+b64.trim();
@@ -6673,7 +6650,7 @@ if(token){
 <script>
 (function(){
   var btn=document.getElementById("downloadApp"),txt=document.getElementById("downloadAppText");
-  var CHUNKS=24;
+  var CHUNKS=25;
   btn.addEventListener("click",async function(){
     btn.disabled=true;txt.textContent="Downloading… 0%";
     try{
@@ -6687,7 +6664,7 @@ if(token){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.0.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.1.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
