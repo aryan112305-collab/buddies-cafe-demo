@@ -630,14 +630,22 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   .gate-err{display:none;color:#d93a2b;font-size:13px;font-weight:700;margin:0 0 11px;line-height:1.45}
   .gate-err.show{display:block}
   html.is-app #guestBtn{display:none}
-  /* app update popup: sirf app me, website par kabhi nahi */
-  #updatePopup{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(10,8,14,.55)}
+  /* app update popup: sirf app me, card ke upar penguin + kaala bubble */
+  #updatePopup{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(255,244,236,.72);backdrop-filter:blur(6px)}
+  html[data-theme="dark"] #updatePopup{background:rgba(10,8,14,.62)}
   #updatePopup.show{display:flex}
-  .upd-card{width:min(380px,100%);background:var(--surface);border-radius:28px;padding:28px 22px 20px;text-align:center;box-shadow:0 24px 54px -18px rgba(20,16,28,.5)}
-  .upd-card .upd-badge{display:inline-block;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;font-weight:800;font-size:12px;letter-spacing:.6px;padding:6px 14px;border-radius:999px;margin-bottom:12px}
-  .upd-card h2{margin:0 0 6px;font-size:24px;letter-spacing:-.4px}
-  .upd-card p{margin:0 0 20px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.55}
-  .upd-card .upd-later{display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;background:var(--surface2);color:var(--ink);font-weight:800;font-size:15px}
+  .upd-wrap{position:relative;width:min(380px,100%);margin-top:74px}
+  .upd-penguin{position:absolute;left:50%;top:-118px;transform:translateX(-62%);width:132px;height:140px;object-fit:contain;z-index:2;filter:drop-shadow(0 10px 14px rgba(74,52,66,.25))}
+  .upd-bubble{position:absolute;left:calc(50% + 34px);top:-104px;z-index:3;background:#17171c;color:#fff;font-weight:700;font-size:13.5px;line-height:1.4;padding:11px 14px;border-radius:16px;max-width:172px;box-shadow:0 12px 24px -10px rgba(20,16,28,.55)}
+  .upd-bubble::after{content:"";position:absolute;left:16px;bottom:-7px;border:8px solid transparent;border-top-color:#17171c;border-bottom:0}
+  .upd-card{position:relative;background:var(--surface);border-radius:30px;padding:34px 24px 18px;text-align:center;box-shadow:0 24px 54px -18px rgba(20,16,28,.4)}
+  .upd-card .upd-badge{display:inline-flex;align-items:center;gap:6px;background:#fff1e6;color:#ff6b35;font-weight:800;font-size:12px;letter-spacing:.8px;padding:7px 16px;border-radius:999px;margin-bottom:14px}
+  html[data-theme="dark"] .upd-card .upd-badge{background:#3a2a22}
+  .upd-card h2{margin:0 0 8px;font-size:29px;line-height:1.18;letter-spacing:-.5px}
+  .upd-card p{margin:0 0 22px;font-size:15px;color:var(--muted);font-weight:600}
+  .upd-now{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border:0;border-radius:999px;background:linear-gradient(180deg,#ff8a3d,#ff6b1a);color:#fff;font:800 17px 'Inter',sans-serif;box-shadow:0 14px 28px -10px rgba(255,107,53,.8);cursor:pointer}
+  .upd-now:active{transform:scale(.98)}
+  .upd-later{display:block;width:100%;margin-top:8px;padding:13px;border:0;background:none;color:var(--muted);font:700 15px 'Inter',sans-serif;cursor:pointer}
   html.view-switching *,html.view-switching *::before,html.view-switching *::after{animation:none!important;transition:none!important}
   /* desktop zoom controls */
   #zoomCtl{position:absolute;right:14px;bottom:96px;z-index:66;display:none;align-items:center;gap:2px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 12px 28px var(--shadow);color:var(--ink)}
@@ -1096,12 +1104,16 @@ html[data-view="desktop"] .site-top{left:118px}
       </div>
     </section>
     <section id="updatePopup" aria-label="App update">
-      <div class="upd-card">
-        <span class="upd-badge">UPDATE</span>
-        <h2>Naya update aa gaya hai</h2>
-        <p id="updText">MenuKart Solutions ka naya version taiyaar hai.</p>
-        <button class="order-btn" id="updNowBtn" type="button"><span>Abhi update karo</span></button>
-        <button class="upd-later" id="updLaterBtn" type="button">Baad me</button>
+      <div class="upd-wrap">
+        <img class="upd-penguin" id="updPenguin" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="MenuKart penguin">
+        <div class="upd-bubble">Buddy, update aa gaya hai, jaldi se kar lo!</div>
+        <div class="upd-card">
+          <span class="upd-badge">&#8595; UPDATE</span>
+          <h2>New update is available</h2>
+          <p id="updText">A new version is ready</p>
+          <button class="upd-now" id="updNowBtn" type="button"><span>&#8595;</span><span>Update now</span></button>
+          <button class="upd-later" id="updLaterBtn" type="button">Later</button>
+        </div>
       </div>
     </section>
     <div class="toast" id="toast" role="status"></div>
@@ -6618,7 +6630,7 @@ if(token){
     if(dismissed||!pending)return;
     if(document.documentElement.classList.contains("app-gate"))return; /* login ke baad dikhega */
     var pop=$("updatePopup");if(!pop)return;
-    $("updText").textContent="MenuKart Solutions version "+pending+" taiyaar hai. Abhi update kar lo, sabse naya wala chalega.";
+    $("updText").textContent="Version "+pending+" is ready";
     pop.classList.add("show");
   }
   var later=$("updLaterBtn"),now=$("updNowBtn");
@@ -6650,7 +6662,7 @@ if(token){
       window.PENGUIN_SRC[kind]=uri;
       if(kind==="idle"){
         document.getElementById("penguinImg").src=uri;
-        var gp=document.getElementById("gatePenguin");if(gp)gp.src=uri;
+        var gp=document.getElementById("gatePenguin");if(gp)gp.src=uri;var up=document.getElementById("updPenguin");if(up)up.src=uri;
         document.querySelector("#dynIsland img").src=uri;
       }
       var i=new Image();i.src=uri;
@@ -6675,7 +6687,7 @@ if(token){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v2.1.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.0.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
