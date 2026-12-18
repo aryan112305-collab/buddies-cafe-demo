@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<script>try{var _v=localStorage.getItem("menukartView");document.documentElement.setAttribute("data-view",(_v==="desktop"||_v==="mobile")?_v:(window.innerWidth>=900?"desktop":"mobile"));}catch(e){document.documentElement.setAttribute("data-view",window.innerWidth>=900?"desktop":"mobile");}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <meta name="description" content="MenuKart Solutions, Jhunjhunu — cafe, hotel, school aur har business ke liye website, QR menu aur mobile app. Demos dekho, app download karo. For further inquiry, contact Aryan Saini: +91 7073902309" />
 <meta property="og:title" content="MenuKart Solutions — Jhunjhunu" />
@@ -533,14 +534,19 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   .pick-item b{display:block;font-size:14.5px;line-height:1.3}
   .pick-item small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
   .pick-item .go{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800}
-  @media (min-width:900px){
-    .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-    .content{padding:0 30px 30px}
-    .banner{min-height:170px}
-    .tabbar{width:min(620px,92%);margin:0 auto 14px;border-radius:26px}
-    .sheet{left:0;right:0;margin-inline:auto;max-width:660px}
-    .preview{height:150px}
-  }
+  /* Desktop/Mobile view option (profile se select, app+website dono) */
+  .view-toggle{display:flex;gap:6px;background:var(--surface2);border-radius:999px;padding:5px;margin-top:10px}
+  .view-toggle button{flex:1;height:46px;border-radius:999px;font-size:15px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s,color .25s,transform .18s}
+  .view-toggle button:active{transform:scale(.96)}
+  .view-toggle button.active{background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;box-shadow:0 8px 18px -6px rgba(225,48,108,.7)}
+  .view-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:9px 2px 0;line-height:1.45}
+  html[data-view="desktop"] .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  html[data-view="desktop"] .content{padding:0 30px 30px}
+  html[data-view="desktop"] .banner{min-height:170px}
+  html[data-view="desktop"] .tabbar{width:min(620px,92%);margin:0 auto 14px;border-radius:26px}
+  html[data-view="desktop"] .sheet{left:0;right:0;margin-inline:auto;max-width:660px}
+  html[data-view="desktop"] .preview{height:150px}
+  html[data-view="desktop"] .bizcats{flex-wrap:wrap;overflow:visible}
 </style>
 
 <style id="website-frame">
@@ -573,16 +579,15 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
 #dynIsland.has-avatar img{opacity:1;transform:scale(1)}
 @keyframes islandPulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 3px rgba(255,107,53,.45),0 6px 18px rgba(0,0,0,.3)}}
 
-@media (min-width:900px){
-.site-top{width:min(1180px,96vw)}
-.phone{width:min(1180px,96vw);height:min(820px,calc(100dvh - 132px));min-height:min(560px,calc(100dvh - 132px));border:10px solid #141419;border-radius:26px;outline:none;padding:0;box-shadow:0 42px 84px -20px rgba(84,42,58,.5),0 18px 0 -6px #23232b,0 26px 34px -12px rgba(0,0,0,.45)}
-.phone::before{content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#2c2c38;box-shadow:inset 0 0 2px #565670;right:auto}
-.phone::after{content:"";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:46%;height:14px;border-radius:4px 4px 16px 16px;background:linear-gradient(#3a3a46,#1b1b22);right:auto;top:auto}
-.screen{border-radius:16px}
-#dynIsland{display:none!important}
-.stage{height:18px!important}
-.ptr{top:18px!important}
-}
+html[data-view="desktop"] .site-top{width:min(1180px,96vw)}
+html[data-view="desktop"] .phone{width:min(1180px,96vw);height:min(820px,calc(100dvh - 132px));min-height:min(480px,calc(100dvh - 132px));border:10px solid #141419;border-radius:26px;outline:none;padding:0;box-shadow:0 42px 84px -20px rgba(84,42,58,.5),0 18px 0 -6px #23232b,0 26px 34px -12px rgba(0,0,0,.45)}
+html[data-view="desktop"] .phone::before{content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#2c2c38;box-shadow:inset 0 0 2px #565670;right:auto}
+html[data-view="desktop"] .phone::after{content:"";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:46%;height:14px;border-radius:4px 4px 16px 16px;background:linear-gradient(#3a3a46,#1b1b22);right:auto;top:auto}
+html[data-view="desktop"] .screen{border-radius:16px;width:1180px;height:calc((100dvh - 132px)/var(--dscale,1));max-height:820px;transform:scale(var(--dscale,1));transform-origin:0 0}
+html[data-view="desktop"] #dynIsland{display:none!important}
+html[data-view="desktop"] .stage{height:18px!important}
+html[data-view="desktop"] .ptr{top:18px!important}
+html[data-view="mobile"] .phone{width:min(402px,96vw)}
 @media (max-width:480px){.site-top .brand{font-size:17px}#downloadApp{padding:11px 13px;font-size:13px}}
 </style>
 </head>
@@ -853,6 +858,24 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
           </span>
           <div><b id="loggedName">Logged in</b><small>Saved demos &amp; offers unlocked</small></div>
           <button id="logoutBtn" type="button">Logout</button>
+        </div>
+
+        <div class="p-sec p-anim">
+          <h3>View — Mobile / Desktop</h3>
+          <div class="view-toggle" role="group" aria-label="Mobile ya Desktop view chuno">
+            <button type="button" id="viewMobileBtn" aria-pressed="false">📱 Mobile</button>
+            <button type="button" id="viewDesktopBtn" aria-pressed="false">💻 Desktop</button>
+          </div>
+          <p class="view-note">Mobile = phone frame · Desktop = laptop frame, chauda layout. Choice yaad rahegi.</p>
+        </div>
+
+        <div class="p-sec p-anim">
+          <h3>Day / Night mode</h3>
+          <div class="view-toggle" role="group" aria-label="Day ya Night mode chuno">
+            <button type="button" id="themeDayBtn" aria-pressed="false">☀️ Day</button>
+            <button type="button" id="themeNightBtn" aria-pressed="false">🌙 Night</button>
+          </div>
+          <p class="view-note">Day = light mode · Night = dark mode. Choice yaad rahegi.</p>
         </div>
 
         <div class="p-sec p-anim">
@@ -1510,13 +1533,40 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
   document.getElementById("locationBtn").addEventListener("click",function(){toast("MenuKart Solutions · Jhunjhunu, Rajasthan");});
 
   /* day / dark mode */
+  /* Mobile/Desktop view option */
+  var viewMobileBtn=document.getElementById("viewMobileBtn"),viewDesktopBtn=document.getElementById("viewDesktopBtn");
+  function fitDesktopScale(){
+    var phone=document.querySelector(".phone");
+    if(document.documentElement.getAttribute("data-view")==="desktop"&&phone){
+      var w=Math.min(1180,window.innerWidth*.96)-20;
+      document.documentElement.style.setProperty("--dscale",String(Math.min(1,w/1180)));
+    }
+  }
+  function setView(v,save){
+    document.documentElement.setAttribute("data-view",v);
+    if(viewMobileBtn){viewMobileBtn.classList.toggle("active",v==="mobile");viewMobileBtn.setAttribute("aria-pressed",v==="mobile"?"true":"false");}
+    if(viewDesktopBtn){viewDesktopBtn.classList.toggle("active",v==="desktop");viewDesktopBtn.setAttribute("aria-pressed",v==="desktop"?"true":"false");}
+    if(save){try{localStorage.setItem("menukartView",v);}catch(e){}}
+    fitDesktopScale();
+    setTimeout(function(){document.querySelectorAll(".preview .thumb").forEach(function(f){var w=f.parentElement.clientWidth;if(w)f.style.transform="scale("+(w/390)+")";});},60);
+  }
+  if(viewMobileBtn)viewMobileBtn.addEventListener("click",function(){setView("mobile",true);});
+  if(viewDesktopBtn)viewDesktopBtn.addEventListener("click",function(){setView("desktop",true);});
+  window.addEventListener("resize",fitDesktopScale);
+  setView(document.documentElement.getAttribute("data-view")==="desktop"?"desktop":"mobile",false);
   var themeBtn=document.getElementById("themeBtn");
+  var themeDayBtn=document.getElementById("themeDayBtn"),themeNightBtn=document.getElementById("themeNightBtn");
   function setTheme(t,announce){
     document.documentElement.setAttribute("data-theme",t);
     themeBtn.setAttribute("aria-label",t==="dark"?"Switch to day mode":"Switch to dark mode");
-    if(announce)toast(t==="dark"?"Dark mode on":"Day mode on");
+    if(themeDayBtn){themeDayBtn.classList.toggle("active",t==="light");themeDayBtn.setAttribute("aria-pressed",t==="light"?"true":"false");}
+    if(themeNightBtn){themeNightBtn.classList.toggle("active",t==="dark");themeNightBtn.setAttribute("aria-pressed",t==="dark"?"true":"false");}
+    if(announce){try{localStorage.setItem("menukartTheme",t);}catch(e){}toast(t==="dark"?"Night mode on":"Day mode on");}
   }
-  setTheme(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",false);
+  var _savedTheme=null;try{_savedTheme=localStorage.getItem("menukartTheme");}catch(e){}
+  setTheme((_savedTheme==="dark"||_savedTheme==="light")?_savedTheme:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),false);
+  if(themeDayBtn)themeDayBtn.addEventListener("click",function(){setTheme("light",true);});
+  if(themeNightBtn)themeNightBtn.addEventListener("click",function(){setTheme("dark",true);});
   themeBtn.addEventListener("click",function(){
     var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
     themeBtn.classList.remove("flip");void themeBtn.offsetWidth;themeBtn.classList.add("flip");
@@ -2402,7 +2452,7 @@ var Penguin=(function(){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.5.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.6.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
