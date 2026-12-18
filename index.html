@@ -1089,51 +1089,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     "<section><h2>Features</h2><ul>"+feats.map(function(f){return "<li>"+esc(f)+"</li>";}).join("")+"</ul></section>"+
     (rows.length?"<section><h2>Jaankari</h2>"+rows.map(function(r){return "<p><b>"+esc(r[0])+":</b> "+esc(r[1])+"</p>";}).join("")+"</section>":"")+
     (phoneDigits?'<section><div class="btns"><a class="call" href="tel:+91'+phoneDigits+'">Call karo</a><a class="wa" href="https://wa.me/91'+phoneDigits+'">WhatsApp karo</a></div></section>':"")+
-    "</main><footer>"+esc(det.name||det.type)+(det.city?" · "+esc(det.city):"")+"<br>Website by MenuKart Solutions</footer><script>
-(function(){
-  ["idle","khush","naraz","chakkar"].forEach(function(kind){
-    fetch("app/penguin-"+kind+".b64").then(function(r){return r.text();}).then(function(b64){
-      var uri="data:image/webp;base64,"+b64.trim();
-      window.PENGUIN_SRC[kind]=uri;
-      if(kind==="idle"){
-        document.getElementById("penguinImg").src=uri;
-        document.querySelector("#dynIsland img").src=uri;
-      }
-      var i=new Image();i.src=uri;
-    }).catch(function(){});
-  });
-})();
-</script>
-<script>
-(function(){
-  var btn=document.getElementById("downloadApp"),txt=document.getElementById("downloadAppText");
-  var CHUNKS=22;
-  btn.addEventListener("click",async function(){
-    btn.disabled=true;txt.textContent="Downloading… 0%";
-    try{
-      var parts=[];
-      for(var i=1;i<=CHUNKS;i++){
-        var r=await fetch("app/apk-"+i+".b64");
-        if(!r.ok)throw new Error("chunk "+i);
-        parts.push(await r.text());
-        txt.textContent="Downloading… "+Math.round(i/CHUNKS*100)+"%";
-      }
-      var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
-      for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
-      var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.2.apk";
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(url);},4000);
-      txt.textContent="Download App";
-    }catch(e){
-      txt.textContent="Download App";
-      window.open("https://wa.me/917073902309?text="+encodeURIComponent("Namaste, mujhe MenuKart Solutions app chahiye"),"_blank");
-    }
-    btn.disabled=false;
-  });
-})();
-</script>
-</body></html>";
+    "</main><footer>"+esc(det.name||det.type)+(det.city?" · "+esc(det.city):"")+"<br>Website by MenuKart Solutions</footer></body></html>";
   }
   function openCustomSite(det){
     var base=baseDemoFor(det.type);
@@ -2225,6 +2181,50 @@ var Penguin=(function(){
  return{react:react,dance:dance,attack:attack,hide:function(h){wrap.classList.toggle("hide",!!h||inIsland);}};
 })();
 
+</script>
+<script>
+(function(){
+  ["idle","khush","naraz","chakkar"].forEach(function(kind){
+    fetch("app/penguin-"+kind+".b64").then(function(r){return r.text();}).then(function(b64){
+      var uri="data:image/webp;base64,"+b64.trim();
+      window.PENGUIN_SRC[kind]=uri;
+      if(kind==="idle"){
+        document.getElementById("penguinImg").src=uri;
+        document.querySelector("#dynIsland img").src=uri;
+      }
+      var i=new Image();i.src=uri;
+    }).catch(function(){});
+  });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById("downloadApp"),txt=document.getElementById("downloadAppText");
+  var CHUNKS=22;
+  btn.addEventListener("click",async function(){
+    btn.disabled=true;txt.textContent="Downloading… 0%";
+    try{
+      var parts=[];
+      for(var i=1;i<=CHUNKS;i++){
+        var r=await fetch("app/apk-"+i+".b64");
+        if(!r.ok)throw new Error("chunk "+i);
+        parts.push(await r.text());
+        txt.textContent="Downloading… "+Math.round(i/CHUNKS*100)+"%";
+      }
+      var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
+      for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+      var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.2.apk";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url);},4000);
+      txt.textContent="Download App";
+    }catch(e){
+      txt.textContent="Download App";
+      window.open("https://wa.me/917073902309?text="+encodeURIComponent("Namaste, mujhe MenuKart Solutions app chahiye"),"_blank");
+    }
+    btn.disabled=false;
+  });
+})();
 </script>
 </body>
 </html>
