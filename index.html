@@ -2200,7 +2200,7 @@ var Penguin=(function(){
 <script>
 (function(){
   var btn=document.getElementById("downloadApp"),txt=document.getElementById("downloadAppText");
-  var CHUNKS=22;
+  var CHUNKS=24;
   btn.addEventListener("click",async function(){
     btn.disabled=true;txt.textContent="Downloading… 0%";
     try{
@@ -2214,7 +2214,7 @@ var Penguin=(function(){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.2.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.3.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
