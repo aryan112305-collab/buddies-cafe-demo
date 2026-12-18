@@ -940,10 +940,10 @@ html[data-view="desktop"] .site-top{left:118px}
                 <button type="button" class="mini-btn" id="auGenBtn" style="flex:0 0 auto">Generate</button>
               </div>
               <div class="perm-grid" id="auPerms">
-                <label><input type="checkbox" value="view" checked> Demo dekhna</label>
-                <label><input type="checkbox" value="custom" checked> Custom Preview</label>
-                <label><input type="checkbox" value="whatsapp" checked> WhatsApp bhejna</label>
-                <label><input type="checkbox" value="admin"> Admin (max 2)</label>
+                <label><input type="checkbox" value="view_demos" checked> Demo dekhna</label>
+                <label><input type="checkbox" value="custom_preview" checked> Custom Preview</label>
+                <label><input type="checkbox" value="send_whatsapp" checked> WhatsApp bhejna</label>
+                <label><input type="checkbox" value="admin_panel"> Admin (max 2)</label>
               </div>
               <button class="order-btn" type="submit">ID banao aur add karo</button>
             </form>
@@ -6215,7 +6215,7 @@ function api(path,opts){
   .then(function(r){
     return r.text().then(function(t){
       var j=null;try{j=JSON.parse(t);}catch(e){}
-      if(!r.ok)throw new Error((j&&(j.error||j.message))||("Server error "+r.status));
+      if(!r.ok)throw new Error((j&&(j.message||j.error))||("Server error "+r.status));
       return j;
     });
   }).catch(function(e){
@@ -6227,14 +6227,14 @@ function api(path,opts){
 function hasPerm(p){return !me||!me.permissions||me.permissions.indexOf(p)>=0;}
 function applyPerms(){
   var custom=$("tabCustom");
-  if(custom)custom.classList.toggle("perm-off",!!me&&!hasPerm("custom"));
+  if(custom)custom.classList.toggle("perm-off",!!me&&!hasPerm("custom_preview"));
   ["demoWaBtn","pvWa","viewerWa"].forEach(function(id){
-    var el=$(id);if(el)el.style.display=(me&&!hasPerm("whatsapp"))?"none":"";
+    var el=$(id);if(el)el.style.display=(me&&!hasPerm("send_whatsapp"))?"none":"";
   });
   document.querySelectorAll(".banner-wa").forEach(function(el){
-    el.style.display=(me&&!hasPerm("whatsapp"))?"none":"";
+    el.style.display=(me&&!hasPerm("send_whatsapp"))?"none":"";
   });
-  var isAdmin=!!(me&&hasPerm("admin"));
+  var isAdmin=!!(me&&hasPerm("admin_panel"));
   if($("adminSec"))$("adminSec").style.display=isAdmin?"":"none";
   if($("changePassSec"))$("changePassSec").style.display=me?"":"none";
   if(isAdmin)loadAdminUsers();
@@ -6242,7 +6242,7 @@ function applyPerms(){
 function showLogged(){
   var name=me?(me.name||me.username||me.phone):"";
   $("profileName").textContent="Hello, "+name;
-  $("profileSub").textContent=(me&&hasPerm("admin")?"Admin":"Logged in")+" · "+(me?((me.username?"@"+me.username+" · ":"")+me.phone):"");
+  $("profileSub").textContent=(me&&hasPerm("admin_panel")?"Admin":"Logged in")+" · "+(me?((me.username?"@"+me.username+" · ":"")+me.phone):"");
   $("loggedName").textContent="Logged in as "+name;
   $("loggedSub").textContent=me?("Username: "+(me.username||"—")+" · Number: "+me.phone):"";
   $("loginCard").style.display="none";
@@ -6304,7 +6304,7 @@ if(cpf)cpf.addEventListener("submit",function(e){
   .catch(function(err){toast17(err.message);});
 });
 function esc17(x){return String(x||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-var PERMS=[["view","Demo"],["custom","Custom"],["whatsapp","WhatsApp"],["admin","Admin"]];
+var PERMS=[["view_demos","Demo"],["custom_preview","Custom"],["send_whatsapp","WhatsApp"],["admin_panel","Admin"]];
 function loadAdminUsers(){
   var box=$("adminUsers");if(!box)return;
   api("/admin/users").then(function(j){
@@ -6361,7 +6361,7 @@ if(aaf)aaf.addEventListener("submit",function(e){
   .then(function(){
     toast17("ID ban gayi: @"+body.username);
     aaf.reset();
-    document.querySelectorAll("#auPerms input").forEach(function(x){x.checked=x.value!=="admin";});
+    document.querySelectorAll("#auPerms input").forEach(function(x){x.checked=x.value!=="admin_panel";});
     loadAdminUsers();
   })
   .catch(function(err){toast17(err.message);});
@@ -6369,7 +6369,7 @@ if(aaf)aaf.addEventListener("submit",function(e){
 /* Custom tab permission gate */
 var tabCustom=$("tabCustom");
 if(tabCustom)tabCustom.addEventListener("click",function(e){
-  if(me&&!hasPerm("custom")){
+  if(me&&!hasPerm("custom_preview")){
     e.stopImmediatePropagation();e.preventDefault();
     toast17("Tumhe Custom Preview ki permission nahi hai");
   }
