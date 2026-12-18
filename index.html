@@ -630,6 +630,14 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   .gate-err{display:none;color:#d93a2b;font-size:13px;font-weight:700;margin:0 0 11px;line-height:1.45}
   .gate-err.show{display:block}
   html.is-app #guestBtn{display:none}
+  /* app update popup: sirf app me, website par kabhi nahi */
+  #updatePopup{position:absolute;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(10,8,14,.55)}
+  #updatePopup.show{display:flex}
+  .upd-card{width:min(380px,100%);background:var(--surface);border-radius:28px;padding:28px 22px 20px;text-align:center;box-shadow:0 24px 54px -18px rgba(20,16,28,.5)}
+  .upd-card .upd-badge{display:inline-block;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;font-weight:800;font-size:12px;letter-spacing:.6px;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+  .upd-card h2{margin:0 0 6px;font-size:24px;letter-spacing:-.4px}
+  .upd-card p{margin:0 0 20px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.55}
+  .upd-card .upd-later{display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;background:var(--surface2);color:var(--ink);font-weight:800;font-size:15px}
   html.view-switching *,html.view-switching *::before,html.view-switching *::after{animation:none!important;transition:none!important}
   /* desktop zoom controls */
   #zoomCtl{position:absolute;right:14px;bottom:96px;z-index:66;display:none;align-items:center;gap:2px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 12px 28px var(--shadow);color:var(--ink)}
@@ -1085,6 +1093,15 @@ html[data-view="desktop"] .site-top{left:118px}
           <p class="gate-err" id="gateErr" role="alert"></p>
           <button class="order-btn" id="gateLoginBtn" type="submit"><span class="btn-spin"></span><span>Login</span></button>
         </form>
+      </div>
+    </section>
+    <section id="updatePopup" aria-label="App update">
+      <div class="upd-card">
+        <span class="upd-badge">UPDATE</span>
+        <h2>Naya update aa gaya hai</h2>
+        <p id="updText">MenuKart Solutions ka naya version taiyaar hai.</p>
+        <button class="order-btn" id="updNowBtn" type="button"><span>Abhi update karo</span></button>
+        <button class="upd-later" id="updLaterBtn" type="button">Baad me</button>
       </div>
     </section>
     <div class="toast" id="toast" role="status"></div>
@@ -6590,6 +6607,38 @@ if(token){
     else applyPerms();
   });
 }else{applyPerms();showGate();}
+
+/* ---------- App update popup (sirf app me, website par nahi) ---------- */
+(function(){
+  if(!IS_APP||!window.MenuKartApp||!window.MenuKartApp.versionCode)return;
+  var cur=0;try{cur=window.MenuKartApp.versionCode();}catch(e){}
+  if(!cur)return;
+  var dismissed=false,pending=null;
+  function tryShow(){
+    if(dismissed||!pending)return;
+    if(document.documentElement.classList.contains("app-gate"))return; /* login ke baad dikhega */
+    var pop=$("updatePopup");if(!pop)return;
+    $("updText").textContent="MenuKart Solutions version "+pending+" taiyaar hai. Abhi update kar lo, sabse naya wala chalega.";
+    pop.classList.add("show");
+  }
+  var later=$("updLaterBtn"),now=$("updNowBtn");
+  if(later)later.addEventListener("click",function(){dismissed=true;$("updatePopup").classList.remove("show");});
+  if(now)now.addEventListener("click",function(){
+    $("updatePopup").classList.remove("show");
+    if(window.MenuKartApp.startUpdate)window.MenuKartApp.startUpdate();
+  });
+  fetch("https://buddymenukart.pages.dev/app/update.json?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j&&((j.versionCode||0)>cur||(j.webVersion||0)>cur)){pending=j.versionName||"";tryShow();}
+    }).catch(function(){});
+  /* login gate hat-te hi (login ke baad) popup dikha do */
+  var iv=setInterval(function(){
+    if(dismissed||!pending){if(dismissed)clearInterval(iv);return;}
+    if(!document.documentElement.classList.contains("app-gate")){tryShow();clearInterval(iv);}
+  },600);
+  setTimeout(function(){clearInterval(iv);},120000);
+})();
 })();
 
 </script>
@@ -6626,7 +6675,7 @@ if(token){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v2.0.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v2.1.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
