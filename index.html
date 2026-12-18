@@ -515,6 +515,32 @@ html[data-theme="dark"] #penguinBubble{background:#fff;color:#111}
 #islandHint{position:absolute;left:50%;top:50px;transform:translateX(-50%) translateY(-6px);z-index:71;background:#111;color:#fff;font:700 13px/1.2 system-ui;padding:9px 14px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
 html[data-theme="dark"] #islandHint{background:#fff;color:#111}
 #islandHint.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* 5 points 2026-12-18: category chips, custom tab, andar ki photo, pick list, desktop */
+  .bizcats{display:flex;gap:9px;margin:14px 0 2px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px}
+  .bizcats::-webkit-scrollbar{display:none}
+  .bizcat{flex:0 0 auto;display:flex;align-items:center;gap:7px;height:44px;padding:0 16px;background:var(--surface);border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink);box-shadow:0 5px 14px var(--shadow);transition:background .3s,color .3s,transform .18s}
+  .bizcat:active{transform:scale(.93)}
+  .bizcat.active{background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff}
+  .tab-custom .wand{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#ff6b35,#e1306c);box-shadow:0 10px 22px -8px rgba(225,48,108,.8);transition:transform .25s cubic-bezier(.22,1.5,.36,1)}
+  .tab-custom.active .wand{transform:scale(1.12) rotate(-8deg)}
+  .preview .thumb{position:absolute;left:0;top:0;width:390px;height:600px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+  .preview .num{z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .pick-list{display:grid;gap:10px;margin-top:6px}
+  .pick-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;background:var(--bg);border-radius:18px;transition:transform .18s,background .3s}
+  .pick-item:active{transform:scale(.97)}
+  .pick-thumb{position:relative;flex:0 0 auto;width:86px;height:64px;border-radius:13px;overflow:hidden;background:#fff}
+  .pick-thumb iframe{position:absolute;left:0;top:0;width:390px;height:600px;border:0;transform-origin:0 0;transform:scale(.2205);pointer-events:none;background:#fff}
+  .pick-item b{display:block;font-size:14.5px;line-height:1.3}
+  .pick-item small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+  .pick-item .go{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff6b35,#e1306c);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:800}
+  @media (min-width:900px){
+    .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .content{padding:0 30px 30px}
+    .banner{min-height:170px}
+    .tabbar{width:min(620px,92%);margin:0 auto 14px;border-radius:26px}
+    .sheet{left:0;right:0;margin-inline:auto;max-width:660px}
+    .preview{height:150px}
+  }
 </style>
 
 <style id="website-frame">
@@ -546,6 +572,17 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
 #dynIsland.has-avatar{width:152px;pointer-events:auto;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;animation:islandPulse 2.2s ease-in-out infinite}
 #dynIsland.has-avatar img{opacity:1;transform:scale(1)}
 @keyframes islandPulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 3px rgba(255,107,53,.45),0 6px 18px rgba(0,0,0,.3)}}
+
+@media (min-width:900px){
+.site-top{width:min(1180px,96vw)}
+.phone{width:min(1180px,96vw);height:min(820px,calc(100dvh - 132px));min-height:min(560px,calc(100dvh - 132px));border:10px solid #141419;border-radius:26px;outline:none;padding:0;box-shadow:0 42px 84px -20px rgba(84,42,58,.5),0 18px 0 -6px #23232b,0 26px 34px -12px rgba(0,0,0,.45)}
+.phone::before{content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#2c2c38;box-shadow:inset 0 0 2px #565670;right:auto}
+.phone::after{content:"";position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);width:46%;height:14px;border-radius:4px 4px 16px 16px;background:linear-gradient(#3a3a46,#1b1b22);right:auto;top:auto}
+.screen{border-radius:16px}
+#dynIsland{display:none!important}
+.stage{height:18px!important}
+.ptr{top:18px!important}
+}
 @media (max-width:480px){.site-top .brand{font-size:17px}#downloadApp{padding:11px 13px;font-size:13px}}
 </style>
 </head>
@@ -657,7 +694,13 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
             <a class="banner-wa" href="https://wa.me/917073902309?text=Namaste%2C%20mujhe%20apne%20business%20ke%20liye%20website%20chahiye" target="_blank" rel="noopener">WhatsApp</a>
           </section>
 
-          <button class="custom-cta" id="customCta" type="button">✨ Apni website ka Custom Preview banao</button>
+          <nav class="bizcats" id="bizcats" aria-label="Business category">
+            <button class="bizcat active" data-biz="" type="button">🌐 Sab</button>
+            <button class="bizcat" data-biz="cafe" type="button">☕ Cafe</button>
+            <button class="bizcat" data-biz="school" type="button">🎓 School</button>
+            <button class="bizcat" data-biz="hotel" type="button">🏨 Hotel</button>
+            <button class="bizcat" data-biz="pharmacy" type="button">💊 Pharmacy</button>
+          </nav>
           <section class="grid" id="grid" aria-live="polite"></section>
         </div>
       </div>
@@ -679,6 +722,9 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       <button class="tab" id="tabBag" aria-label="Selected demos">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
         <span class="badge" id="badge">0</span>
+      </button>
+      <button class="tab tab-custom" id="tabCustom" aria-label="Custom Preview banao">
+        <span class="wand"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5L8.5 20.5a2.1 2.1 0 0 1-3-3L15 4Z"/><path d="m13 6 5 5"/><path d="M5 3v3M3.5 4.5h3M19 2.5v3M17.5 4h3"/></svg></span>
       </button>
     </nav>
 
@@ -759,6 +805,12 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
           <label>Apne baare mein (optional)<textarea id="cpAbout" rows="2" placeholder="Jaise: 1998 se seva mein, best result..."></textarea></label>
           <button class="order-btn" type="submit">Website banao aur dekho</button>
         </form>
+        <div id="cpPick" style="display:none">
+          <h2 id="cpPickTitle" style="font-size:19px">Kis ka custom banana hai?</h2>
+          <p class="sub" id="cpPickSub">Is category me ye options hain. Jo select karoge, usi website ka custom banega.</p>
+          <div class="pick-list" id="cpPickList"></div>
+          <button class="ghost-btn" id="cpPickBack" type="button">← Details par wapas</button>
+        </div>
       </div>
     </section>
 
@@ -916,7 +968,8 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     {id:"school2",name:"School Website 2 · Green Valley", type:"School + NFC student ID", plan:"premium", num:"S2", file:"school-2/", grad:"linear-gradient(140deg,#1e7a46,#0b3d24)"},
     {id:"school3",name:"School Website 3 · Greenwood", type:"School + smart attendance", plan:"premium", num:"S3", file:"school-3/", grad:"linear-gradient(140deg,#2f9e63,#14532d)"}
   ];
-  var state={cat:null,query:"",favOnly:false,favs:{},cart:{},user:null};
+  var state={cat:null,biz:null,query:"",favOnly:false,favs:{},cart:{},user:null};
+  function bizOf(d){if(d.id.indexOf("school")===0)return"school";if(d.id==="hotel")return"hotel";if(d.id==="pharmacy")return"pharmacy";return"cafe";}
   var grid=document.getElementById("grid"), badge=document.getElementById("badge"),
       toastEl=document.getElementById("toast"), toastTimer=null;
 
@@ -1007,6 +1060,8 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
   var cpBase=null;
   function openCustom(d){
     cpBase=d||null;
+    document.getElementById("cpForm").style.display="";
+    document.getElementById("cpPick").style.display="none";
     if(d){
       var t=document.getElementById("cpType");
       if(d.id.indexOf("school")===0||d.id==="school")t.value="School";
@@ -1016,7 +1071,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     }
     showSheet(customSheet);
   }
-  document.getElementById("customCta").addEventListener("click",function(){openCustom(null);});
+  document.getElementById("tabCustom").addEventListener("click",function(){setTab("tabCustom",true);openCustom(null);});
   function baseDemoFor(type){
     if(cpBase){
       var id=cpBase.id;
@@ -1024,7 +1079,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       if(type==="Hotel"&&id==="hotel")return cpBase;
       if(type.indexOf("Pharmacy")===0&&id==="pharmacy")return cpBase;
       if(type.indexOf("Cafe")===0&&id.indexOf("demo")===0)return cpBase;
-      if(type.indexOf("Cafe")===0&&id==="cafe")return cpBase;
+      if(type.indexOf("Cafe")===0&&(id==="cafe"||id==="kitchen"||id==="live"))return cpBase;
     }
     if(type==="School")return dishById("school1");
     if(type==="Hotel")return dishById("hotel");
@@ -1127,8 +1182,42 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       address:val("cpAddress"),phone:val("cpPhone"),email:val("cpEmail"),timing:val("cpTiming"),
       owner:val("cpOwner"),offer:val("cpOffer"),about:val("cpAbout"),
       services:val("cpServices").split(",").map(function(x){return x.trim();}).filter(Boolean)};
-    closeSheets();openCustomSite(det);Penguin.hide(true);
-    toast("Tumhari website ready hai!");
+    showCpPick(det);
+  });
+  function demosForType(type){
+    if(type==="School")return DISHES.filter(function(d){return bizOf(d)==="school";});
+    if(type==="Hotel")return DISHES.filter(function(d){return bizOf(d)==="hotel";});
+    if(type.indexOf("Pharmacy")===0)return DISHES.filter(function(d){return bizOf(d)==="pharmacy";});
+    if(type.indexOf("Cafe")===0)return DISHES.filter(function(d){return bizOf(d)==="cafe";});
+    return [];
+  }
+  function showCpPick(det){
+    var opts=demosForType(det.type);
+    document.getElementById("cpForm").style.display="none";
+    var pick=document.getElementById("cpPick");pick.style.display="";
+    document.getElementById("cpPickTitle").textContent=det.type+" me "+(opts.length||1)+" option"+(opts.length===1?"":"s")+" hain";
+    var list=document.getElementById("cpPickList");
+    if(!opts.length){
+      list.innerHTML='<button class="pick-item" type="button" data-pick=""><span class="pick-thumb" style="background:linear-gradient(140deg,#17365d,#0e7490)"></span><span><b>MenuKart Custom Website</b><small>'+esc(det.type)+' ke liye khaas bani website</small></span><span class="go">›</span></button>';
+    }else{
+      list.innerHTML=opts.map(function(d){
+        return '<button class="pick-item" type="button" data-pick="'+d.id+'"><span class="pick-thumb"><iframe data-src="'+d.file+'" tabindex="-1" aria-hidden="true" title=""></iframe></span><span><b>'+esc(d.name)+'</b><small>'+esc(d.type)+'</small></span><span class="go">›</span></button>';
+      }).join("");
+      observeThumbs(list);
+    }
+    list.querySelectorAll("[data-pick]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var id=btn.getAttribute("data-pick");
+        cpBase=id?dishById(id):null;
+        closeSheets();openCustomSite(det);Penguin.hide(true);
+        toast("Tumhari website ready hai!");
+      });
+    });
+    pick.scrollIntoView({block:"start"});
+  }
+  document.getElementById("cpPickBack").addEventListener("click",function(){
+    document.getElementById("cpPick").style.display="none";
+    document.getElementById("cpForm").style.display="";
   });
   /* penguin drag live preview */
   var dragPreview=document.getElementById("dragPreview"),dragPreviewFrame=document.getElementById("dragPreviewFrame"),dpId=null;
@@ -1147,8 +1236,9 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
   function visible(){
     return DISHES.filter(function(d){
       if(state.cat && d.plan!==state.cat) return false;
+      if(state.biz && bizOf(d)!==state.biz) return false;
       if(state.favOnly && !state.favs[d.id]) return false;
-      if(state.query && (d.name+" "+d.type+" "+d.plan).toLowerCase().indexOf(state.query)<0) return false;
+      if(state.query && (d.name+" "+d.type+" "+d.plan+" "+bizOf(d)).toLowerCase().indexOf(state.query)<0) return false;
       return true;
     });
   }
@@ -1170,14 +1260,27 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       var planName=d.plan==="premium"?"Premium":"Standard";
       return '<article class="card'+enter+'"'+delay+' data-open="'+d.id+'" role="link" tabindex="0" aria-label="Open '+d.name+' demo">'+
         '<button class="heart'+fav+'" data-fav="'+d.id+'" aria-label="Save '+d.name+'" aria-pressed="'+!!state.favs[d.id]+'">'+heartSvg()+'</button>'+
-        '<div class="preview" style="background:'+d.grad+'"><span class="num" aria-hidden="true">'+d.num+'</span>'+
-        '<div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>'+
-        '<div class="ln w60"></div><div class="ln w80"></div><div class="ln"></div>'+
-        '<div class="pillrow"><i></i><i></i></div></div></div>'+
+        '<div class="preview" style="background:'+d.grad+'"><iframe class="thumb" data-src="'+d.file+'" tabindex="-1" aria-hidden="true" title=""></iframe><span class="num" aria-hidden="true">'+d.num+'</span></div>'+
         '<h3>'+d.name+'</h3><p class="type">'+d.type+'</p>'+
         '<div class="card-foot"><span class="plan-pill'+(d.plan==="premium"?" premium":"")+'">'+planName+'</span>'+
                 '<button class="add" data-add="'+d.id+'" aria-label="Select '+d.name+'">+</button></div></article>';
     }).join("");
+    observeThumbs(grid);
+  }
+  var thumbIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var f=e.target;thumbIO.unobserve(f);
+      var w=f.parentElement.clientWidth||165;
+      f.style.transform="scale("+(w/390)+")";
+      if(!f.getAttribute("src"))f.src=f.getAttribute("data-src");
+    });
+  },{rootMargin:"240px"}):null;
+  function observeThumbs(root){
+    root.querySelectorAll("iframe[data-src]").forEach(function(f){
+      if(thumbIO)thumbIO.observe(f);
+      else{var w=f.parentElement.clientWidth||165;f.style.transform="scale("+(w/390)+")";f.src=f.getAttribute("data-src");}
+    });
   }
   function renderSkeleton(){
     var s='<div class="skel"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>';
@@ -1268,9 +1371,19 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     });
   });
 
+  var bizBtns=[].slice.call(document.querySelectorAll(".bizcat"));
+  bizBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var b=btn.getAttribute("data-biz")||null;
+      state.biz=b;state.favOnly=false;setTab("tabHome",false);
+      bizBtns.forEach(function(x){x.classList.toggle("active",(x.getAttribute("data-biz")||null)===b);});
+      render(true);
+    });
+  });
   function resetAll(){
-    state.cat=null;state.query="";state.favOnly=false;
+    state.cat=null;state.biz=null;state.query="";state.favOnly=false;
     catBtns.forEach(function(b){b.classList.remove("active");});
+    bizBtns.forEach(function(b){b.classList.toggle("active",!b.getAttribute("data-biz"));});
     document.getElementById("searchInput").value="";
     setTab("tabHome",true);render(true);
   }
@@ -1346,7 +1459,7 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     tabDot.style.transform="translateX("+(el.offsetLeft+el.offsetWidth/2-2.5)+"px)";
   }
   function setTab(id,bounce){
-    ["tabHome","tabFav","tabBag"].forEach(function(t){
+    ["tabHome","tabFav","tabBag","tabCustom"].forEach(function(t){
       var el=document.getElementById(t);
       el.classList.toggle("active",t===id);
       if(bounce&&t===id){el.classList.remove("bounce");void el.offsetWidth;el.classList.add("bounce");}
@@ -2214,7 +2327,7 @@ var Penguin=(function(){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.3.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.4.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
