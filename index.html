@@ -1087,19 +1087,94 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
     if(type.indexOf("Cafe")===0)return dishById("cafe");
     return null; /* Shop/Salon/Clinic/Coaching/Other: poori website banti hai */
   }
-  var SAMPLE_NAMES=["Vidya Niketan Senior Secondary School","Green Valley Public School","Greenwood Public School","Vidya Niketan","Green Valley","Greenwood","MenuKart Cafe","Buddies Cafe","MenuKart Hotel","MenuKart School","Sharma Medical Store","MenuKart Pharmacy"];
+  /* Custom details andar apply karne ke pairs: jo bhara wahi sample ki jagah,
+     jo khali wo sample jaisa. Order lamba-pehle taaki aadha naam na bache. */
+  function customPairs(det){
+    var pairs=[],name=esc(det.name),tag=esc(det.tagline),city=esc(det.city);
+    if(det.address){
+      ["Main Road, Jhunjhunu, Rajasthan – 333001","Station Road, Jhunjhunu, Rajasthan – 333001",
+       "Main Road, Sikar, Rajasthan – 333001","Station Road, Sikar, Rajasthan – 333001"]
+       .forEach(function(a){pairs.push([a,esc(det.address)]);});
+    }
+    if(det.name){
+      ["Vidya Niketan Senior Secondary School","Green Valley Public School","Greenwood Public School",
+       "Sharma Medical Store (Demo)","Sharma Medical Store","Vidya Niketan","Green Valley","Greenwood",
+       "MenuKart Cafe","Buddies Cafe","MenuKart Hotel","MenuKart School","MenuKart Pharmacy",
+       "MenuKart Special",">MenuKart<"]
+       .forEach(function(sn){pairs.push([sn,sn===">MenuKart<"?">"+name+"<":name]);});
+      pairs.push(["MENUKART CAFE",esc(det.name.toUpperCase())]);
+    }
+    if(det.tagline){
+      ["ADMISSIONS OPEN · SESSION 2027–28","Admissions Open · Session 2027–28",
+       "Admissions Open 2027–28","Admissions open 2027–28","Admissions Open 2027-28","Admissions 2027–28",
+       "Strong values. Bright futures.","Learn. Grow. Lead.","Good education, connected parents.",
+       "A safe campus. Strong studies. Parents always informed.",
+       "Scan. Order. Kitchen gets it live.","From booking to checkout, all on the phone.",
+       "From admission to results, everything on WhatsApp.","QR scan karo, seedha order karo.",
+       "SCAN. ORDER. CHILL. 😎","Party mode on hai!"]
+       .forEach(function(sn){pairs.push([sn,tag]);});
+    }
+    if(det.offer){
+      ["Buy 1 Get 1 Free Shakes","THE GRAND TASTE SALE 🎉"].forEach(function(sn){pairs.push([sn,esc(det.offer)]);});
+    }
+    if(det.timing){
+      ["8:00 AM – 2:30 PM","8:00 AM – 10:30 PM"].forEach(function(sn){pairs.push([sn,esc(det.timing)]);});
+    }
+    if(det.owner)pairs.push(["Rahul Sharma",esc(det.owner)]);
+    if(det.phone){
+      var digits=det.phone.replace(/\D/g,"").slice(-10),disp=esc(det.phone);
+      pairs.push(["wa.me/917073902309","wa.me/91"+digits]);
+      pairs.push(["wa.me/919876543210","wa.me/91"+digits]);
+      pairs.push(["tel:+917073902309","tel:+91"+digits]);
+      pairs.push(["tel:+919876543210","tel:+91"+digits]);
+      ["+91 70739 02309","+91 7073902309","+917073902309","+91 98765 43210","+919876543210",
+       "7073902309","9717131104","9876543210"].forEach(function(sn){pairs.push([sn,disp]);});
+    }
+    if(det.city){pairs.push(["Jhunjhunu",city]);pairs.push(["Sikar",city]);}
+    return pairs;
+  }
+  function applyCustomPairs(str,det){
+    customPairs(det).forEach(function(pr){str=str.split(pr[0]).join(pr[1]);});
+    return str;
+  }
+  function customInfoHtml(det){
+    var rows=[];
+    if(det.about)rows.push(["Hamare baare mein",det.about]);
+    if(det.offer)rows.push(["Offer / Notice",det.offer]);
+    if(det.services.length)rows.push(["Services",det.services.join(" · ")]);
+    if(det.owner)rows.push(["Owner / Principal",det.owner]);
+    if(det.timing)rows.push(["Timing",det.timing]);
+    if(det.address)rows.push(["Address",det.address]);
+    if(det.email)rows.push(["Email",det.email]);
+    if(det.phone)rows.push(["Mobile / WhatsApp",det.phone]);
+    if(!rows.length)return "";
+    return '<section id="mkCustomInfo" style="margin:22px 16px;padding:18px;border-radius:18px;background:#fff7ed;border:1.5px solid #fed7aa;color:#1f2937;font-family:system-ui,sans-serif">'+
+      '<h2 style="margin:0 0 10px;font-size:19px">'+esc(det.name||"Hamari jaankari")+"</h2>"+
+      rows.map(function(r){return '<p style="margin:7px 0;line-height:1.55;font-size:14.5px"><b>'+esc(r[0])+":</b> "+esc(r[1])+"</p>";}).join("")+"</section>";
+  }
+  /* Demo ka HTML pehle customize karke srcdoc me kholo: app (file://) me
+     iframe ke andar jaakar badalna WebView rok deta tha, isiliye purana
+     sample naam dikhta tha. String pehle badlo, phir dikhao — pakka apply. */
+  function customizedDemoHtml(html,det,baseHref){
+    html=applyCustomPairs(html,det);
+    if(det.name)html=html.replace(/<title>[\s\S]*?<\/title>/i,"<title>"+esc(det.name)+(det.city?" — "+esc(det.city):"")+"</title>");
+    if(baseHref)html=html.replace(/<head([^>]*)>/i,'<head$1><base href="'+baseHref+'">');
+    var info=customInfoHtml(det);
+    if(info){
+      if(/<footer[\s>]/i.test(html))html=html.replace(/<footer(?=[\s>])/i,info+"<footer");
+      else{var i=html.toLowerCase().lastIndexOf("</body>");html=i>=0?html.slice(0,i)+info+html.slice(i):html+info;}
+    }
+    return html;
+  }
   function customizeFrame(det){
     try{
       var doc=viewerFrame.contentDocument;if(!doc||!doc.body)return;
       if(det.name)doc.title=det.name+(det.city?" — "+det.city:"");
       var walker=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT),nodes=[];
       while(walker.nextNode())nodes.push(walker.currentNode);
-      nodes.forEach(function(n){
-        var v=n.nodeValue,orig=v;
-        if(det.name)SAMPLE_NAMES.forEach(function(sn){v=v.split(sn).join(det.name);});
-        if(det.city)v=v.split("Jhunjhunu").join(det.city);
-        if(det.phone){v=v.split("+91 7073902309").join(det.phone);v=v.split("+91 70739 02309").join(det.phone);v=v.split("7073902309").join(det.phone.replace(/\D/g,"").slice(-10));v=v.split("9717131104").join(det.phone.replace(/\D/g,"").slice(-10));}
-        if(v!==orig)n.nodeValue=v;
+      nodes.forEach(function(n){var v=applyCustomPairs(n.nodeValue,det);if(v!==n.nodeValue)n.nodeValue=v;});
+      doc.querySelectorAll("[alt],[title]").forEach(function(el){
+        ["alt","title"].forEach(function(a){var v=el.getAttribute(a);if(v)el.setAttribute(a,applyCustomPairs(v,det));});
       });
       if(det.phone){
         var digits=det.phone.replace(/\D/g,"").slice(-10);
@@ -1107,25 +1182,13 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
         doc.querySelectorAll('a[href^="tel:"]').forEach(function(a){a.href="tel:+91"+digits;});
       }
       var old=doc.getElementById("mkCustomInfo");if(old)old.remove();
-      var rows=[];
-      if(det.tagline)rows.push(["",det.tagline]);
-      if(det.about)rows.push(["Hamare baare mein",det.about]);
-      if(det.offer)rows.push(["Offer / Notice",det.offer]);
-      if(det.services.length)rows.push(["Services",det.services.join(" · ")]);
-      if(det.owner)rows.push(["Owner / Principal",det.owner]);
-      if(det.timing)rows.push(["Timing",det.timing]);
-      if(det.address)rows.push(["Address",det.address]);
-      if(det.email)rows.push(["Email",det.email]);
-      if(det.phone)rows.push(["Mobile / WhatsApp",det.phone]);
-      if(rows.length){
-        var sec=doc.createElement("section");sec.id="mkCustomInfo";
-        sec.setAttribute("style","margin:22px 16px;padding:18px;border-radius:18px;background:#fff7ed;border:1.5px solid #fed7aa;color:#1f2937;font-family:system-ui,sans-serif");
-        sec.innerHTML='<h2 style="margin:0 0 10px;font-size:19px">'+esc(det.name||"Hamari jaankari")+"</h2>"+
-          rows.map(function(r){return '<p style="margin:7px 0;line-height:1.55;font-size:14.5px">'+(r[0]?"<b>"+esc(r[0])+":</b> ":"")+esc(r[1])+"</p>";}).join("");
+      var info=customInfoHtml(det);
+      if(info){
+        var tmp=doc.createElement("div");tmp.innerHTML=info;var sec=tmp.firstChild;
         var foot=doc.querySelector("footer");
         if(foot&&foot.parentNode)foot.parentNode.insertBefore(sec,foot);else doc.body.appendChild(sec);
       }
-    }catch(e){/* app file mode me injection na ho to demo waisa hi dikhta hai */}
+    }catch(e){/* srcdoc wala rasta primary hai, ye sirf fallback hai */}
   }
   function customSiteHtml(det){
     var svc=det.services.length?det.services:[];
@@ -1171,7 +1234,19 @@ html[data-theme="dark"] .site-top .brand small{color:rgba(247,238,242,.62)}
       window.open("https://wa.me/917073902309?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
     };
     viewerFrame.title=(det.name||det.type)+" custom website";
-    if(base){viewerFrame.removeAttribute("srcdoc");viewerFrame.src=base.file;}
+    if(base){
+      viewerFrame.removeAttribute("src");viewerFrame.removeAttribute("srcdoc");
+      var file=base.file;
+      fetch(file).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+      .then(function(html){
+        if(!viewerOpen||viewerCustom!==det)return;
+        var abs=new URL(file,window.location.href).href;
+        viewerFrame.srcdoc=customizedDemoHtml(html,det,abs.slice(0,abs.lastIndexOf("/")+1));
+      }).catch(function(){
+        if(!viewerOpen||viewerCustom!==det)return;
+        viewerFrame.removeAttribute("srcdoc");viewerFrame.src=file;
+      });
+    }
     else{viewerFrame.removeAttribute("src");viewerFrame.srcdoc=customSiteHtml(det);}
     document.getElementById("viewerBack").focus({preventScroll:true});
   }
@@ -2327,7 +2402,7 @@ var Penguin=(function(){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.4.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.5.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
