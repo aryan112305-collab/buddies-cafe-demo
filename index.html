@@ -313,7 +313,7 @@
   .grab{width:44px;height:5px;border-radius:99px;background:var(--surface2);margin:0 auto 14px;flex:0 0 auto}
   .sheet h2{margin:0 0 4px;font-size:21px;font-weight:700;letter-spacing:-.3px}
   .sheet .sub{margin:0 0 14px;font-size:13px;color:var(--muted);font-weight:500}
-  .sheet-scroll{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+  .sheet-scroll{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;min-height:0;flex:1 1 auto}
   .sheet-scroll::-webkit-scrollbar{display:none}
 
   .cart-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -469,7 +469,7 @@
   .viewer-title b{display:block;font-size:15px;font-weight:700;letter-spacing:-.2px;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .viewer-title small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
-  .viewer-frame-wrap{position:relative;flex:1 1 auto;background:#fff}
+  .viewer-frame-wrap{position:relative;flex:1 1 auto;min-height:0;background:#fff}
   .viewer-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
   .viewer-loading{
     position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);
@@ -564,7 +564,7 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   #dynIsland.has-avatar img{opacity:1;transform:scale(1)}
   @keyframes islandPulse{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.25)}50%{box-shadow:0 0 0 3px rgba(255,107,53,.45),0 6px 18px rgba(0,0,0,.3)}}
   /* desktop: 1180px chauda laptop layout, screen me scale-fit; neeche ke 4 option side sidebar */
-  html[data-view="desktop"] .screen{width:1180px;max-width:none;height:calc(100dvh/var(--dscale,1));transform:scale(var(--dscale,1));transform-origin:0 0;flex-direction:row;margin:0}
+  html[data-view="desktop"] .screen{width:calc(1180px/var(--dzoom,1));max-width:none;height:calc(100dvh/var(--dscale,1));transform:scale(var(--dscale,1));transform-origin:0 0;flex-direction:row;margin:0}
   html[data-view="desktop"] .scroll{order:2;min-width:0}
   html[data-view="desktop"] .tabbar{order:1;flex-direction:column;justify-content:flex-start;gap:14px;width:104px;height:auto;margin:0;padding:86px 12px 20px;border-radius:0;box-shadow:10px 0 26px var(--shadow)}
   html[data-view="desktop"] .tab{width:80px;height:64px}
@@ -598,6 +598,12 @@ html[data-theme="dark"] #islandHint{background:#fff;color:#111}
   .field-row{display:flex;gap:8px;align-items:center}
   .field-row input,.field-row textarea{flex:1;min-width:0}
   .perm-off{opacity:.38;pointer-events:none;filter:grayscale(.6)}
+  /* desktop zoom controls */
+  #zoomCtl{position:absolute;right:14px;bottom:96px;z-index:66;display:none;align-items:center;gap:2px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 12px 28px var(--shadow);color:var(--ink)}
+  html[data-view="desktop"] #zoomCtl{display:flex}
+  #zoomCtl button{width:40px;height:40px;border-radius:50%;font-size:20px;font-weight:800;display:grid;place-items:center;color:var(--ink)}
+  #zoomCtl button:active{background:var(--surface2);transform:scale(.92)}
+  #zoomVal{min-width:52px;text-align:center;font-size:13px;font-weight:800}
 </style>
 
 <style id="website-frame">
@@ -1030,6 +1036,11 @@ html[data-view="desktop"] .site-top{left:118px}
       </div>
     </section>
 
+    <div id="zoomCtl" aria-label="Desktop zoom">
+      <button type="button" id="zoomOut" aria-label="Zoom kam karo">−</button>
+      <span id="zoomVal">100%</span>
+      <button type="button" id="zoomIn" aria-label="Zoom bada karo">+</button>
+    </div>
     <div class="toast" id="toast" role="status"></div>
   </div>
 </main>
@@ -1081,8 +1092,21 @@ html[data-view="desktop"] .site-top{left:118px}
       viewerTitle=document.getElementById("viewerTitle"),viewerSub=document.getElementById("viewerSub"),
       viewerLoading=document.getElementById("viewerLoading"),viewerOpen=false,lastCard=null;
   var viewerCustom=null;
+  var viewerRetried=false;
   viewerFrame.addEventListener("load",function(){
-    if(viewerOpen&&(viewerFrame.getAttribute("src")||viewerFrame.srcdoc))viewerLoading.classList.add("hide");
+    if(viewerOpen&&(viewerFrame.getAttribute("src")||viewerFrame.srcdoc)){
+      var blank=false;
+      try{var bd=viewerFrame.contentDocument;
+        blank=!bd||!bd.body||bd.body.innerText.trim().length<5;}catch(e){}
+      if(blank&&!viewerRetried&&viewerFrame.getAttribute("src")){
+        viewerRetried=true;
+        var cur=viewerFrame.getAttribute("src");
+        viewerFrame.removeAttribute("src");
+        setTimeout(function(){if(viewerOpen)viewerFrame.src=cur;},120);
+        return;
+      }
+      viewerLoading.classList.add("hide");
+    }
     if(viewerOpen&&viewerCustom)customizeFrame(viewerCustom);
   });
   function openDemo(demo,cardEl){
@@ -1091,7 +1115,8 @@ html[data-view="desktop"] .site-top{left:118px}
     viewerSub.textContent=(demo.plan==="premium"?"Premium":"Standard")+" · "+demo.type;
     viewerLoading.classList.remove("hide");
     viewer.classList.remove("closing");viewer.classList.add("show");
-    viewerCustom=null;document.getElementById("viewerWa").classList.remove("show");
+    viewerCustom=null;viewerRetried=false;thumbSuspended=true;
+    document.getElementById("viewerWa").classList.remove("show");
     viewerFrame.removeAttribute("srcdoc");
     viewerFrame.title=demo.name+" demo";
     viewerFrame.src=demo.file;
@@ -1099,7 +1124,7 @@ html[data-view="desktop"] .site-top{left:118px}
   }
   function closeDemo(){
     if(!viewerOpen)return;
-    viewerOpen=false;
+    viewerOpen=false;thumbSuspended=false;pumpThumbs();
     viewer.classList.remove("show");viewer.classList.add("closing");
     setTimeout(function(){
       viewer.classList.remove("closing");
@@ -1419,14 +1444,31 @@ html[data-view="desktop"] .site-top{left:118px}
     /* favourite demo hamesha upar pin; baaki order waisa hi (recent wala nahi) */
   }
 
+  var lastRenderKey="",loadedThumbs={};
   function render(animate){
     var list=visible();
+    var key=list.map(function(d){return d.id;}).join(",");
+    if(key&&key===lastRenderKey&&grid.querySelector(".card")){
+      /* refresh par cards/iframes dobara mat banao — wahi loaded photo rehti hai,
+         sirf fav state aur enter animation refresh hota hai */
+      list.forEach(function(d,i){
+        var card=grid.children[i];if(!card)return;
+        var heart=card.querySelector(".heart");
+        if(heart){heart.classList.toggle("fav",!!state.favs[d.id]);heart.setAttribute("aria-pressed",!!state.favs[d.id]);}
+        if(animate){card.classList.remove("enter");void card.offsetWidth;
+          card.style.animationDelay=(i*0.04)+"s";card.classList.add("enter");}
+      });
+      observeThumbs(grid);
+      return;
+    }
+    lastRenderKey=key;
     if(!list.length){
       var basic=state.cat==="basic"&&!state.query&&!state.favOnly;
       grid.innerHTML='<div class="empty"><b>'+(basic?"Basic plan — coming soon":"Nothing here yet")+"</b>"+
         (basic?"Basic plan demos are being prepared. Standard and Premium demos are live — tap any card to see the demo.":
          state.favOnly?"Tap the heart on a demo to save it here.":"Try another search or plan.")+
         (basic?'<br><a class="wa-btn" href="https://wa.me/917073902309?text=Namaste%2C%20Basic%20plan%20website%20ke%20baare%20me%20jaankari%20chahiye" target="_blank" rel="noopener">Ask on WhatsApp</a>':"")+"</div>";
+      lastRenderKey="";
       return;
     }
     grid.innerHTML=list.map(function(d,i){
@@ -1437,26 +1479,51 @@ html[data-view="desktop"] .site-top{left:118px}
       return '<article class="card'+enter+'"'+delay+' data-open="'+d.id+'" role="link" tabindex="0" aria-label="Open '+d.name+' demo">'+
         (d.isNew?'<span class="new-badge">NEW</span>':"")+
         '<button class="heart'+fav+'" data-fav="'+d.id+'" aria-label="Save '+d.name+'" aria-pressed="'+!!state.favs[d.id]+'">'+heartSvg()+'</button>'+
-        '<div class="preview" style="background:'+d.grad+'"><iframe class="thumb" data-src="'+d.file+'" tabindex="-1" aria-hidden="true" title=""></iframe><span class="num" aria-hidden="true">'+d.num+'</span></div>'+
+        '<div class="preview" style="background:'+d.grad+'"><iframe class="thumb" data-src="'+d.file+'"'+(loadedThumbs[d.file]?' src="'+d.file+'"':"")+' tabindex="-1" aria-hidden="true" title=""></iframe><span class="num" aria-hidden="true">'+d.num+'</span></div>'+
         '<h3>'+d.name+'</h3><p class="type">'+d.type+'</p>'+
         '<div class="card-foot"><span class="plan-pill'+(d.plan==="premium"?" premium":"")+'">'+planName+'</span>'+
                 '<button class="add" data-add="'+d.id+'" aria-label="Select '+d.name+'">+</button></div></article>';
     }).join("");
     observeThumbs(grid);
   }
+  /* thumb iframes ek-ek karke (max 2 ek saath) load hon — saare ek saath
+     load karne se phone WebView me photo gayab/glitch hota tha */
+  var thumbQueue=[],thumbActive=0,thumbSuspended=false;
+  function pumpThumbs(){
+    while(!thumbSuspended&&thumbActive<2&&thumbQueue.length){
+      var f=thumbQueue.shift();
+      if(!f.isConnected||f.getAttribute("src"))continue;
+      thumbActive++;
+      var w=f.parentElement.clientWidth||165;
+      f.style.transform="scale("+(w/390)+")";
+      var done=false;
+      var finish=function(ok){
+        if(done)return;done=true;thumbActive--;
+        if(ok)loadedThumbs[f.getAttribute("data-src")]=true;
+        pumpThumbs();
+      };
+      f.addEventListener("load",function(){finish(true);},{once:true});
+      f.addEventListener("error",function(){finish(false);},{once:true});
+      setTimeout(function(){finish(!!f.getAttribute("src"));},8000);
+      f.src=f.getAttribute("data-src");
+    }
+  }
+  function queueThumb(f){
+    if(f.getAttribute("src")||f.dataset.queued)return;
+    f.dataset.queued="1";thumbQueue.push(f);pumpThumbs();
+  }
   var thumbIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting)return;
-      var f=e.target;thumbIO.unobserve(f);
-      var w=f.parentElement.clientWidth||165;
-      f.style.transform="scale("+(w/390)+")";
-      if(!f.getAttribute("src"))f.src=f.getAttribute("data-src");
+      thumbIO.unobserve(e.target);queueThumb(e.target);
     });
-  },{rootMargin:"240px"}):null;
+  },{root:document.getElementById("scroll"),rootMargin:"160px"}):null;
   function observeThumbs(root){
     root.querySelectorAll("iframe[data-src]").forEach(function(f){
-      if(thumbIO)thumbIO.observe(f);
-      else{var w=f.parentElement.clientWidth||165;f.style.transform="scale("+(w/390)+")";f.src=f.getAttribute("data-src");}
+      var w=f.parentElement.clientWidth||165;
+      f.style.transform="scale("+(w/390)+")";
+      if(f.getAttribute("src"))return;
+      if(thumbIO)thumbIO.observe(f);else queueThumb(f);
     });
   }
   function renderSkeleton(){
@@ -1614,11 +1681,55 @@ html[data-view="desktop"] .site-top{left:118px}
   /* day / dark mode */
   /* Mobile/Desktop view option */
   var viewMobileBtn=document.getElementById("viewMobileBtn"),viewDesktopBtn=document.getElementById("viewDesktopBtn");
+  var deskZoom=1;
+  try{var _z=parseFloat(localStorage.getItem("menukartZoom")||"1");
+      if(_z>=1&&_z<=2.5)deskZoom=_z;}catch(e){}
   function fitDesktopScale(){
     if(document.documentElement.getAttribute("data-view")==="desktop"){
-      document.documentElement.style.setProperty("--dscale",String(Math.min(1,window.innerWidth/1180)));
+      document.documentElement.style.setProperty("--dzoom",String(deskZoom));
+      document.documentElement.style.setProperty("--dscale",
+        String(Math.min(1.6,window.innerWidth*deskZoom/1180)));
     }
+    var zv=document.getElementById("zoomVal");
+    if(zv)zv.textContent=Math.round(deskZoom*100)+"%";
   }
+  function setZoom(z){
+    deskZoom=Math.max(1,Math.min(2.5,Math.round(z*4)/4));
+    try{localStorage.setItem("menukartZoom",String(deskZoom));}catch(e){}
+    fitDesktopScale();
+    setTimeout(function(){document.querySelectorAll(".preview .thumb").forEach(function(f){
+      var w=f.parentElement.clientWidth;if(w)f.style.transform="scale("+(w/390)+")";});},60);
+  }
+  var zoomInBtn=document.getElementById("zoomIn"),zoomOutBtn=document.getElementById("zoomOut");
+  if(zoomInBtn)zoomInBtn.addEventListener("click",function(){setZoom(deskZoom+0.25);});
+  if(zoomOutBtn)zoomOutBtn.addEventListener("click",function(){setZoom(deskZoom-0.25);});
+  /* desktop me do ungli pinch = zoom (penguin par nahi, sheet/viewer me nahi;
+     refresh ek ungli wala hi hai, isse takrata nahi) */
+  (function(){
+    var pts=new Map(),pinchD=0,pinchZ=1;
+    var scr=document.getElementById("screen");
+    scr.addEventListener("pointerdown",function(e){
+      if(document.documentElement.getAttribute("data-view")!=="desktop")return;
+      if(e.target.closest("#penguinWrap,#zoomCtl,.sheet,.viewer"))return;
+      pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size===2){
+        var a=[...pts.values()];
+        pinchD=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);pinchZ=deskZoom;
+      }
+    });
+    scr.addEventListener("pointermove",function(e){
+      if(!pts.has(e.pointerId))return;
+      pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      if(pts.size===2&&pinchD>0){
+        var a=[...pts.values()];
+        var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+        setZoom(pinchZ*d/pinchD);
+      }
+    });
+    var end=function(e){pts.delete(e.pointerId);if(pts.size<2)pinchD=0;};
+    scr.addEventListener("pointerup",end);
+    scr.addEventListener("pointercancel",end);
+  })();
   function setView(v,save){
     var prev=document.documentElement.getAttribute("data-view");
     document.documentElement.setAttribute("data-view",v);
@@ -2011,7 +2122,7 @@ html[data-view="desktop"] .site-top{left:118px}
     pull.refreshing=true;Penguin.react("chakkar");
     ptr.classList.add("refreshing");ptrText.textContent="Refreshing…";
     ptr.style.opacity=1;ptr.style.transform="translateY(14px) scale(1)";
-    renderSkeleton();
+    /* cards wahi rehne do, skeleton se loaded thumbs toot jate the */
     if(H3){
       content.classList.remove("snap");
       anim.from=poseForPull(Math.max(pull.shown,THRESHOLD),performance.now());
@@ -6413,7 +6524,7 @@ if(token){
       var bin=atob(parts.join("")),bytes=new Uint8Array(bin.length);
       for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
       var url=URL.createObjectURL(new Blob([bytes],{type:"application/vnd.android.package-archive"}));
-      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.8.apk";
+      var a=document.createElement("a");a.href=url;a.download="MenuKart-Solutions-v1.9.apk";
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(url);},4000);
       txt.textContent="Download App";
